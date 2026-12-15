@@ -1,0 +1,881 @@
+{
+  "accommodation-supplement": {
+    "needs": [
+      "rent",
+      "board",
+      "home-costs"
+    ],
+    "why": "Weekly help with rent, board or home ownership costs. Check the public housing exclusion.",
+    "checklist": [
+      "Contact Work and Income promptly. For a first application or childcare payments only, choose MyMSD or Extra Help. For other existing payments use the existing-client form.",
+      "Prepare proof of housing costs. On the existing-client form, follow the part for rent, board or home ownership.",
+      "If your costs changed on an existing supplement, report the change instead of applying again."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Accommodation Supplement",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/accommodation-supplement",
+    "updated": "24 July 2026",
+    "forms": [
+      "S01",
+      "M43"
+    ]
+  },
+  "temporary-additional-support": {
+    "needs": [
+      "bills",
+      "rent",
+      "home-costs",
+      "board"
+    ],
+    "why": "When essential living costs exceed available money.",
+    "checklist": [
+      "Contact Work and Income promptly. If new or getting only childcare payments, use MyMSD or Extra Help. Check the separate form for other existing clients.",
+      "Gather evidence of the essential costs. Check the completion window from first contact."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Temporary Additional Support",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/temporary-additional-support",
+    "updated": "24 July 2026",
+    "forms": [
+      "M43",
+      "S26"
+    ]
+  },
+  "childcare-subsidy": {
+    "needs": [
+      "early-childcare"
+    ],
+    "why": "Help with preschool care costs.",
+    "checklist": [
+      "For childcare alone, check SmartStart if already receiving payments. New clients should use Childcare Assistance with their partner if applicable.",
+      "SmartStart applicants should have RealMe, income details and dependent children’s birth certificates ready. On paper, ask the provider to fill the supervisor section.",
+      "Use the combined application instructions if seeking other payments too. Youth Service clients should speak with their provider."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Childcare Subsidy",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy",
+    "updated": "24 July 2026",
+    "forms": [
+      "S02"
+    ]
+  },
+  "oscar-subsidy": {
+    "needs": [
+      "school-care"
+    ],
+    "why": "Before or after school and school holiday programmes.",
+    "checklist": [
+      "Check the provider and submit before the programme starts if seeking support from day one.",
+      "Complete Childcare Assistance with your partner if applicable. Have the provider complete the supervisor section. Check the separate Youth Service instructions."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Out of School Care and Recreation (OSCAR) Subsidy",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/oscar-subsidy",
+    "updated": "21 July 2026",
+    "forms": [
+      "S02"
+    ]
+  },
+  "sole-parent-support": {
+    "needs": [
+      "sole-parent"
+    ],
+    "why": "Income support while parenting alone.",
+    "checklist": [
+      "Start the online application in MyMSD. Check the child support options during the application.",
+      "Use the MyMSD task list for documents and follow-up."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Sole Parent Support",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/sole-parent-support",
+    "updated": "17 July 2026"
+  },
+  "jobseeker-support": {
+    "needs": [
+      "out-of-work",
+      "reduced-work"
+    ],
+    "why": "While looking for work or temporarily unable to work.",
+    "checklist": [
+      "Use MyMSD and complete the next steps including a Jobseeker profile and documents.",
+      "If health, injury or disability affects work, ask a health practitioner about the Work Capacity Medical Certificate."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Jobseeker Support",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/jobseeker-support",
+    "updated": "02 November 2026"
+  },
+  "community-services-card": {
+    "needs": [
+      "health-costs",
+      "transport"
+    ],
+    "why": "Lower costs for some health services and public transport.",
+    "checklist": [
+      "Check the automatic issue list first. Otherwise complete the card form and post it to the address it gives.",
+      "Normally two identity documents. NZ Super recipients are exempt from this proof. If self-employed, include the latest full business accounts and tax summaries."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Community Services Card",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/community-services-card",
+    "updated": "11 November 2026",
+    "forms": [
+      "CSC1"
+    ]
+  },
+  "disability-allowance": {
+    "needs": [
+      "ongoing-costs",
+      "health-costs"
+    ],
+    "why": "Ongoing extra expenses related to a disability.",
+    "checklist": [
+      "Existing payment recipients should check the Disability Allowance form. Otherwise check MyMSD or Extra Help.",
+      "Ask a health practitioner to complete the Disability Certificate. Gather evidence showing how often each cost occurs and how much it is.",
+      "Check for extra forms for specific costs such as counselling."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Disability Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/disability-allowance",
+    "updated": "29 July 2026",
+    "forms": [
+      "S03",
+      "M43"
+    ]
+  },
+  "child-disability-allowance": {
+    "needs": [
+      "child-care-needs"
+    ],
+    "why": "For the main carer of a child with serious ongoing care needs.",
+    "checklist": [
+      "Contact Work and Income promptly, then complete the Child Disability Allowance form.",
+      "Ask the child’s doctor or nurse practitioner to complete the medical part or supply suitable evidence. Check the form for other documents."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Child Disability Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/child-disability-allowance",
+    "updated": "28 November 2026",
+    "forms": [
+      "M08"
+    ]
+  },
+  "supported-living-payment": {
+    "needs": [
+      "long-term-work-limits",
+      "full-time-care"
+    ],
+    "why": "Long-term restrictions on work or providing full-time care.",
+    "checklist": [
+      "If getting another benefit, call Work and Income. Otherwise start in MyMSD.",
+      "For your own condition, prepare evidence of its impact on work. For caring, check the evidence needed from the other person’s practitioner."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Supported Living Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/supported-living-payment",
+    "updated": "24 July 2026"
+  },
+  "special-needs-grant": {
+    "needs": [
+      "essential-costs"
+    ],
+    "why": "One-off essential or emergency expense.",
+    "checklist": [
+      "Contact Work and Income about the expense and urgency.",
+      "Ask what evidence the agency wants and how to supply it. Check the payment method before buying."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Special Needs Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/special-needs-grant",
+    "updated": "24 July 2026"
+  },
+  "advance-payment-of-benefit": {
+    "needs": [
+      "essential-costs"
+    ],
+    "why": "An advance for an essential cost while receiving a qualifying payment.",
+    "checklist": [
+      "Call Work and Income about the expense and ask what proof to provide.",
+      "Discuss repayments before proceeding."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Advance Payment of Benefit",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/advance-payment-of-benefit",
+    "updated": "29 July 2026"
+  },
+  "recoverable-assistance-payment-grant": {
+    "needs": [
+      "essential-costs"
+    ],
+    "why": "Repayable help with urgent costs when outside the main benefit system.",
+    "checklist": [
+      "Call Work and Income to discuss the expense and evidence.",
+      "Check the repayment arrangements before accepting."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Recoverable Assistance Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/recoverable-assistance-payment-grant",
+    "updated": "24 July 2026"
+  },
+  "emergency-benefit": {
+    "needs": [
+      "no-other-payment"
+    ],
+    "why": "Unable to support yourself and other payment options do not fit.",
+    "checklist": [
+      "Call Work and Income to discuss which alternatives have been checked.",
+      "Ask which information to provide directly to the agency."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Emergency Benefit",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/emergency-benefit",
+    "updated": "29 July 2026"
+  },
+  "emergency-maintenance-allowance": {
+    "needs": [
+      "no-other-payment"
+    ],
+    "why": "An option for sole parents who may lack other payments.",
+    "checklist": [
+      "Contact Work and Income to discuss the sole parent criteria.",
+      "Check what details they need directly from you."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Emergency Maintenance Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/emergency-maintenance-allowance",
+    "updated": "29 July 2026"
+  },
+  "early-learning-payment": {
+    "needs": [
+      "family-start"
+    ],
+    "why": "Early education support through selected Family Start or Early Start programmes.",
+    "checklist": [
+      "Ask your whānau worker for the application and help completing it.",
+      "The ECE provider completes the supervisor section. Your whānau worker handles the programme manager part and can help with supporting papers."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Early Learning Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/early-learning-payment",
+    "updated": "29 July 2026"
+  },
+  "flexible-childcare-assistance": {
+    "needs": [
+      "informal-care"
+    ],
+    "why": "Informal care when other childcare arrangements are difficult.",
+    "checklist": [
+      "Call Work and Income to arrange an appointment. Ask whether a phone appointment is possible.",
+      "Use the Flexible Childcare Assistance form to check information to take."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Flexible Childcare Assistance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/flexible-childcare-assistance",
+    "updated": "24 June 2026",
+    "forms": [
+      "S37W"
+    ]
+  },
+  "guaranteed-childcare-assistance-payment": {
+    "needs": [
+      "young-parent-study"
+    ],
+    "why": "Childcare while a young parent studies or trains.",
+    "checklist": [
+      "Check which route applies to your existing payments with Youth Service or Work and Income.",
+      "Check the paper application for supporting documents. Ask for a copy if you cannot print."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Guaranteed Childcare Assistance Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/guaranteed-childcare-assistance-payment",
+    "updated": "28 July 2026",
+    "forms": [
+      "YS008W"
+    ]
+  },
+  "young-parent-payment": {
+    "needs": [
+      "young-parent-study",
+      "young-parent"
+    ],
+    "why": "Support for young parents aged 16 to 19.",
+    "checklist": [
+      "Start in MyMSD and check the child support option.",
+      "Review the tasks in MyMSD and discuss obligations with Youth Service."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Young Parent Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/young-parent-payment",
+    "updated": "17 July 2026"
+  },
+  "youth-payment": {
+    "needs": [
+      "youth-independence"
+    ],
+    "why": "For young people aged 16 or 17 unable to live with parents or guardians.",
+    "checklist": [
+      "Use the MyMSD application and check what other help it identifies.",
+      "Ask Youth Service for help with the next steps."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Youth Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/youth-payment",
+    "updated": "05 November 2026"
+  },
+  "away-from-home-allowance": {
+    "needs": [
+      "away-for-study"
+    ],
+    "why": "For carers supporting a 16 or 17 year old studying or training away from home.",
+    "checklist": [
+      "Call Work and Income to discuss the living and study arrangement.",
+      "Ask what evidence of the arrangement to provide and where to send it."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Away from Home Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/away-from-home-allowance",
+    "updated": "25 June 2026"
+  },
+  "training-incentive-allowance": {
+    "needs": [
+      "study"
+    ],
+    "why": "Help with course fees and other study expenses.",
+    "checklist": [
+      "Check the deadline relative to the start of study. Apply again each year or for a new course.",
+      "Ask the training provider to fill in its part of the application. Check for overlap with StudyLink course costs."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Training Incentive Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/training-incentive-allowance",
+    "updated": "28 July 2026",
+    "forms": [
+      "S12W"
+    ]
+  },
+  "course-participation-assistance": {
+    "needs": [
+      "short-course"
+    ],
+    "why": "Short training connected with finding work.",
+    "checklist": [
+      "Choose a career goal and a suitable course. Book a case manager appointment.",
+      "Complete the Course Participation Assistance form and confirm how to return it."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Course Participation Assistance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/course-participation-assistance",
+    "updated": "29 July 2026",
+    "forms": [
+      "LAB300"
+    ]
+  },
+  "transition-to-work-grant": {
+    "needs": [
+      "starting-work",
+      "out-of-work"
+    ],
+    "why": "Costs of finding or taking up work.",
+    "checklist": [
+      "Call Work and Income about items needed for the job or interview.",
+      "Check whether the Transition to Work Grant form is needed and ask what evidence to bring."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Transition to Work Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/transition-to-work-grant",
+    "updated": "17 July 2026",
+    "forms": [
+      "LAB995W"
+    ]
+  },
+  "relocate-for-work": {
+    "needs": [
+      "moving-for-work"
+    ],
+    "why": "Travel or moving expenses for a new job.",
+    "checklist": [
+      "Fill in the relocation form and arrange the appointment. Ask for a paper copy if needed.",
+      "Bring a job offer showing start, hours and duration, evidence of local job searches and proof of accommodation at the destination."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Relocate for Work Support",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/relocate-for-work",
+    "updated": "06 October 2026",
+    "forms": [
+      "LAB1020W"
+    ]
+  },
+  "new-employment-transition-grant": {
+    "needs": [
+      "work-interrupted"
+    ],
+    "why": "After leaving a benefit, sickness or a childcare breakdown prevents work.",
+    "checklist": [
+      "Call Work and Income to discuss the interruption.",
+      "Ask what proof they need and how to send it."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "New Employment Transition Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/new-employment-transition-grant",
+    "updated": "21 July 2026"
+  },
+  "employment-transition-assistance": {
+    "needs": [
+      "employment-trial"
+    ],
+    "why": "After a Supported Living Payment Employment Trial ends.",
+    "checklist": [
+      "Call Work and Income to arrange an appointment about the trial and current earnings.",
+      "Ask which information to bring when booking."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Employment Transition Assistance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/employment-transition-assistance",
+    "updated": "29 July 2026"
+  },
+  "work-bonus": {
+    "needs": [
+      "starting-work"
+    ],
+    "why": "Starting work voluntarily while on a benefit without work obligations.",
+    "checklist": [
+      "Notify Work and Income that you found a job.",
+      "Ask when the final benefit is due. The bonus is automatic if applicable."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Work Bonus",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/work-bonus",
+    "updated": "17 July 2026"
+  },
+  "mana-in-mahi": {
+    "needs": [
+      "paid-training"
+    ],
+    "why": "Paid employment with training.",
+    "checklist": [
+      "Ask your existing work contact at Work and Income about Mana in Mahi.",
+      "Otherwise use the job seeker enquiry form linked on the programme page."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Mana in Mahi - Strength in Work",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/mana-in-mahi",
+    "updated": "21 July 2026"
+  },
+  "mainstream-programmes": {
+    "needs": [
+      "supported-work"
+    ],
+    "why": "Supported employment or internships with disability-related barriers.",
+    "checklist": [
+      "Choose the relevant programme on the page.",
+      "Contact a listed provider for that programme to discuss application steps."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Mainstream programmes",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/mainstream-programmes",
+    "updated": "21 July 2026"
+  },
+  "flexi-wage": {
+    "needs": [
+      "supported-work",
+      "starting-work"
+    ],
+    "why": "Employer support to help someone start a job.",
+    "checklist": [
+      "Raise Flexi-wage with the person helping you find work or contact Work and Income.",
+      "Ask how the employer participates and what training might be included."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Flexi-wage – job seeker information",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/flexi-wage",
+    "updated": "27 July 2026"
+  },
+  "flexi-wage-self-employment": {
+    "needs": [
+      "self-employment"
+    ],
+    "why": "Support to start working for yourself.",
+    "checklist": [
+      "Book an initial discussion with a case manager.",
+      "If invited to continue, complete the business research pack and prepare for assessment of your plan."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Flexi-wage for self-employment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/flexi-wage-self-employment",
+    "updated": "23 July 2026"
+  },
+  "business-training-and-advice-grant": {
+    "needs": [
+      "self-employment"
+    ],
+    "why": "Advice or training to help start a business.",
+    "checklist": [
+      "Call Work and Income about the proposed business.",
+      "Write a short business summary and gather details of the planned service or course."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Business Training and Advice Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/business-training-and-advice-grant",
+    "updated": "25 June 2026"
+  },
+  "self-employment-start-up-payment": {
+    "needs": [
+      "self-employment"
+    ],
+    "why": "Essential costs of starting a business.",
+    "checklist": [
+      "Discuss the plan with Work and Income and ask for planning help if needed.",
+      "Prepare the business plan for independent assessment."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Self-employment start up payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/self-employment-start-up-payment",
+    "updated": "20 July 2026"
+  },
+  "nz-seasonal-work-scheme": {
+    "needs": [
+      "seasonal-work"
+    ],
+    "why": "Costs of taking up seasonal work.",
+    "checklist": [
+      "Contact the seasonal work team or visit an office.",
+      "Discuss where the job is and which travel, clothing or temporary moving costs apply."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "New Zealand Seasonal Work Scheme",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/nz-seasonal-work-scheme",
+    "updated": "24 July 2026"
+  },
+  "seasonal-work-assistance": {
+    "needs": [
+      "seasonal-work"
+    ],
+    "why": "Lost seasonal wages due to bad weather after leaving a benefit.",
+    "checklist": [
+      "Call Work and Income about the lost work.",
+      "Have the missed hours in mind and confirm evidence requirements."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Seasonal Work Assistance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/seasonal-work-assistance",
+    "updated": "28 July 2026"
+  },
+  "rural-assistance": {
+    "needs": [
+      "farm-disruption"
+    ],
+    "why": "Farm income disrupted by an adverse event.",
+    "checklist": [
+      "Check current availability before completing the Rural Assistance Payment form.",
+      "Arrange the declaration with an Agri-recovery Facilitator or Rural Support Trust coordinator. Contact the Trust or Work and Income to submit."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Rural Assistance Payments",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/rural-assistance",
+    "updated": "24 June 2026",
+    "forms": [
+      "RUR01W"
+    ]
+  },
+  "orphans-benefit": {
+    "needs": [
+      "orphan-care"
+    ],
+    "why": "For carers when parents have died, are missing or cannot care in specified circumstances.",
+    "checklist": [
+      "Contact Work and Income about the appropriate carer payment.",
+      "Check the full birth certificate, guardianship or custody papers, child income details and evidence about the parents against the form."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Orphan's Benefit",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/orphans-benefit",
+    "updated": "21 July 2026",
+    "forms": [
+      "M14"
+    ]
+  },
+  "unsupported-childs-benefit": {
+    "needs": [
+      "kinship-care"
+    ],
+    "why": "Raising someone else’s child after a family breakdown.",
+    "checklist": [
+      "Speak to Work and Income about the care arrangement and how to apply.",
+      "Check the full birth certificate, custody or guardianship documents, child income and any Family Group Conference information."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Unsupported Child's Benefit",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/unsupported-childs-benefit",
+    "updated": "17 July 2026",
+    "forms": [
+      "M14"
+    ]
+  },
+  "establishment-grant": {
+    "needs": [
+      "kinship-care",
+      "orphan-care"
+    ],
+    "why": "Initial costs of taking a child into care.",
+    "checklist": [
+      "Check whether Orphan’s Benefit or Unsupported Child’s Benefit has been granted.",
+      "This grant follows automatically. Ask about a missing payment rather than filing a new grant form."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Establishment Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/establishment-grant",
+    "updated": "29 July 2026"
+  },
+  "clothing-allowance": {
+    "needs": [
+      "kinship-care",
+      "orphan-care"
+    ],
+    "why": "Clothing for children on specified carer payments.",
+    "checklist": [
+      "Check the underlying Orphan’s Benefit or Unsupported Child’s Benefit.",
+      "No separate application. Check the linked payment if missing."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Clothing Allowance for Orphan's Benefit and Unsupported Child's Benefit",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/clothing-allowance",
+    "updated": "29 July 2026"
+  },
+  "holiday-and-birthday-allowance": {
+    "needs": [
+      "kinship-care",
+      "orphan-care"
+    ],
+    "why": "Extra costs around birthdays and holidays.",
+    "checklist": [
+      "Check the underlying Orphan’s Benefit or Unsupported Child’s Benefit.",
+      "The allowance is automatic with those payments. Query missing amounts directly."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Holiday and Birthday Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/holiday-and-birthday-allowance",
+    "updated": "24 June 2026"
+  },
+  "extraordinary-care-fund": {
+    "needs": [
+      "kinship-care",
+      "orphan-care"
+    ],
+    "why": "Exceptional needs or development of a child’s talent.",
+    "checklist": [
+      "Check the application round and fill in the fund form. Request a posted copy if needed.",
+      "Gather cost evidence such as a quote and letters of support. Check for extra evidence for your specific expense."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Extraordinary Care Fund",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/extraordinary-care-fund",
+    "updated": "29 July 2026",
+    "forms": [
+      "S54W"
+    ]
+  },
+  "school-and-year-start-up-payment": {
+    "needs": [
+      "kinship-care",
+      "orphan-care"
+    ],
+    "why": "School and preschool costs for carers of another person’s child.",
+    "checklist": [
+      "Check the current opening and closing dates on the page before applying.",
+      "Use the online action during the application period. Check the evidence instructions before gathering receipts."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "School and Year Start-up Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/school-and-year-start-up-payment",
+    "updated": "30 November 2026"
+  },
+  "funeral-grant": {
+    "needs": [
+      "funeral"
+    ],
+    "why": "Help towards funeral expenses.",
+    "checklist": [
+      "Complete the grant form with estate information. Ask for help if death confirmation is unavailable.",
+      "Gather confirmation of death, an itemised account and identity evidence. If paid, check original receipt and payer bank proof requirements."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Funeral Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/funeral-grant",
+    "updated": "24 June 2026",
+    "forms": [
+      "S04"
+    ]
+  },
+  "community-costs": {
+    "needs": [
+      "residential-treatment"
+    ],
+    "why": "Keeping up essential expenses during short-term residential treatment.",
+    "checklist": [
+      "Discuss ongoing community costs with the Residential Subsidy Unit.",
+      "Check the Community Costs form for details needed by that unit."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Community Costs",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/community-costs",
+    "updated": "28 July 2026",
+    "forms": [
+      "S29W"
+    ]
+  },
+  "residential-care-subsidy": {
+    "needs": [
+      "residential-care"
+    ],
+    "why": "Long-term rest home or hospital care.",
+    "checklist": [
+      "Book a needs assessment first.",
+      "If a financial means assessment is requested, return the form with the supporting documents it lists."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Residential Care Subsidy",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/residential-care-subsidy",
+    "updated": "04 August 2026"
+  },
+  "residential-care-loan": {
+    "needs": [
+      "residential-care"
+    ],
+    "why": "An option to retain a home while funding care. This is a loan secured against the home.",
+    "checklist": [
+      "Ask a needs assessor for the Residential Care Subsidy application.",
+      "The loan section is inside that application. Complete the entire form and check interim fees with the provider."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Residential Care Loan",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/residential-care-loan",
+    "updated": "23 July 2026"
+  },
+  "residential-support-subsidy": {
+    "needs": [
+      "residential-support"
+    ],
+    "why": "Costs for contracted residential support.",
+    "checklist": [
+      "Start with a needs assessment through a contracted service coordinator.",
+      "After placement, complete the application and authorisation with the provider. The provider sends the forms and evidence."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Residential Support Subsidy",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/residential-support-subsidy",
+    "updated": "24 June 2026",
+    "forms": [
+      "RSU08W"
+    ]
+  },
+  "special-disability-allowance": {
+    "needs": [
+      "partner-in-care"
+    ],
+    "why": "Extra costs while a partner is in hospital or a rest home.",
+    "checklist": [
+      "Tell Work and Income about the move into care.",
+      "If already reported, check with the Residential Subsidy Unit before making another application."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Special Disability Allowance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/special-disability-allowance",
+    "updated": "29 July 2026"
+  },
+  "home-help": {
+    "needs": [
+      "home-help"
+    ],
+    "why": "Help with parenting skills or household tasks for parents and carers.",
+    "checklist": [
+      "Call Work and Income to discuss the circumstances.",
+      "Ask about the Home Help Payments form and how to return it."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Home Help",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/home-help",
+    "updated": "22 July 2026",
+    "forms": [
+      "M29W"
+    ]
+  },
+  "civilian-amputee-assistance": {
+    "needs": [
+      "limb-centre"
+    ],
+    "why": "Expenses associated with attending a Limb Centre.",
+    "checklist": [
+      "Complete the Civilian Amputee Assistance form.",
+      "For advance support, gather appointment and cost evidence. For reimbursement, check proof and time limits."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Civilian Amputee Assistance",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/civilian-amputee-assistance",
+    "updated": "28 July 2026",
+    "forms": [
+      "SW288W"
+    ]
+  },
+  "steps-to-freedom-grant": {
+    "needs": [
+      "release-support"
+    ],
+    "why": "Getting established after prison.",
+    "checklist": [
+      "Before release, arrange an appointment with the Work and Income reintegration coordinator.",
+      "After release, contact Work and Income promptly to check what to provide."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Steps to Freedom Grant",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/steps-to-freedom-grant",
+    "updated": "24 June 2026"
+  },
+  "winter-energy-payment": {
+    "needs": [
+      "heating"
+    ],
+    "why": "Help with heating alongside specified payments.",
+    "checklist": [
+      "Check the qualifying payments and season on the page.",
+      "This is automatic for people who meet the criteria. Check with Work and Income if missing."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Winter Energy Payment",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/winter-energy-payment",
+    "updated": "18 September 2026"
+  },
+  "working-for-families": {
+    "needs": [
+      "children",
+      "sole-parent",
+      "early-childcare",
+      "school-care"
+    ],
+    "why": "Check support for families with dependent children separately with Inland Revenue.",
+    "checklist": [
+      "Check any temporary overseas income tax exemption with IRD first because applying can end it. For a restart or past year choose the relevant option on the application page.",
+      "For registration prepare family IRD numbers, estimated annual family income, adjustments, private child support and bank details.",
+      "In myIR open I want to and choose Register for Working for Families."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "Working for Families",
+    "url": "https://www.ird.govt.nz/working-for-families/apply",
+    "register": "https://www.ird.govt.nz/working-for-families/apply/register"
+  },
+  "familyboost": {
+    "needs": [
+      "early-childcare"
+    ],
+    "why": "Check help with eligible ECE fees paid by your household.",
+    "checklist": [
+      "Check eligibility and register once before claiming. Use a separate claim for each completed quarter.",
+      "Prepare children’s and any partner’s names, birth dates and IRD numbers, NZ bank details and the provider’s name, address and licence number.",
+      "Use a quarterly statement if available, otherwise invoices. You do not need both. Use PDFs or legible images if needed.",
+      "In myIR open FamilyBoost and select Claim FamilyBoost. For a prior quarter find it under FamilyBoost periods. Review the amounts before submitting."
+    ],
+    "reviewedOn": "2026-12-15",
+    "title": "FamilyBoost",
+    "url": "https://www.ird.govt.nz/familyboost/claim-your-familyboost",
+    "register": "https://www.ird.govt.nz/familyboost/register-for-familyboost"
+  }
+}

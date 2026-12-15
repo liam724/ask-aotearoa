@@ -77,7 +77,7 @@ for (const [name, transport] of [
     const client = new Client({ name: "test", version: "1" });
     try {
       await client.connect(transport());
-      assert.equal((await client.listTools()).tools.length, 2);
+      assert.equal((await client.listTools()).tools.length, 5);
       const call = (topic) =>
         client.callTool({ name: "find_nz_service", arguments: { topic } });
       assert.equal(
