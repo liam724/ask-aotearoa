@@ -1,76 +1,83 @@
+<img align="right" width="80" alt="" src="plugin/.claude-plugin/icon.png">
+
 # Ask Aotearoa
 
-Find the right public service in Aotearoa New Zealand and the official page where you can start. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts and the Māori Land Court.
+**Find the right New Zealand public service, the page you need and what to do next.** Ask in the AI chat you already use. You don’t need to know which agency, council or Māori service provider to start with.
 
-Ask Aotearoa is free, independent and open source. It is not a government service. You do not need a new account.
+[**Open in Claude**](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) · [**Download the guide for other chats**](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt)
 
-## Try it in your usual chat
+Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s usual limits apply. This is a community project with no government or iwi endorsement.
 
-1. [Download the small service guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt).
-2. Attach it to a new chat with the **+** or paperclip button. If your app cannot attach text files, open the guide and paste the text.
-3. Ask **“Use this guide to help me get my bond back. Where do I start?”**
+## Try it
 
-You can use the same guide in ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok, DeepSeek and other chats that accept text. Pasting the guide works for that conversation. It does not install a plugin. Your app's usage limits still apply.
+**In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. Claude has approved the plugin and publication is pending. If you can’t see Install yet, use the guide or [add the connector](#connect-once) below.
 
-Try “How do I find a Whānau Ora navigator near Rotorua?”, “Where do I renew a driver licence?” or “Which court handles succession to Māori land?”
+**In ChatGPT, Gemini, Copilot, Claude or another chat that accepts files**, [download the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt). Start a chat and attach the file with the **+** or paperclip button. It works in that conversation. No installation needed.
 
-## Connect it once
+Try asking this in a new chat with the plugin enabled or the guide attached.
 
-Ask Aotearoa has a free hosted connector. Copy this address.
+> Use Ask Aotearoa. I’m moving out of my flat. Where do I start to get my bond back? Show me the official link and the first step.
 
-```
+**Keep personal details out of chat.** A service name and, for local services, a town or region are enough. Leave out names, addresses, ID numbers, documents and whakapapa. [How privacy works](PRIVACY.md)
+
+## What makes it useful?
+
+“I need a police check” sounds simple. It can mean two different things. Ask Aotearoa prompts your assistant to check which one you mean.
+
+| What you need | Where to start |
+| --- | --- |
+| A copy of your own criminal record | [Request your record from the Ministry of Justice](https://www.justice.govt.nz/criminal-records/get-your-own/) |
+| Police vetting for a job or volunteer role | [Check the NZ Police guidance](https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service/vetting-faqs) and talk to the organisation arranging it |
+
+You can also ask in your own words.
+
+- “Where can I find a Whānau Ora navigator in Auckland?”
+- “How do I search Māori Land Court records?”
+- “I bought a used car. Do I need to register it again?”
+- “Which council handles my building consent?”
+
+The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Māori health providers, papakāinga, kōhanga reo and kura. You can use Māori words with or without macrons. Iwi, hapū and providers can confirm their own services and registration processes.
+
+## What to check
+
+The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) covers **72 selected services and 294 more Govt.nz guides** across 15 topics. The hosted version currently has 65 selected services. Use the download for the latest changes, including food assistance, emergency housing and myIR login help.
+
+The directory is a starting point. It can miss services or return an outdated link. Ask your assistant to open the source if it can browse. Check current fees, deadlines and eligibility with the organisation. Ask Aotearoa can’t see your records, decide what you qualify for or submit a form.
+
+## Connect once
+
+<details>
+<summary><strong>Claude Free, Mistral Le Chat and other apps that support custom connectors</strong></summary>
+
+Copy this address.
+
+```text
 https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp
 ```
 
-* **Claude** on the web or desktop, any plan. Open **Customize → Connectors → Add custom connector**, paste the address and choose no sign-in. The Free plan allows one custom connector.
-* **Mistral Le Chat**, including Free. Open **Connectors → Add connector → Custom MCP connector** and paste the address.
+- **Claude** · Open **Customize → Connectors → Add custom connector**. Name it **Ask Aotearoa**, paste the address and choose no authentication. [Claude Free allows one custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+- **Mistral Le Chat** · Open **Connectors → Add connector → Custom MCP connector** and paste the address.
+- **Other compatible apps** · Choose a remote MCP server using Streamable HTTP. No API key is needed.
 
-Then ask “Use Ask Aotearoa to find where I renew my passport.” The address was tested with a standard MCP client on 15 December 2026. It has not yet been tested inside each app, and menu names can change. Short topics you look up go to the hosted copy. Read the [privacy notice](PRIVACY.md) first.
+The connector sends short search topics to the hosted service. Only connect once if you already installed the Claude plugin.
 
-ChatGPT, Gemini, Copilot and Perplexity have no free way to add it in New Zealand that we could confirm. Use the guide above.
+</details>
 
-## Install on Claude Desktop without the hosted copy
+<details>
+<summary><strong>Claude Desktop with local search</strong></summary>
 
-[Download Ask Aotearoa for Claude Desktop](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa.mcpb). In Claude Desktop, open **Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension**. Choose the downloaded file and review the permissions. Some versions put Extensions directly under Settings. [Claude's instructions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+[Download the desktop extension](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa.mcpb). Follow [Claude’s installation instructions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop) and review the permissions. If your workspace supports local plugin uploads, you can use the [plugin ZIP](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa-plugin.zip) instead.
 
-If your Claude workspace supports plugin ZIP uploads, use the [complete plugin ZIP](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa-plugin.zip). Install one version only. These are independent downloads that run on your computer. The project has no official marketplace approval yet.
+Search runs on your computer. Your AI app still processes the chat. Download a fresh copy when the directory changes.
 
-## What to expect
+</details>
 
-This source version has 72 curated services and 294 more Govt.nz guides from 15 topic sections. The hosted service and downloads may be on earlier versions. It does not cover everything. If your question could mean more than one service, the assistant asks you which one you need.
-
-It includes Te Kāhui Māngai for iwi and hapū contacts, Whānau Ora, Te Kooti Whenua Māori (the Māori Land Court), papakāinga and Māori housing support, kaupapa Māori health providers, kōhanga reo and kura, and the choice between the Māori roll and the general roll. Iwi, hapū and providers speak for themselves. For registration, whakapapa or what a provider offers, contact them directly.
-
-You can type te reo Māori words with or without macrons. Whether you can hold a full conversation in te reo Māori depends on your assistant.
-
-Check the linked organisation for current forms, fees and deadlines. If your assistant can browse the web, ask it to open the page and show you what it checked. Ask Aotearoa cannot decide whether you are eligible, see your records or apply for you. Keep personal information, including whakapapa, out of chat. [Privacy](PRIVACY.md)
-
-Downloads are snapshots. Get a fresh copy from [Releases](https://github.com/liam724/ask-aotearoa/releases/latest) when the directory changes. [Suggest a service or report a broken link](https://github.com/liam724/ask-aotearoa/issues) using only public information.
-
-## For contributors
+## Help make it better
 
 Our ambition is to make New Zealand the easiest country in the world to navigate using AI.
 
-One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. The Māori content has not yet been reviewed by iwi, Māori service providers or speakers of te reo Māori. We welcome that review and will change wording or remove a listing on request. Listing an organisation does not mean it endorses this project. Write te reo Māori with macrons and use each organisation’s own name for itself.
+[Suggest a service or report a wrong answer](https://github.com/liam724/ask-aotearoa/issues/new/choose). Include the public search words, where you ended up and the link you expected. GitHub issues are public. Please leave out personal information.
 
-The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 72 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
+We welcome corrections from service providers, iwi, hapū and speakers of te reo Māori. The Māori content has yet to receive an independent community review.
 
-With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`. That plugin connects to the hosted copy.
-
-For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. The hosted service uses Cloudflare Workers with Workers Logs disabled in the configuration. Confirm the Free plan in the Cloudflare dashboard before deploying. Test with Wrangler locally before deploying and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
-
-MIT covers this project’s original code and guide. Third-party content and bundled dependencies retain their own terms.
-
-## How far does it go?
-
-There are 366 distinct destinations. We indexed 300 public guide URLs across [Govt.nz](https://www.govt.nz/)'s 15 browse sections. Six are also among the 72 curated routes, so the index adds 294. The guide names are search labels derived from public URLs. The catalogue is a snapshot and does not cover every agency, iwi, council, form or transaction.
-
-| Ask | What the assistant should check |
-| --- | --- |
-| I need a police check | Personal conviction history goes to Justice. Organisation-led vetting goes to Police. |
-| Register my car | First registration, renewing rego and transferring the registered person need different routes. |
-| How do I get my rental bond back? | Distinguish tenants and landlords before describing Bond Hub. |
-| I need a Whānau Ora navigator | Ask for a region, check the current Te Puni Kōkiri directory and locate the regional provider. |
-| I want to search Māori land records | Start with the court's Pātaka Whenua search guidance. Succession has a separate application. |
-
-The MCP supplies the route, next step and sometimes a clarifying question. The chat assistant needs browsing to verify live instructions. A link check cannot detect all changes in agency responsibilities or wording. The [test suite](test.js) checks routing and transport behaviour with examples chosen by the developer. It does not measure real-world completion rates.
+[How to contribute](CONTRIBUTING.md) · [How we check links and releases](DISTRIBUTION.md) · [Privacy](PRIVACY.md) · [MIT licence](LICENSE)
