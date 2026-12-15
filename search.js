@@ -10,6 +10,13 @@ const equivalents = new Map(
     visas: "visa",
     children: "child",
     kids: "child",
+    kid: "child",
+    passprot: "passport",
+    pasport: "passport",
+    lisence: "licence",
+    interpreters: "interpreter",
+    centres: "centre",
+    center: "centre",
     fines: "fine",
     paying: "pay",
     applying: "apply",
@@ -89,6 +96,14 @@ const specific = new Set([
   "tax-return",
   "gst-return",
   "myir-login",
+  "public-interpreters",
+  "nzsl-interpreters",
+  "access-msd-nzsl",
+  "access-msd-interpreter",
+  "msd-formats",
+  "msd-centre",
+  "msd-review",
+  "msd-review-medical",
 ]);
 const all = [...services.filter((s) => !specific.has(s.id)), ...guides];
 const index = all.map((service) => {
@@ -100,7 +115,7 @@ const freq = new Map();
 for (const { terms } of index)
   for (const w of terms) freq.set(w, 1 + (freq.get(w) ?? 0));
 const weak = new Set(
-  "public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renewal record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
+  "public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
     " ",
   ),
 );
@@ -124,6 +139,64 @@ function direct(...ids) {
     guidance,
     routes: ids.map((id) => route(services.find((s) => s.id === id))),
   };
+}
+
+// Keep contact needs alongside the task. An interpreter request must not
+// displace the urgent housing or food route or send other agencies to MSD.
+function workAndIncomeOptions(has, topic) {
+  const options = [];
+  const plain = has("plain") && has("language");
+  const noPhone =
+    /\b(no|without a|without|cannot|can't|can’t|don't have a|don’t have a) (phone|call|voice call)\b/i.test(
+      topic,
+    );
+  const offline =
+    /\b(no|without|without a|don't have|don't have a|don’t have|don’t have a) (internet|computer|smartphone|email)\b/i.test(
+      topic,
+    );
+  const visit =
+    has("centre", "office", "branch") ||
+    /\b(in[ -]person|face[ -]to[ -]face)\b/i.test(topic);
+  if (
+    has("nzsl", "relay", "deaf", "hearing", "speech") ||
+    (has("sign") && has("language")) ||
+    /\bwithout (a )?voice call\b/i.test(topic)
+  )
+    options.push("access-msd-nzsl");
+  else if (
+    !plain &&
+    has(
+      "interpreter",
+      "translation",
+      "translate",
+      "language",
+      "languages",
+      "reo",
+      "samoan",
+      "tongan",
+      "mandarin",
+      "cantonese",
+      "hindi",
+      "punjabi",
+      "korean",
+      "arabic",
+      "khmer",
+      "farsi",
+    )
+  )
+    options.push("access-msd-interpreter");
+  if (
+    plain ||
+    has("easyread", "braille") ||
+    (has("easy") && has("read")) ||
+    (has("large") && has("print")) ||
+    (has("alternate", "alternative", "accessible") && has("formats", "format"))
+  )
+    options.push("msd-formats");
+  if (offline && !noPhone && !visit && !options.length) options.push("msd");
+  if (visit || offline || (noPhone && !options.length))
+    options.push("msd-centre");
+  return options;
 }
 
 export function find(topic) {
@@ -197,7 +270,10 @@ export function find(topic) {
       "winz",
       "msd",
     ) ||
-      /\b(help|need)\b/i.test(topic) ||
+      /\b(help|need|ran out of|run out of|not enough)\b/i.test(topic) ||
+      /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
+        topic,
+      ) ||
       (keys.has("food") && keys.size === 1)) &&
     !has(
       "safety",
@@ -208,9 +284,41 @@ export function find(topic) {
       "recall",
       "hygiene",
     );
-  if (urgentHousing && food) return direct("emergency-housing", "food");
-  if (urgentHousing) return direct("emergency-housing");
-  if (food) return direct("food");
+  const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
+  const urgent = [];
+  if (urgentHousing) urgent.push("emergency-housing");
+  if (food) urgent.push("food");
+  if (urgent.length || msd) {
+    const access = workAndIncomeOptions(has, topic);
+    if (urgent.length) return direct(...urgent, ...access);
+    if (
+      has("decision", "decisions", "refusal", "declined") &&
+      has("challenge", "review", "appeal", "disagree", "dispute", "reconsider")
+    )
+      return direct(
+        has("medical") ? "msd-review-medical" : "msd-review",
+        ...access,
+      );
+    if (access.length) {
+      if (
+        has("power", "electricity", "heating") ||
+        (has("bill") && has("gas", "water"))
+      )
+        return direct("power", ...access);
+      if (has("public", "social", "state") && has("housing"))
+        return direct("social", ...access);
+      return direct(...access);
+    }
+  }
+
+  if (
+    has("interpreter") &&
+    !has("become", "job", "jobs", "training", "course")
+  ) {
+    if (has("nzsl") || (has("sign") && has("language")))
+      return direct("nzsl-interpreters");
+    return direct("public-interpreters");
+  }
 
   if (has("stolen", "stole", "theft")) {
     const vehicle = has("car", "vehicle", "van", "truck", "motorcycle");

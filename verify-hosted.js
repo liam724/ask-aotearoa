@@ -60,6 +60,10 @@ try {
   }));
   assert.deepEqual(entries.sort(byId), expected.sort(byId));
   const examples = [
+    "WINZ food grant in NZSL",
+    "Work and Income interpreter",
+    "WINZ in person",
+    "review a WINZ decision in te reo",
     "urgent food assistance",
     "nowhere to stay tonight",
     "Whānau Ora Ōtautahi",
