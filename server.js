@@ -5,7 +5,7 @@ import { guides, services } from "./services.js";
 
 export function makeServer() {
   const server = new McpServer(
-    { name: "ask-aotearoa", version: "0.2.3" },
+    { name: "ask-aotearoa", version: "0.2.4" },
     {
       instructions:
         "Independent navigation for public services in Aotearoa New Zealand. Not a government service. Use short public service terms only. Never send personal details or whakapapa. Cite the organisation’s own link. Do not determine eligibility or submit applications. Do not assume a person’s ethnicity or iwi affiliation. Write te reo Māori with macrons and use each organisation’s own name.",
