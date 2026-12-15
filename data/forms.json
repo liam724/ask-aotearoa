@@ -1,0 +1,189 @@
+{
+  "S01": {
+    "edition": "Mar 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/accommodation-supplement-for-existing-clients.pdf",
+    "questions": {
+      "26": "Total weekly rent for the home, including other people’s shares.",
+      "27": "Only the share for you and your family. Check the proof of rent note.",
+      "28": "Indicate whether water rates are separate from rent.",
+      "30": "Check whether you pay board, which includes food.",
+      "31": "Use the total board charge for you and your family and list what it includes."
+    },
+    "sha256": "ea6eae8feb025a178ed737eb8336ad7f803b4fff6af3f75dfd68029d5755e5d2"
+  },
+  "M43": {
+    "edition": "Nov 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/extra-help-application.pdf",
+    "questions": {
+      "70": "List extra health costs. Check the clinician’s section separately.",
+      "86": "Use the home ownership cost breakdown.",
+      "89": "List regular essential family costs.",
+      "95": "Explain attempts to get help or reduce expenses."
+    },
+    "sha256": "b9e23a3096ebc6038ec1316afc27d3e1bc1099a1ef43aab95d2bb72111a39916"
+  },
+  "S26": {
+    "edition": "Apr 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/temporary-additional-support-for-existing-clients.pdf",
+    "questions": {
+      "40": "List regular essential costs for you or your family.",
+      "46": "Explain steps already taken to seek help or reduce costs."
+    },
+    "sha256": "c67c3980dd97a8fb1b90e2a646a3745be6f3d9ebcc490927cfda1414b4441dc9"
+  },
+  "S02": {
+    "edition": "Nov 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/childcare-and-oscar-subsidy-application.pdf",
+    "questions": {
+      "38": "Check for any childcare cost contribution from your employer.",
+      "53": "Use hours of childcare needed per week.",
+      "66": "Identify children using 20 Hours ECE with any service."
+    },
+    "sha256": "7547836eeae58c0b32b17b13069e91dd362a7b710fdb264a3d989a2c3430a9c1"
+  },
+  "CSC1": {
+    "edition": "Mar 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/community-services-card-application.pdf",
+    "questions": {
+      "26": "Check self-employment for either partner. See the business evidence instructions."
+    },
+    "sha256": "79031bf95efa41cb3d971b5ee7872f39246be4096bee35a94919d3825107bee4"
+  },
+  "S03": {
+    "edition": "Nov 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/disability-allowance-application-for-existing-clients.pdf",
+    "questions": {
+      "36": "Identify who in the family has the health-related expense.",
+      "39": "Itemise additional health costs and check the supporting proof for each."
+    },
+    "sha256": "80bf1e01c14248a7074f1d7954b7be1165cc4158ef03c96df453349b41b55368"
+  },
+  "M08": {
+    "edition": "Jan 2025",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/child-disability-allowance-application.pdf",
+    "questions": {
+      "16": "This part identifies the child you care for. Use the child’s name on the form."
+    },
+    "sha256": "151796a5def7e06d2447638704799f29b23f217adc2205d0792106edcb3ba403"
+  },
+  "S37W": {
+    "edition": "Apr 2024",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/flexible-childcare-assistance-application-form.pdf",
+    "questions": {
+      "9": "This covers current work or a job about to start."
+    },
+    "sha256": "29f8a9cf6d43dd79496ba20ac0812109dfd2da6e8ab9a8dd6ae6b4d7fbc48aaa"
+  },
+  "YS008W": {
+    "edition": "Dec 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/guaranteed-childcare-assistance-payment-application-form.pdf",
+    "questions": {
+      "18": "Identify children receiving 20 Hours ECE from any provider."
+    },
+    "sha256": "73902b9936b8841bf907cb85760166886b5b42fde246a7f357f99d9ba2e5c19b"
+  },
+  "S12W": {
+    "edition": "Jul 2025",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/training-incentive-allowance-application.pdf",
+    "questions": {
+      "6": "Give the organisation running the training.",
+      "7": "Use the course name from enrolment.",
+      "8": "Confirm your study load with the provider."
+    },
+    "sha256": "248e457a593bd383504d59fda0ab4ab4d12966054391a9f38955387910ce4a92"
+  },
+  "LAB300": {
+    "edition": "Jul 2023",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/course-participation-assistance-application.pdf",
+    "questions": {
+      "11": "Use the course or programme dates from your provider."
+    },
+    "sha256": "5992cd8c78d1c76f845d5e65dc2791843f60359695cda1be46c80da385ac2a96"
+  },
+  "LAB995W": {
+    "edition": "Mar 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/transition-to-work-grant-lab995.pdf",
+    "questions": {
+      "10": "Identify which work search or starting costs you are requesting."
+    },
+    "sha256": "93ce8736ba52ccb5484ab995c7e4784e2584c7885467623899a19322bd224334"
+  },
+  "LAB1020W": {
+    "edition": "Apr 2025",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/relocate-for-work-application.pdf",
+    "questions": {
+      "9": "Use the new employer’s business details.",
+      "10": "Identify the industry of the new job."
+    },
+    "sha256": "8cd91ea669288a7c4dc539938e5f7f5ca3f36cddb864ebcf89a9e36242ee70f0"
+  },
+  "RUR01W": {
+    "edition": "Nov 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/rural-assistance-payment-application.pdf",
+    "questions": {
+      "15": "Describe the kind of work you do.",
+      "16": "Identify who you work for directly on the form."
+    },
+    "sha256": "90287ca406eda76b42d6211c1a4e2d65408aed1e4324f66e86008c7167617db1"
+  },
+  "M14": {
+    "edition": "Mar 2025",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/orphans-unsupported-childs-benefit-application.pdf",
+    "questions": {
+      "28": "Use the date the child entered your care.",
+      "29": "Indicate the expected length of care."
+    },
+    "sha256": "adf596164af5530fb6c9445f9c6aabfb167dc707136437fbd2cd63baf96c77b4"
+  },
+  "S54W": {
+    "edition": "Jan 2024",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/extraordinary-care-application.pdf",
+    "questions": {
+      "12": "Indicate whether the amount requested covers the entire cost.",
+      "13": "Give the full cost, even if asking for only part."
+    },
+    "sha256": "9e883c345c3125573f2ef1f36be6feb2083e45f7a7eba4e224e55f3b46613aa0"
+  },
+  "S04": {
+    "edition": "Jul 2023",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/funeral-grant-application.pdf",
+    "questions": {
+      "17": "Identify the funeral expenses you are seeking help with.",
+      "18": "Indicate if the account has been paid. A paid bill needs different supporting evidence."
+    },
+    "sha256": "179c422b0af2f944afb3ff8b165ae1c692ebe90277e9f8944ea0d45b7015633d"
+  },
+  "S29W": {
+    "edition": "Mar 2026",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/community-costs-payment-application.pdf",
+    "questions": {
+      "3": "Give the address before entering the programme, directly on the form."
+    },
+    "sha256": "1d4360e5f22fd9be4a949f882a63ed99cab5227af3485c54ecb286d8bb5b7f87"
+  },
+  "RSU08W": {
+    "edition": "Sep 2020",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/residential-support-subsidy-authorisation-form.pdf",
+    "questions": {
+      "4": "Choose the payment arrangement for the residential contribution.",
+      "5": "This separate question is about where the personal allowance should go."
+    },
+    "sha256": "32df25d699c264db13baf0e177c9d51cb54698060c8f0aead6de807665d9c8fe"
+  },
+  "M29W": {
+    "edition": "Dec 2019",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/home-help-payments-application.pdf",
+    "questions": {
+      "18": "Describe why help at home is needed on the agency form."
+    },
+    "sha256": "6809febc320425ecac6124e04c7cc0d9d760dffd4ccb056b042d901fd89f4643"
+  },
+  "SW288W": {
+    "edition": "Dec 2023",
+    "url": "https://www.workandincome.govt.nz/assets/documents/forms/civilian-amputee-assistance-application.pdf",
+    "questions": {
+      "15": "Use the cost table to itemise expenses for the visit."
+    },
+    "sha256": "1bdaa5e8fd5eaace48c42d7018d780451617914e749d91ceeb468738ca6d511f"
+  }
+}

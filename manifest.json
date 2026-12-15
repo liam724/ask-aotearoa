@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "ask-aotearoa",
   "display_name": "Ask Aotearoa",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Find public services in Aotearoa New Zealand, including kaupapa Māori services. Official links and next steps. Independent, read-only and local.",
   "author": { "name": "liam724" },
   "license": "MIT",
@@ -13,6 +13,9 @@
   },
   "tools": [
     { "name": "find_nz_service", "description": "Find a service by topic" },
-    { "name": "list_nz_services", "description": "Browse the catalogue" }
+    { "name": "list_nz_services", "description": "Browse the catalogue" },
+    { "name": "search_nz_government", "description": "Search NZ agency directories" },
+    { "name": "explore_nz_support", "description": "Find financial support options and official calculators" },
+    { "name": "prepare_nz_application", "description": "Prepare documents and understand a form" }
   ]
 }

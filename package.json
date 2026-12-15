@@ -1,12 +1,14 @@
 {
   "name": "ask-aotearoa",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Read-only MCP navigation for public services in Aotearoa New Zealand.",
   "scripts": {
     "test": "node --test",
     "start": "node stdio.js",
     "check": "node check.js",
     "sources:refresh": "node refresh-sources.js",
+    "directories:refresh": "node refresh-directories.js",
+    "guidance:check": "node refresh-directories.js --guidance",
     "deploy:hosted": "sh deploy-hosted.sh",
     "verify:hosted": "node verify-hosted.js"
   },

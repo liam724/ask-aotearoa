@@ -1,0 +1,165 @@
+{
+  "employment": {
+    "name": "Employment New Zealand",
+    "host": "www.employment.govt.nz",
+    "parts": 1,
+    "sections": "employment-new-zealand fair-work-practices leave-and-holidays starting-employment resolving-problems pay-and-hours ending-employment"
+  },
+  "consumer": {
+    "name": "Consumer Protection",
+    "host": "www.consumerprotection.govt.nz",
+    "parts": 1,
+    "sections": "help-product-service general-help research-and-resources buy-with-confidence-know-your-consumer-rights contact-us"
+  },
+  "disability": {
+    "name": "Disability Support Services",
+    "host": "www.disabilitysupport.govt.nz",
+    "parts": 3,
+    "sections": "disabled-people carers improving-dss training-and-support-hosted-flexible-funding"
+  },
+  "whaikaha": {
+    "name": "Whaikaha",
+    "host": "www.whaikaha.govt.nz",
+    "parts": 6,
+    "sections": "resources contact-us know-your-rights"
+  },
+  "health": {
+    "name": "Health New Zealand",
+    "host": "www.healthnz.govt.nz",
+    "parts": 5,
+    "sections": "hospitals-services health-topics languages-alternate-formats contact-us online-phone-healthcare websites-and-apps"
+  },
+  "tkm": {
+    "name": "Te Kāhui Māngai",
+    "host": "www.tkm.govt.nz",
+    "legacy": true,
+    "sections": "iwi region rmagroups localauthority regionalauthority glossary"
+  },
+  "realme": {
+    "name": "RealMe",
+    "host": "www.realme.govt.nz",
+    "sections": "en-nz"
+  },
+  "business": {
+    "name": "Business.govt.nz",
+    "host": "www.business.govt.nz",
+    "sections": "tax-and-money people-and-leave operations strategy-and-performance business-stage-or-type browse-our-resource-library contact-us"
+  },
+  "register": {
+    "name": "Companies Register",
+    "host": "companies-register.companiesoffice.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "help-centre"
+  },
+  "companies": {
+    "name": "Companies Office",
+    "host": "www.companiesoffice.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "all-registers data-services"
+  },
+  "nzbn": {
+    "name": "New Zealand Business Number",
+    "host": "www.nzbn.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "using-the-nzbn whats-an-nzbn get-an-nzbn manage-your-nzbn"
+  },
+  "commerce": {
+    "name": "Commerce Commission",
+    "host": "www.comcom.govt.nz",
+    "parts": 6,
+    "slash": true,
+    "sections": "business consumers report-a-concern contact-us"
+  },
+  "tribunal": {
+    "name": "Disputes Tribunal",
+    "host": "www.disputestribunal.govt.nz",
+    "destination": "disputestribunal.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "going-to-a-hearing how-to-make-a-claim can-help-with contact-us"
+  },
+  "justice": {
+    "name": "Ministry of Justice",
+    "host": "www.justice.govt.nz",
+    "parts": 3,
+    "slash": true,
+    "sections": "contact-us tribunals courts family fines criminal-records accessibility-support services licences-certificates maori-land-treaty"
+  },
+  "energy": {
+    "name": "Electricity Authority",
+    "host": "www.ea.govt.nz",
+    "sections": "your-power contact-us"
+  },
+  "eeca": {
+    "name": "EECA",
+    "host": "www.eeca.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "for-homes for-businesses co-funding-and-support"
+  },
+  "tamariki": {
+    "name": "Oranga Tamariki",
+    "host": "www.orangatamariki.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "caregiving working-with-children children-in-our-care support-for-families adoption youth-justice worried-about-a-child-tell-us"
+  },
+  "housing": {
+    "name": "Ministry of Housing and Urban Development",
+    "host": "www.hud.govt.nz",
+    "parts": 3,
+    "sections": "funding-and-support our-work"
+  },
+  "land": {
+    "name": "Toitū Te Whenua Land Information New Zealand",
+    "host": "www.linz.govt.nz",
+    "sections": "guidance products-services contact-us"
+  },
+  "safetravel": {
+    "name": "SafeTravel",
+    "host": "www.safetravel.govt.nz",
+    "sections": "destinations before-you-go while-you-re-away contact-us forms-resources"
+  },
+  "nzqa": {
+    "name": "NZQA",
+    "host": "www.nzqa.govt.nz",
+    "parts": 1,
+    "slash": true,
+    "sections": "ncea qualifications-standards"
+  },
+  "education": {
+    "name": "Study with New Zealand",
+    "host": "www.studywithnewzealand.govt.nz",
+    "sections": "en"
+  },
+  "heritage": {
+    "name": "Heritage New Zealand Pouhere Taonga",
+    "host": "www.heritage.org.nz",
+    "sections": "resources places tira-maori archaeology archaeological-authority-application"
+  },
+  "worksafe": {
+    "name": "WorkSafe",
+    "host": "www.worksafe.govt.nz",
+    "parts": 36,
+    "sections": "managing-health-and-safety tools-registers-resources notifications apply topic-and-industry"
+  },
+  "conservation": {
+    "name": "Department of Conservation",
+    "host": "www.doc.govt.nz",
+    "sections": "parks-and-recreation get-involved/apply-for-permits"
+  },
+  "msd": {
+    "name": "Work and Income",
+    "host": "www.workandincome.govt.nz",
+    "parts": 8,
+    "sections": "eligibility housing on-a-benefit online-services products work about-work-and-income/contact-us about-work-and-income/our-services"
+  },
+  "ird": {
+    "name": "Inland Revenue",
+    "host": "www.ird.govt.nz",
+    "sections": "child-support contact-us familyboost fees-free gst income-tax kiwisaver managing-my-tax maori myir-help paid-parental-leave property roles student-loans unclaimedmoney working-for-families"
+  }
+}

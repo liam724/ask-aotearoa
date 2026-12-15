@@ -74,7 +74,11 @@ The Claude plugin and other connected apps use the same hosted directory. Update
 
 The directory includes all 78 councils. It can point you to a local site and suggest what to search for there. It only knows some local forms and place names. For a council task, give a town or district and leave out the street address. Confirm service areas, deadlines and fees with the organisation.
 
-For Work and Income and Inland Revenue, the assistant can also search page addresses published by the agencies. Try “Where can I update a FamilyBoost claim?” The [weekly check](.github/workflows/check.yml) prepares updates for review. A matching address is a lead. Ask your assistant to check the current page, or open it yourself if your app cannot browse.
+The MCP can search page addresses from [27 public websites](data/agencies.json), including Te Kāhui Māngai. Ask “Where do I apply online to the Disputes Tribunal?” With your permission, hosted search can recheck a matching sitemap where available. A sitemap lists links. Open the page to check current rules. If the check fails, the assistant can still use the dated directory. [Daily checks](.github/workflows/directories.yml) prepare changes for review.
+
+For help with costs, try “What could help with rent and preschool fees? Show me the official calculators and an NZSL contact.” The MCP can suggest programmes to check and help you prepare for 56 types of support. Only the agency decides what you qualify for.
+
+For paperwork, try “On the Accommodation Supplement form S01, how are questions 26 and 27 different?” Check the printed form code and edition. Only selected questions have explanations. Keep your answers, bank details and documents on the agency’s site or paper form.
 
 We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save.
 

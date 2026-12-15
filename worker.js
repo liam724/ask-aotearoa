@@ -31,7 +31,7 @@ export default {
       enableJsonResponse: true,
       maxRequestBodySize: 16384,
     });
-    const server = makeServer();
+    const server = makeServer((url, init) => fetch(url, init));
     try {
       await server.connect(transport);
       return privateResponse(await transport.handleRequest(request));

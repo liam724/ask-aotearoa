@@ -6,7 +6,7 @@ For a wrong link or missing service, [suggest a correction](https://github.com/l
 
 ## What the project can access
 
-The hosted directory is public. It has no user accounts or permission to access a maintainer’s computer. It matches topics against bundled public information in memory. It cannot fetch requests on your behalf, access government records, read local files, make payments or submit forms. The chat application may have separate tools and permissions. Review those independently.
+The hosted directory is public. It has no user accounts or permission to access a maintainer’s computer. It matches topics against bundled public information in memory. Hosted search can recheck one fixed public agency sitemap at a time. The app supplies the address and rejects redirects. The MCP cannot fetch arbitrary URLs, access government records, read local files, make payments or submit forms. The chat application may have separate tools and permissions. Review those independently.
 
 Use a trusted release for local search. The desktop extension runs code with the access granted by your client. The guide is a plain text alternative. See [privacy](PRIVACY.md) for what clients and hosting providers may receive.
 

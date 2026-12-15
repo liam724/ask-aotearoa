@@ -41,10 +41,54 @@ try {
   const version = client.getServerVersion();
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map((t) => t.name).sort(), [
+    "explore_nz_support",
     "find_nz_service",
     "list_nz_services",
+    "prepare_nz_application",
+    "search_nz_government",
   ]);
   assert.ok(tools.every((t) => t.annotations?.readOnlyHint === true));
+  const search = tools.find((t) => t.name === "search_nz_government");
+  assert.equal(search.annotations.openWorldHint, true);
+  assert.ok(search.inputSchema.properties.liveIndex);
+  for (const [keywords, expected] of [
+    ["sick leave", "www.employment.govt.nz/leave-and-holidays/sick-leave"],
+    ["Ngāi Tahu", "www.tkm.govt.nz/iwi/ngai-tahu/"],
+    [
+      "Disputes Tribunal apply online",
+      "disputestribunal.govt.nz/how-to-make-a-claim/apply-online/",
+    ],
+  ]) {
+    const r = await call("search_nz_government", { keywords });
+    assert.equal(r.mode, "snapshot");
+    assert.equal(r.leads[0].url, "https://" + expected);
+  }
+  const shortlist = await call("explore_nz_support", {
+    needs: ["rent", "early-childcare", "sole-parent"],
+    access: "nzsl",
+  });
+  for (const key of [
+    "familyboost",
+    "working-for-families",
+    "accommodation-supplement",
+    "childcare-subsidy",
+    "sole-parent-support",
+  ])
+    assert.ok(shortlist.options.some((row) => row.programme === key));
+  assert.equal(shortlist.checks.length, 2);
+  const checklist = await call("prepare_nz_application", {
+    programme: "familyboost",
+  });
+  assert.ok(checklist.checklist.some((s) => s.includes("quarterly statement")));
+  const form = await call("prepare_nz_application", {
+    programme: "accommodation-supplement",
+    form: "S01",
+    question: 27,
+  });
+  assert.match(form.formGuide.explanation, /share/);
+  console.log(
+    "Agency search, support shortlist, checklist and numbered form guidance passed.",
+  );
   const listing = await call("list_nz_services", {});
   console.log(
     url.hostname,
