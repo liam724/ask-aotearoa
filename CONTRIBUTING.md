@@ -1,0 +1,33 @@
+# Contributing to Ask Aotearoa
+
+Start with a question someone would actually ask. A public link and an example are enough to [suggest a change](https://github.com/liam724/ask-aotearoa/issues/new/choose). Leave out case details, identifiers and whakapapa.
+
+## Add a route
+
+1. Open the organisation’s own page. Check who it serves and find the action someone can take there. Prefer public instructions over a login or a PDF. Label independent directories clearly.
+2. Add a unique ID, title, destination, everyday search terms and first step in [services.js](services.js). Keep changing details like fees and deadlines on the source page. Use macrons and each organisation’s own name. Respect requests to correct or remove a listing.
+3. If two tasks sound alike, add a question to [navigation.js](navigation.js). Use [search.js](search.js) for matching rules. Check both with and without macrons.
+4. Add examples to [routing.test.js](routing.test.js) or [test.js](test.js). Include a paraphrase and a nearby topic that should go somewhere else. Check every result for irrelevant links.
+5. Check the counts in the README and distribution notes when the directory changes. Open a pull request with the source links, date checked and test results.
+
+## How it works
+
+The same registry supplies the MCP server and text guide. The matcher uses local data and returns a search hint scoped to the source domain. It requires no model or search subscription. The caller handles browsing.
+
+The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Six overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
+
+## Run locally
+
+With Node 24 and zip installed, run the following from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm test
+sh build.sh
+```
+
+Run `npm start` for stdio, `npm run check` for public link checks and `npm run verify:hosted` to compare the public Worker with this checkout. The latter two make network requests. The tests cover selected queries and protocol behaviour. They do not measure real-world completion rates.
+
+[worker.js](worker.js) serves stateless Streamable HTTP at `/mcp`. The [Claude plugin](plugin) connects to the hosted service. The release build packages a local server for the downloadable ZIP. In Claude Code, use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
+
+Read [DISTRIBUTION.md](DISTRIBUTION.md) before deploying or publishing.

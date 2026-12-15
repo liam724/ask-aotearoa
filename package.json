@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test",
     "start": "node stdio.js",
-    "check": "node check.js"
+    "check": "node check.js",
+    "verify:hosted": "node verify-hosted.js"
   },
   "repository": {
     "type": "git",
