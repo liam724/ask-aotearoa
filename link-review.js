@@ -2,6 +2,14 @@
 // A change prompts a review. A match cannot confirm current policy.
 export const expectedTopics = new Map(
   Object.entries({
+    "public-interpreters": "accessing interpreting services",
+    "nzsl-interpreters": "nzsl interpreters",
+    "access-msd-nzsl": "hard of hearing",
+    "access-msd-interpreter": "other languages",
+    "msd-formats": "alternate formats",
+    "msd-centre": "service centre",
+    "msd-review": "review of a decision",
+    "msd-review-medical": "review of a medical decision",
     "renew-dog-wellington": "re-register your dog",
     food: "food",
     "emergency-housing": "emergency housing",

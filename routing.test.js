@@ -133,3 +133,63 @@ test("clarify first registration or renewal for Wellington City", () => {
   assert.match(find(topic).question, /first.*renew/);
   assert.deepEqual(ids(topic), ["dog-wellington", "renew-dog-wellington"]);
 });
+
+for (const [topic, expected] of Object.entries({
+  "WINZ NZ Sign Language interpreter": ["access-msd-nzsl"],
+  "contact MSD by text hard of hearing": ["access-msd-nzsl"],
+  "Work and Income NZ Relay": ["access-msd-nzsl"],
+  "talk to WINZ in te reo Māori": ["access-msd-interpreter"],
+  "Samoan Work and Income language line": ["access-msd-interpreter"],
+  "Work and Income large print": ["msd-formats"],
+  "Easy Read benefit information from MSD": ["msd-formats"],
+  "visit a Work and Income office": ["msd-centre"],
+  "WINZ service centre near me": ["msd-centre"],
+  "review MSD decision": ["msd-review"],
+  "Work and Income review of a medical decision": ["msd-review-medical"],
+  "WINZ food grant in NZSL": ["food", "access-msd-nzsl"],
+  "I need a WINZ interpreter and emergency housing": [
+    "emergency-housing",
+    "access-msd-interpreter",
+  ],
+  "Winz review decision Easy Read": ["msd-review", "msd-formats"],
+  "ran out of groceries": ["food"],
+  "kai for my kids": ["food"],
+  "Whānau Ora Te Whanganui-a-Tara": ["mahutonga", "whanau-ora"],
+}))
+  test("specific route · " + topic, () =>
+    assert.deepEqual(ids(topic), expected),
+  );
+
+for (const topic of [
+  "NZSL interpreter at court",
+  "school interpreter",
+  "IRD decision review",
+  "apply for a passport",
+  "Māori language classes",
+  "Work and Income student loan",
+  "MSD password reset",
+])
+  test("keep specialist Work and Income links scoped · " + topic, () => {
+    assert.ok(!ids(topic).some((id) => /^(access-msd-|msd-)/.test(id)));
+  });
+
+for (const [topic, expected] of Object.entries({
+  "WINZ in person": ["msd-centre"],
+  "Work and Income face-to-face": ["msd-centre"],
+  "What if I don't have a computer for WINZ": ["msd", "msd-centre"],
+  "No phone and need emergency housing": ["emergency-housing", "msd-centre"],
+  "Work and Income help for my power bill in Samoan": [
+    "power",
+    "access-msd-interpreter",
+  ],
+  "I need Work and Income help in plain language": ["msd-formats"],
+  "Which services offer NZSL interpreters": ["nzsl-interpreters"],
+  "How do I ask a government department for an interpreter": [
+    "public-interpreters",
+  ],
+  "Appeal my WINZ refusal": ["msd-review"],
+  "not enough kai for the whānau": ["food"],
+}))
+  test("access and task · " + topic, () =>
+    assert.deepEqual(ids(topic), expected),
+  );

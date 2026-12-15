@@ -93,6 +93,21 @@ for (const [name, transport] of [
         const result = JSON.parse((await call(topic)).content[0].text);
         assert.equal(result.routes[0].id, id);
       }
+      for (const [topic, expected] of [
+        ["We have run out of kai", ["food"]],
+        ["WINZ in person", ["msd-centre"]],
+        ["WINZ food grant in NZSL", ["food", "access-msd-nzsl"]],
+        [
+          "review a WINZ decision in te reo",
+          ["msd-review", "access-msd-interpreter"],
+        ],
+      ]) {
+        const result = JSON.parse((await call(topic)).content[0].text);
+        assert.deepEqual(
+          result.routes.map((r) => r.id),
+          expected,
+        );
+      }
       assert.equal((await call("123456789")).isError, true);
       const list = await client.callTool({
         name: "list_nz_services",

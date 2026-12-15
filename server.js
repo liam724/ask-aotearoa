@@ -25,7 +25,7 @@ export function makeServer() {
     {
       title: "Find a New Zealand service",
       description:
-        'Find the right public service in Aotearoa New Zealand, including kaupapa Māori services, iwi contacts and Māori land matters. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". Use the response question if ambiguous. Open the link and follow the relevant official action before advising. No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
+        'Find the right public service in Aotearoa New Zealand, including kaupapa Māori services, iwi contacts and Māori land matters. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". Keep words that describe urgency or access, such as "tonight", "NZSL" or "in person". Use the response question if ambiguous. Open the link and follow the relevant official action before advising. No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
       inputSchema: {
         topic: z
           .string()
