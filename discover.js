@@ -1,25 +1,35 @@
-// Read public navigation metadata only. Never follow links from user input.
+// Public guide paths only. No page text is stored. Never follow user input.
 import { writeFile } from "node:fs/promises";
+import { setTimeout as wait } from "node:timers/promises";
 const origin = "https://www.govt.nz";
 async function read(path) {
   const res = await fetch(origin + path, {
-    redirect: "error", signal: AbortSignal.timeout(25000),
+    redirect: "manual", signal: AbortSignal.timeout(25000),
     headers: {"User-Agent":"AskAotearoaDirectory/0.2 (+https://github.com/liam724/ask-aotearoa)"}
   });
+  if (res.status === 404 || (path.startsWith('/browse/') && [301,302].includes(res.status))) return "";
   if (!res.ok) throw Error(path + " HTTP " + res.status);
   return res.text();
 }
 const robots = await read("/robots.txt");
 if (/html|incapsula/i.test(robots.slice(0,100))) throw Error("robots.txt unavailable");
-console.log("Crawl guidance",robots.slice(0,1200).replaceAll(/[\r\n]/g," | "));
-if (/^Disallow:\s*\/(?:\s*$|sitemap)/im.test(robots)) throw Error("Check robots.txt manually");
-const xml = await read("/sitemap.xml");
-if (!xml.includes("<urlset")) throw Error("No URL set. Review publisher index.");
+if (/^Disallow:[ \t]*\/(?:[ \t]*$|sitemap|browse)/im.test(robots)) throw Error("Check robots.txt manually");
 const pages = new Set();
-for (const [,link] of xml.matchAll(/<loc>\s*(https:\/\/www\.govt\.nz\/browse\/[a-z0-9/-]+)\s*<\/loc>/g)) {
-  const path = new URL(link).pathname.slice(8).replace(/\/$/,"");
-  if (path.split("/").length >= 3 && path.length < 280) pages.add(path);
+function extract(body) {
+  for (const [,path] of body.matchAll(/(?:<loc>\s*|href=["'])(?:https:\/\/www\.govt\.nz)?\/?browse\/([a-z0-9-]+(?:\/[a-z0-9-]+)*)\/?(?:["']|<\/loc>)/gi)) {
+    if (path.length < 280) pages.add(path);
+  }
+}
+extract(await read("/sitemap.xml"));
+if (pages.size < 100) {
+  extract(await read("/"));
+  const categories=[...pages].filter(p=>!p.includes("/")).slice(0,25);
+  console.log("Reading",categories.length,"public category pages");
+  for (const category of categories) {
+    await wait(1100);
+    extract(await read("/browse/"+category+"/"));
+  }
 }
 if (pages.size < 100) throw Error("Incomplete index: "+pages.size);
-console.log("Found",pages.size,"Govt.nz guides");
+console.log("Found",pages.size,"Govt.nz guides and topics");
 await writeFile("guides.json",JSON.stringify([...pages].sort(),null,2)+"\n");
