@@ -7,16 +7,19 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 | Route | Status | Next action |
 | --- | --- | --- |
 | Text guide, MCPB and plugin ZIP on GitHub Releases | Working. The v0.2.0 files match a fresh build of commit `1fb4f64` | None |
-| Hosted `/mcp` endpoint on Cloudflare Workers Free | Not deployed. Tested locally with Wrangler and an MCP SDK client | Deploy, see below |
-| Claude directory | Not submitted. Needs the hosted endpoint | Deploy, then submit the connector and the plugin |
-| ChatGPT plugin directory | Not submitted. Needs the hosted endpoint and a verified OpenAI Platform identity | Deploy, then submit |
-| Official MCP Registry | Not published. Needs the hosted endpoint | Deploy, then publish `server.json` |
-| Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Deploy, then test on free accounts |
+| Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working. Deployed 15 December 2026 and verified from outside Cloudflare with an MCP SDK client | Confirm the Free plan in the dashboard |
+| Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
+| Claude directory | Not submitted | Owner submits the connector, then the plugin |
+| ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
+| Official MCP Registry | Not published | Owner publishes `server.json` |
+| Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
 Nothing here is approved or listed by any store.
 
 ## Deploy the endpoint
+
+The public copy was deployed with `npx wrangler deploy` to an account with no other Workers. The token used could not read billing, so the plan was not confirmed by API. Redeploy the same way after merging changes to the server or directory.
 
 The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 260 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
 
@@ -27,7 +30,7 @@ Either route works.
 * **Dashboard.** Workers & Pages → Create → Import a repository → choose `liam724/ask-aotearoa`. Keep the default deploy command `npx wrangler deploy`. Pushes to `main` then redeploy automatically.
 * **Your computer.** With Node 24, run `npm ci --ignore-scripts`, `npx wrangler login`, then `npx wrangler deploy`.
 
-The address will be `https://ask-aotearoa.<your-subdomain>.workers.dev/mcp`.
+The address is `https://ask-aotearoa.<your-subdomain>.workers.dev/mcp`. Choose a subdomain with no personal details in it.
 
 ## Verify the endpoint
 
@@ -40,7 +43,7 @@ Run these from outside Cloudflare.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
 
-After it passes, add the address and the operator's name to [PRIVACY.md](PRIVACY.md) and the README.
+All six passed for the public copy on 15 December 2026.
 
 ## Claude
 
@@ -49,7 +52,7 @@ Source: [directory publishing](https://claude.com/docs/directory/publish.md), [c
 * The portal at `claude.ai/directory/manage` accepts two types. A remote MCP connector by URL, and a plugin folder in a public GitHub repository. Anthropic suggests submitting the connector first, then the plugin pointing at the same URL.
 * Desktop extension (MCPB) submissions are no longer accepted. A plugin that declares a `.mcpb` server is held in review. The MCPB stays here as a manual Claude Desktop install only.
 * The submitter needs a paid Claude plan and must accept the Software Directory Terms. Only the account owner can do that.
-* In ordinary Claude chat, a plugin's local server is ignored. Only a remote server appears. So before submitting the plugin, change `mcpServers` in [plugin.json](plugin/.claude-plugin/plugin.json) to `{"ask-aotearoa":{"type":"http","url":"https://…/mcp"}}`, drop the `network` entry, and run `claude plugin validate ./plugin`.
+* In ordinary Claude chat, a plugin's local server is ignored. Only a remote server appears. So [plugin.json](plugin/.claude-plugin/plugin.json) points at the hosted endpoint. `build.sh` still swaps in the local MCPB for the downloadable ZIP. Run `claude plugin validate ./plugin` before submitting.
 * People on any plan, including Free, can add the endpoint themselves under Customize → Connectors → Add custom connector with no sign-in. Free allows one custom connector.
 * Connector form: URL, name, one-line summary, description, one to five categories, documentation URL, privacy policy URL, support contact, icon, use cases, company name and contact, authentication (none), data handling, confirmation that every tool was tested, compliance acknowledgements. At least three example prompts.
 * Review risks. A `workers.dev` address is not mentioned in the rules, but the policy expects you to control the server's domain. The tools return links to third-party sites the project does not control. Say both plainly in the form.

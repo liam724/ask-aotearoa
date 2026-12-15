@@ -12,11 +12,26 @@ You can use the same guide in ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok
 
 Try “How do I find a Whānau Ora navigator near Rotorua?”, “Where do I renew a driver licence?” or “Which court handles succession to Māori land?”
 
-## Install once on Claude Desktop
+## Connect it once
+
+Ask Aotearoa has a free hosted connector. Copy this address.
+
+```
+https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp
+```
+
+* **Claude** on the web or desktop, any plan. Open **Customize → Connectors → Add custom connector**, paste the address and choose no sign-in. The Free plan allows one custom connector.
+* **Mistral Le Chat**, including Free. Open **Connectors → Add connector → Custom MCP connector** and paste the address.
+
+Then ask “Use Ask Aotearoa to find where I renew my passport.” The address was tested with a standard MCP client on 15 December 2026. It has not yet been tested inside each app, and menu names can change. Short topics you look up go to the hosted copy. Read the [privacy notice](PRIVACY.md) first.
+
+ChatGPT, Gemini, Copilot and Perplexity have no free way to add it in New Zealand that we could confirm. Use the guide above.
+
+## Install on Claude Desktop without the hosted copy
 
 [Download Ask Aotearoa for Claude Desktop](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa.mcpb). In Claude Desktop, open **Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension**. Choose the downloaded file and review the permissions. Some versions put Extensions directly under Settings. [Claude's instructions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
 
-If your Claude workspace supports plugin ZIP uploads, use the [complete plugin ZIP](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa-plugin.zip). Install one version only. These are independent downloads. The project has no official marketplace approval or public hosted endpoint yet.
+If your Claude workspace supports plugin ZIP uploads, use the [complete plugin ZIP](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa-plugin.zip). Install one version only. These are independent downloads that run on your computer. The project has no official marketplace approval yet.
 
 ## What to expect
 
@@ -34,9 +49,9 @@ One registry powers the MCP tools and the portable guide. Add a destination, ali
 
 The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 65 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
 
-With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
+With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`. That plugin connects to the hosted copy.
 
-For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. Test with Wrangler locally before deploying. Use a free account with enforced limits, review host logging and privacy terms, and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
+For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. The public copy runs on Cloudflare Workers Free with logging off. Test with Wrangler locally before deploying and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
 
 MIT covers this project’s original code and guide. Third-party content and bundled dependencies retain their own terms.
 
