@@ -11,7 +11,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
 | Claude directory | Not submitted | Owner submits the connector, then the plugin |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
-| Official MCP Registry | Not published. `server.json` is ready | Run the **Publish to MCP Registry** workflow in Actions |
+| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review | Raise `version` in `server.json`, then rerun the workflow, to publish a change |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
