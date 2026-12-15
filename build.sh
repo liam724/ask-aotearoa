@@ -10,7 +10,7 @@ out="$PWD/dist/ask-aotearoa.mcpb"
 BUNDLE_ENTRY="$stage/stdio.js" node --test --test-name-pattern=stdio
 node export.js
 cp plugin/README.md "$stage/"
-cp -R plugin/.claude-plugin "$stage/"
+cp -R plugin/.claude-plugin plugin/skills "$stage/"
 node --input-type=module - "$stage/.claude-plugin/plugin.json" <<'JS'
 import fs from 'node:fs'
 const path=process.argv[2]
@@ -20,4 +20,4 @@ fs.writeFileSync(path,JSON.stringify(plugin,null,2))
 JS
 cp "$out" "$stage/"
 pluginZip="$PWD/dist/ask-aotearoa-plugin.zip"
-(cd "$stage" && zip -q -FS "$pluginZip" .claude-plugin/plugin.json .claude-plugin/icon.png README.md ask-aotearoa.mcpb LICENSE PRIVACY.md)
+(cd "$stage" && zip -q -FS "$pluginZip" .claude-plugin/plugin.json .claude-plugin/icon.png README.md ask-aotearoa.mcpb LICENSE PRIVACY.md skills/*/SKILL.md)
