@@ -25,6 +25,7 @@ for (const [topic, expected] of Object.entries({
   "My power company wants to cut me off": "power-disconnection",
   "Get an NZBN": "get-nzbn",
   "Write a business plan": "business-plan",
+  "How do I get my record of achievement?": "nzqa-record",
   "Where do I get a copy of my NZQA record of achievement?": "nzqa-record",
   "accessibility charter": "accessibility-charter",
   "become a caregiver for my mum": "care-health",

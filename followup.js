@@ -169,6 +169,8 @@ export function followUp(t, has, direct) {
   if (trip) return trip;
   if (has("scams") && has("report", "reporting", "reported"))
     return direct("report-scams");
+  if (has("nzroa") || /\brecord of achievement\b/.test(t))
+    return direct("nzqa-record");
   if (
     has("record") &&
     !has(

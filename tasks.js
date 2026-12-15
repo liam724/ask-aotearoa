@@ -31,8 +31,6 @@ export function resolveTask(topic, has, direct, msd, urgent) {
   if (existing) return existing;
   if (/\bwarmer kiwi homes?\b/.test(t)) return direct("warmer-homes");
   if (/\bfair trading act\b/.test(t)) return direct("fair-trading");
-  if (has("nzroa") || /\brecord of achievement\b/.test(t))
-    return direct("nzqa-record");
   if (/\baccessibility charter\b/.test(t))
     return direct("accessibility-charter");
   if (
