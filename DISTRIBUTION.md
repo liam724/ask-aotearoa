@@ -10,14 +10,12 @@ The [downloadable builds](https://github.com/liam724/ask-aotearoa/releases/lates
 | --- | --- | --- |
 | Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Run it after any wording or directory change |
 | Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working. Deployed 15 December 2026 and verified from outside Cloudflare with an MCP SDK client | Confirm the Free plan in the dashboard |
-| Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
-| Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) approved and publication requested on 15 December 2026. Separate connector listing unconfirmed. | Check for Live in the [publisher dashboard](https://claude.ai/directory/manage), then test installation on a different account. Avoid duplicate submissions. |
+| Claude custom connector, any plan | Endpoint ready. Custom setup on Claude Free remains untested | Add it on a Free account and run the review cases |
+| Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) listed in Anthropic’s directory. Verified install and connection in Claude Code on 15 December 2026. | Check installation in ordinary Claude chat on Free, including mobile. Separate connector listing unconfirmed. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
 | Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | After deploying v0.2.4, verify the hosted version before running the registry workflow |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
-
-We have not verified a public listing in a chat app’s directory.
 
 ## Verify a release
 
@@ -63,6 +61,15 @@ Run these from outside Cloudflare.
 The previous deployment was checked on 15 December 2026. Repeat these checks when the hosted version changes.
 
 ## Claude
+
+On 15 December 2026, Claude Code 2.1.347 returned `ask-aotearoa@anthropic-plugin-directory` in `claude plugin list --available --json`. It pointed to the [v0.2.2 plugin folder](https://github.com/liam724/ask-aotearoa/tree/84a5379/plugin). In a clean test profile the following commands installed the plugin and confirmed the connection.
+
+```sh
+claude plugin install ask-aotearoa@anthropic-plugin-directory --scope local
+claude mcp list
+```
+
+The installed manifest and icon matched that commit. A separate MCP client confirmed both read-only tools at the installed URL. Bond refunds, police checks, Whānau Ora Auckland and Māori land succession returned the expected routes. The hosted endpoint still sent food assistance to utility bills and emergency housing to public housing. Keep the direct Work and Income links in the README until the deployed service passes `npm run verify:hosted`. Check ordinary Claude Free and mobile separately before claiming support there.
 
 Source: [directory publishing](https://claude.com/docs/directory/publish.md), [connector submission](https://claude.com/docs/connectors/building/submission.md), [plugin submission](https://claude.com/docs/plugins/submit.md), [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy).
 
