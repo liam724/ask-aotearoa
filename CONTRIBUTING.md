@@ -36,6 +36,6 @@ sh build.sh
 
 Run `npm start` for stdio, `npm run check` for public link checks and `npm run verify:hosted` to compare the public Worker with this checkout. The latter two make network requests. The tests cover selected queries and protocol behaviour. They do not measure real-world completion rates.
 
-[worker.js](worker.js) serves stateless Streamable HTTP at `/mcp`. The [Claude plugin](plugin) connects to the hosted service. The release build packages a local server for the downloadable ZIP. In Claude Code, use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
+[worker.js](worker.js) serves stateless Streamable HTTP at `/mcp`. The [Claude plugin](plugin) connects to the hosted service. The release build packages a local server for the downloadable ZIP. In Claude Code, use `claude plugin install ask-aotearoa@anthropic-plugin-directory --scope local`.
 
 Read [DISTRIBUTION.md](DISTRIBUTION.md) before deploying or publishing.
