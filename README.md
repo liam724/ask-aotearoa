@@ -8,9 +8,11 @@
 
 Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s usual limits apply. This is a community project with no government or iwi endorsement.
 
+> **Need help with food or somewhere to stay tonight?** Go straight to Work and Income for [food assistance](https://www.workandincome.govt.nz/eligibility/urgent-costs/food) or [emergency housing](https://www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html). The hosted plugin can give the wrong page for these requests. The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) includes the corrected links.
+
 ## Try it
 
-**In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. Claude has approved the plugin and publication is pending. If you can’t see Install yet, use the guide or [add the connector](#connect-once) below.
+**In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. We verified installation and connection through Anthropic’s directory in Claude Code. If your app doesn’t show Install, use the guide or [add the connector](#connect-once) below.
 
 **In ChatGPT, Gemini, Copilot, Claude or another chat that accepts files**, [download the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt). Start a chat and attach the file with the **+** or paperclip button. It works in that conversation. No installation needed.
 
@@ -59,7 +61,20 @@ https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp
 - **Mistral Le Chat** · Open **Connectors → Add connector → Custom MCP connector** and paste the address.
 - **Other compatible apps** · Choose a remote MCP server using Streamable HTTP. No API key is needed.
 
-The connector sends short search topics to the hosted service. Only connect once if you already installed the Claude plugin.
+The connector sends short search topics to the hosted service. Skip this setup if you already installed the Claude plugin.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Run this in your terminal from the project where you want to use Ask Aotearoa.
+
+```sh
+claude plugin install ask-aotearoa@anthropic-plugin-directory --scope local
+```
+
+Run `claude mcp list` in the same folder and look for `ask-aotearoa` with the status **Connected**. [Installation test and version details](DISTRIBUTION.md#claude).
 
 </details>
 

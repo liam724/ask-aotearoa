@@ -6,4 +6,4 @@ This independent directory covers selected government, council and kaupapa Māor
 
 [Privacy](https://github.com/liam724/ask-aotearoa/blob/main/PRIVACY.md) · [Report a problem](https://github.com/liam724/ask-aotearoa/issues)
 
-In Claude Code, run `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
+In Claude Code, run `claude plugin install ask-aotearoa@anthropic-plugin-directory --scope local`.
