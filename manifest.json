@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "ask-aotearoa",
   "display_name": "Ask Aotearoa",
-  "version": "0.2.0",
-  "description": "Find New Zealand government and Māori services, official links and next steps. Independent, read-only and local.",
+  "version": "0.2.2",
+  "description": "Find public services in Aotearoa New Zealand, including kaupapa Māori services. Official links and next steps. Independent, read-only and local.",
   "author": { "name": "liam724" },
   "license": "MIT",
   "server": {

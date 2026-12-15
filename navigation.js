@@ -60,7 +60,7 @@ export const decisions = [
     "maori",
     "",
     "whangai child care language learning land housing kohanga kura roll election voter electoral health healthcare iwi language education court funding history culture marae school whakapapa reo hauora whanau whenua papakainga",
-    "Are you looking for a local provider, iwi contacts, land records, or another Māori service?",
+    "Are you looking for a Whānau Ora or kaupapa Māori provider, iwi contacts, Māori land records, or something else?",
     "whanau-ora iwi pataka hauora",
   ],
   [

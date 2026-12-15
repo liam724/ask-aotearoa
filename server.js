@@ -5,10 +5,10 @@ import { guides, services } from "./services.js";
 
 export function makeServer() {
   const server = new McpServer(
-    { name: "ask-aotearoa", version: "0.2.0" },
+    { name: "ask-aotearoa", version: "0.2.2" },
     {
       instructions:
-        "Independent navigation for Aotearoa New Zealand. Use short public service terms only. Never send personal details. Cite the agency link. Do not determine eligibility or submit applications.",
+        "Independent navigation for public services in Aotearoa New Zealand. Not a government service. Use short public service terms only. Never send personal details or whakapapa. Cite the organisation’s own link. Do not determine eligibility or submit applications. Do not assume a person’s ethnicity or iwi affiliation. Write te reo Māori with macrons and use each organisation’s own name.",
     },
   );
   const annotations = {
@@ -25,7 +25,7 @@ export function makeServer() {
     {
       title: "Find a New Zealand service",
       description:
-        'Find the right NZ agency, application route or Māori service. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". Use the response question if ambiguous. Open the link and follow the relevant official action before advising. No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
+        'Find the right public service in Aotearoa New Zealand, including kaupapa Māori services, iwi contacts and Māori land matters. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". Use the response question if ambiguous. Open the link and follow the relevant official action before advising. No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
       inputSchema: {
         topic: z
           .string()

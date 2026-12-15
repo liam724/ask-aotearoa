@@ -1,8 +1,8 @@
 # Ask Aotearoa
 
-Find the right New Zealand service and the next step. Ask “How do I get my rental bond back?” or “Where do I find Māori land records?” Claude looks up links without an extra account. Allow the Ask Aotearoa tools when prompted. The plugin from GitHub uses the hosted directory. The downloaded ZIP runs on your computer. Leave out names, ID numbers and case details.
+Find the right public service in Aotearoa New Zealand and the next step. Ask “How do I get my rental bond back?” or “Where do I find Māori land records?” Claude looks up links without an extra account. Allow the Ask Aotearoa tools when prompted. The plugin from GitHub uses the hosted directory. The downloaded ZIP runs on your computer. Leave out names, ID numbers and case details.
 
-This independent directory covers selected government and Māori services. Check current requirements with the linked organisation. The plugin cannot see your accounts, decide eligibility or apply for you. Download a newer release to refresh a manually installed copy.
+This independent directory covers selected government, council and kaupapa Māori services. It is not a government service. Check current requirements with the linked organisation. The plugin cannot see your accounts, decide eligibility or apply for you. Download a newer release to refresh a manually installed copy.
 
 [Privacy](https://github.com/liam724/ask-aotearoa/blob/main/PRIVACY.md) · [Report a problem](https://github.com/liam724/ask-aotearoa/issues)
 

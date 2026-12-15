@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.liam724/ask-aotearoa",
   "title": "Ask Aotearoa",
-  "description": "Find New Zealand government and Māori services, official links and next steps. Independent.",
-  "version": "0.2.0",
+  "description": "Find public services in Aotearoa New Zealand, with official links and next steps. Independent.",
+  "version": "0.2.2",
   "websiteUrl": "https://github.com/liam724/ask-aotearoa#readme",
   "repository": {
     "url": "https://github.com/liam724/ask-aotearoa",

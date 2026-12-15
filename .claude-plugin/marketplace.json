@@ -1,5 +1,5 @@
 {
-  "description": "Independent tools for finding New Zealand services.",
+  "description": "Independent tools for finding public services in Aotearoa New Zealand.",
   "name": "ask-aotearoa",
   "owner": {
     "name": "liam724"
@@ -8,8 +8,8 @@
     {
       "name": "ask-aotearoa",
       "source": "./plugin",
-      "description": "Find New Zealand government and Māori services, application pages and next steps.",
-      "version": "0.2.1"
+      "description": "Find public services in Aotearoa New Zealand, including kaupapa Māori services. Official links and next steps.",
+      "version": "0.2.2"
     }
   ]
 }

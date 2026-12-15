@@ -11,7 +11,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
 | Claude directory | Not submitted | Owner submits the connector, then the plugin |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
-| Official MCP Registry | Not published. `server.json` is ready | Run the **Publish to MCP Registry** workflow in Actions |
+| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | Raise `version` in `server.json`, then rerun the workflow, to publish a change |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
@@ -88,9 +88,11 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Name** Ask Aotearoa
 
-**Summary** Find New Zealand government and Māori services, official links and the next step. No sign-in. Independent of government.
+**Summary** Find the right public service in Aotearoa New Zealand, including kaupapa Māori services. Official links and a clear next step. No sign-in. Not a government service.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It has 65 curated routes and 294 Govt.nz guide links. Coverage is partial. It is not a government service and is not endorsed by any agency. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
+
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 65 hand-checked services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 
