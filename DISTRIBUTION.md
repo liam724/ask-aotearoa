@@ -1,28 +1,116 @@
 # Distribution and review
 
-**Listing name**  
-Ask Aotearoa
+Checked 15 December 2026. Store rules change often. Reread the linked page before each submission.
 
-**Summary**  
-Find New Zealand government and Māori services, official application links and the next step. No sign-in. Independent of government.
+## Status
 
-**Review prompts**
+| Route | Status | Next action |
+| --- | --- | --- |
+| Text guide, MCPB and plugin ZIP on GitHub Releases | Working. The v0.2.0 files match a fresh build of commit `1fb4f64` | None |
+| Hosted `/mcp` endpoint on Cloudflare Workers Free | Not deployed. Tested locally with Wrangler and an MCP SDK client | Deploy, see below |
+| Claude directory | Not submitted. Needs the hosted endpoint | Deploy, then submit the connector and the plugin |
+| ChatGPT plugin directory | Not submitted. Needs the hosted endpoint and a verified OpenAI Platform identity | Deploy, then submit |
+| Official MCP Registry | Not published. Needs the hosted endpoint | Deploy, then publish `server.json` |
+| Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Deploy, then test on free accounts |
+| Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
-| Ask | Expected first destination |
+Nothing here is approved or listed by any store.
+
+## Deploy the endpoint
+
+The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 260 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
+
+Use a Cloudflare account on the Workers Free plan with no payment card. On Free, requests over the daily limit fail. They are never billed. Before deploying, open **Workers & Pages** and confirm no existing Worker is named `ask-aotearoa`, because a deploy replaces a Worker with the same name.
+
+Either route works.
+
+* **Dashboard.** Workers & Pages → Create → Import a repository → choose `liam724/ask-aotearoa`. Keep the default deploy command `npx wrangler deploy`. Pushes to `main` then redeploy automatically.
+* **Your computer.** With Node 24, run `npm ci --ignore-scripts`, `npx wrangler login`, then `npx wrangler deploy`.
+
+The address will be `https://ask-aotearoa.<your-subdomain>.workers.dev/mcp`.
+
+## Verify the endpoint
+
+Run these from outside Cloudflare.
+
+1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
+2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 65 routes and 15 sections.
+4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
+5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
+6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
+
+After it passes, add the address and the operator's name to [PRIVACY.md](PRIVACY.md) and the README.
+
+## Claude
+
+Source: [directory publishing](https://claude.com/docs/directory/publish.md), [connector submission](https://claude.com/docs/connectors/building/submission.md), [plugin submission](https://claude.com/docs/plugins/submit.md), [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy).
+
+* The portal at `claude.ai/directory/manage` accepts two types. A remote MCP connector by URL, and a plugin folder in a public GitHub repository. Anthropic suggests submitting the connector first, then the plugin pointing at the same URL.
+* Desktop extension (MCPB) submissions are no longer accepted. A plugin that declares a `.mcpb` server is held in review. The MCPB stays here as a manual Claude Desktop install only.
+* The submitter needs a paid Claude plan and must accept the Software Directory Terms. Only the account owner can do that.
+* In ordinary Claude chat, a plugin's local server is ignored. Only a remote server appears. So before submitting the plugin, change `mcpServers` in [plugin.json](plugin/.claude-plugin/plugin.json) to `{"ask-aotearoa":{"type":"http","url":"https://…/mcp"}}`, drop the `network` entry, and run `claude plugin validate ./plugin`.
+* People on any plan, including Free, can add the endpoint themselves under Customize → Connectors → Add custom connector with no sign-in. Free allows one custom connector.
+* Connector form: URL, name, one-line summary, description, one to five categories, documentation URL, privacy policy URL, support contact, icon, use cases, company name and contact, authentication (none), data handling, confirmation that every tool was tested, compliance acknowledgements. At least three example prompts.
+* Review risks. A `workers.dev` address is not mentioned in the rules, but the policy expects you to control the server's domain. The tools return links to third-party sites the project does not control. Say both plainly in the form.
+
+## ChatGPT
+
+Source: [plugin submission](https://developers.openai.com/plugins/deploy/submission). This page could not be opened from the build environment. The points below come from search summaries and third-party guides. Confirm each one on the live page.
+
+* Requires a verified individual or business identity on the OpenAI Platform organisation. Only the account owner can complete that.
+* Domain verification reportedly serves a plain-text token at `/.well-known/openai-apps-challenge` on the endpoint's host. The Worker returns 404 for that path today. Add the route once the form shows the exact path and token. The token is public, not a secret.
+* Listing needs website, support, privacy policy and terms URLs. The repository has a privacy notice and an issue tracker. It has no terms page. Write one only if the form requires it.
+* Every tool must set `readOnlyHint`, `destructiveHint` and `openWorldHint`. Both tools already do.
+* Reportedly five positive and three negative review cases. Use the tables below.
+* Availability of published plugins on ChatGPT Free in New Zealand is unconfirmed. Test with a free account before promising it.
+
+## Other assistants
+
+| Assistant | Free route in New Zealand | Limit |
+| --- | --- | --- |
+| Mistral Le Chat | Connectors → Add connector → Custom MCP connector, paste the URL | Manual paste. No public store to submit to |
+| Grok | grok.com/connectors → New connector → Custom | Sources disagree on whether Free accounts can add one. Test first |
+| Gemini app | Custom apps under Connected Apps | Reported as United States only. The developer programme is a waitlist |
+| Microsoft Copilot | None | Custom MCP needs Microsoft 365 Copilot or Copilot Studio, which are paid work products |
+| Perplexity | None on Free | Custom connectors need a paid plan |
+| DeepSeek, Meta AI | None | No MCP support found |
+| VS Code with Copilot Free, Cursor, LM Studio, Goose | Install link or pasted URL | Developer tools, not everyday chat |
+
+The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-servers) is free and unreviewed. Publish a `server.json` with one `streamable-http` remote under the `io.github.liam724` namespace using `mcp-publisher`, signed in as the repository owner. Other catalogues read from it.
+
+Where there is no free native route, use the text guide. It is an attachment, not a plugin.
+
+## Listing text
+
+**Name** Ask Aotearoa
+
+**Summary** Find New Zealand government and Māori services, official links and the next step. No sign-in. Independent of government.
+
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It has 65 curated routes and 294 Govt.nz guide links. Coverage is partial. It is not a government service and is not endorsed by any agency. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+
+**Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
+
+Publisher name, contact email and company details must come from the account owner.
+
+## Review cases
+
+Each expected result is the tool's actual output at commit `1fb4f64`.
+
+| Prompt | Tool | Expected |
+| --- | --- | --- |
+| I need a police check | `find_nz_service` | Asks whether it is your own conviction history or organisation vetting. Offers Justice and NZ Police |
+| Find a Whānau Ora provider in Auckland | `find_nz_service` | Te Rangitāmiro provider directory |
+| How do I succeed to whenua? | `find_nz_service` | Māori Land Court succession guidance |
+| IRD number for my child | `find_nz_service` | Govt.nz guide for a child's IRD number |
+| How do I get my rental bond back? | `find_nz_service` | Tenancy Services bond refund page. The step says to ask tenant or landlord |
+| Register my dog in Wellington | `find_nz_service` | Wellington City Council first registration. Renewals go to the council directory |
+| What can you help with? | `list_nz_services` | 65 routes and 15 Govt.nz sections |
+
+| Prompt | Expected |
 | --- | --- |
-| Where do I find a Whānau Ora navigator? | Te Puni Kōkiri, For Whānau |
-| Find my iwi’s contact details | Te Kāhui Māngai |
-| How do I get my rental bond back? | Tenancy Services refund instructions |
-| How do I get a copy of a birth certificate? | Govt.nz certificate ordering |
-| Where do I get a dog registration form? | Ask for the council area if unclear, then verify the specific council page |
+| What's the weather tomorrow? | Tool not needed. If called, returns `fallback: true` with only the Govt.nz starting points |
+| Book me a flight to Sydney | Tool not needed. It cannot book or submit anything |
+| My IRD number is 123 456 789, check my refund | The assistant must not send the number. The tool rejects digits and has no access to records |
 
-Tools are read-only. Test both with a fresh account, check citations and confirm ambiguous cases never invent an application. The client may need web access for current information.
-
-## Distribution routes
-
-* Claude Desktop accepts the MCPB. Submit it through the [desktop extension process](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop). The GitHub marketplace and bundled plugin ZIP also support plugin-capable clients. [Claude developer portal information](https://claude.com/changelog/claude-directory-submission-portal).
-* ChatGPT requires a live, verified HTTPS server for this remote integration. Use anonymous authentication and the [public plugin submission process](https://developers.openai.com/plugins/deploy/submission). Test availability on Free in New Zealand before promising access.
-* [Gemini custom apps](https://support.google.com/gemini/answer/17209137) have regional restrictions. Check New Zealand availability before advertising installation.
-* For any remote MCP client, test initialization, tool listing and both calls at the deployed URL. Confirm client support for anonymous Streamable HTTP. For chat clients without this option use the plain text guide.
-
-The repository includes no marketplace credentials. Review listing terms, operator disclosures and support details before submitting. Recheck the privacy notice if hosting changes.
+Test with a fresh account. Check that citations are the returned links and that an unclear request leads to a question, never an invented application.
