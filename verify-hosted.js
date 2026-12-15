@@ -75,6 +75,15 @@ try {
     "myIR password reset",
     "renewing dog registration in Wellington",
     "police check",
+    "Ngāi Tahu registration",
+    "court interpreter NZSL",
+    "Deaf police non emergency report",
+    "tenancy damp flat",
+    "school uniform costs",
+    "marae emergency preparedness",
+    "IRD accessible formats",
+    "booking restricted driving test",
+    "Ōamaru foodbank",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });

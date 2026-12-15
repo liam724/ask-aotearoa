@@ -1,3 +1,4 @@
+import { emergencyGuidance } from "./priorities.js";
 import { guidance, decisions } from "./navigation.js";
 import { services, guides } from "./services.js";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -19,6 +20,7 @@ writeFileSync(
   "dist/Ask-Aotearoa.txt",
   [
     intro,
+    emergencyGuidance,
     guidance,
     "Ask only when the answer would change the route.\n" + questions,
     ...routes,

@@ -14,7 +14,7 @@ test("unique https sources", () => {
     assert.equal(url.protocol, "https:");
     assert.match(
       url.hostname,
-      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz)$/,
+      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz|ngaitahu\.iwi\.nz|ebus\.nz|deaf\.org\.nz|foodbank\.co\.nz|watercare\.co\.nz|cab\.org\.nz)$/,
     );
     assert.ok(s.step);
   }

@@ -37,9 +37,14 @@ async function check() {
       result = await inspect(source);
     } catch (error) {
       result =
-        error.name === "TimeoutError"
-          ? { status: "review", reason: "Timeout" }
-          : { status: "failed", reason: error.cause?.code || error.message };
+        error.cause?.code === "UND_ERR_HEADERS_OVERFLOW"
+          ? {
+              status: "review",
+              reason: "Response headers too large for automated check",
+            }
+          : error.name === "TimeoutError"
+            ? { status: "review", reason: "Timeout" }
+            : { status: "failed", reason: error.cause?.code || error.message };
     }
     results.push({ ...source, ...result });
     if (result.status === "failed") process.exitCode = 1;

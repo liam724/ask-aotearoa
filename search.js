@@ -1,4 +1,5 @@
-import { services, guides } from "./services.js";
+import { priorityRoute } from "./priorities.js";
+import { services, guides, specialistServices } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
   Object.entries({
@@ -11,6 +12,10 @@ const equivalents = new Map(
     children: "child",
     kids: "child",
     kid: "child",
+    beneft: "benefit",
+    wanganui: "whanganui",
+    goverment: "government",
+    scammed: "scams",
     passprot: "passport",
     pasport: "passport",
     lisence: "licence",
@@ -87,6 +92,7 @@ const regional = new Map([
 ]);
 // Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
 const specific = new Set([
+  ...specialistServices.map(([id]) => id),
   "dog-wellington",
   "renew-dog-wellington",
   "food",
@@ -115,7 +121,7 @@ const freq = new Map();
 for (const { terms } of index)
   for (const w of terms) freq.set(w, 1 + (freq.get(w) ?? 0));
 const weak = new Set(
-  "public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
+  "cannot cant couldnt could would please enough need sort kids visit call step someone person register sell buy public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
     " ",
   ),
 );
@@ -146,6 +152,12 @@ function direct(...ids) {
 function workAndIncomeOptions(has, topic) {
   const options = [];
   const plain = has("plain") && has("language");
+  const cannotTravel =
+    /\b(cannot|can.t|unable to) (travel|visit|come in|get to)\b/i.test(topic);
+  const noVoice =
+    /\b(cannot|can.t|unable to) (use|talk on|speak on|hear on) (the |a )?phone\b/i.test(
+      topic,
+    );
   const noPhone =
     /\b(no|without a|without|cannot|can't|can’t|don't have a|don’t have a) (phone|call|voice call)\b/i.test(
       topic,
@@ -158,7 +170,9 @@ function workAndIncomeOptions(has, topic) {
     has("centre", "office", "branch") ||
     /\b(in[ -]person|face[ -]to[ -]face)\b/i.test(topic);
   if (
-    has("nzsl", "relay", "deaf", "hearing", "speech") ||
+    noVoice ||
+    has("nzsl", "relay", "deaf", "speech") ||
+    (has("hearing") && !has("review", "appeal", "decision")) ||
     (has("sign") && has("language")) ||
     /\bwithout (a )?voice call\b/i.test(topic)
   )
@@ -187,6 +201,7 @@ function workAndIncomeOptions(has, topic) {
     options.push("access-msd-interpreter");
   if (
     plain ||
+    /reading is hard|trouble reading|hard to read/i.test(topic) ||
     has("easyread", "braille") ||
     (has("easy") && has("read")) ||
     (has("large") && has("print")) ||
@@ -194,15 +209,102 @@ function workAndIncomeOptions(has, topic) {
   )
     options.push("msd-formats");
   if (offline && !noPhone && !visit && !options.length) options.push("msd");
+  if (cannotTravel) return options.length ? options : ["msd", "mymsd"];
   if (visit || offline || (noPhone && !options.length))
     options.push("msd-centre");
   return options;
+}
+
+function ask(question, ...ids) {
+  return { ...direct(...ids), question };
 }
 
 export function find(topic) {
   const keys = words(topic);
   if (/\bnew driv(?:er|ers|ing) licen[cs]e\b/i.test(topic)) keys.add("first");
   const has = (...terms) => terms.some((w) => keys.has(w));
+  // Keep an accessible contact alongside specialised Work and Income routes.
+  const withContact = (...ids) => {
+    if (
+      !ids.some((id) =>
+        [
+          "power",
+          "msd-school-uniforms",
+          "dental-costs",
+          "tangihanga-funeral-grant",
+          "emergency-housing",
+        ].includes(id),
+      )
+    )
+      return direct(...ids);
+    const options = workAndIncomeOptions(has, topic);
+    return direct(...new Set([...ids, ...options]));
+  };
+  const priority = priorityRoute(topic, has, withContact, ask);
+  if (priority) return priority;
+  if (keys.size === 1 && has("licence"))
+    return ask(
+      "Which licence do you mean, for example a driver licence or a council licence?",
+      "directory",
+    );
+  if (
+    has("tax") &&
+    keys.size <= 3 &&
+    !has(
+      "return",
+      "ird",
+      "myir",
+      "student",
+      "loan",
+      "refund",
+      "gst",
+      "income",
+      "number",
+    )
+  )
+    return ask(
+      "Are you looking for a refund, filing a return or asking about another tax service?",
+      "tax",
+    );
+  if (has("support") && has("number") && keys.size === 2)
+    return ask("Which service do you need to contact?", "directory");
+  if (
+    has("money", "government") &&
+    /\b(government|goverment)\b/i.test(topic) &&
+    keys.size <= 3
+  )
+    return direct("support");
+  if (
+    has("child") &&
+    /\b(talk|speak|someone)\b/i.test(topic) &&
+    !has(
+      "health",
+      "support",
+      "school",
+      "safety",
+      "passport",
+      "benefit",
+      "ird",
+      "food",
+      "housing",
+    )
+  )
+    return ask(
+      "Is this about parenting support, health, child safety or another service?",
+      "directory",
+    );
+
+  if (
+    has("housing") &&
+    /\b(fill in|complete|fill out)\b/i.test(topic) &&
+    /\bform\b/i.test(topic)
+  )
+    return ask(
+      "Is this a Work and Income housing form, a tenancy form or something else?",
+      "community-help",
+      "msd-centre",
+      "tenancy",
+    );
   if (
     keys.has("dog") &&
     has("register", "registered", "registration", "renew", "rego")
@@ -241,13 +343,15 @@ export function find(topic) {
     return result;
   }
   const any = (set) => [...set].some((w) => keys.has(w));
-  const exact = guides.find(
+  const exact = [...guides, ...services].find(
     (s) => s.title.toLowerCase() === topic.trim().toLowerCase(),
   );
   if (exact) return { fallback: false, guidance, routes: [route(exact)] };
 
   // A single search can include both immediate needs.
-  const shelter = has("stay", "sleep", "shelter", "accommodation", "housing");
+  const shelter =
+    has("stay", "sleep", "shelter", "accommodation", "housing") ||
+    (has("safe") && has("somewhere", "nowhere", "place"));
   const urgentHousing =
     has("homeless", "homelessness") ||
     (shelter &&
@@ -288,17 +392,43 @@ export function find(topic) {
   const urgent = [];
   if (urgentHousing) urgent.push("emergency-housing");
   if (food) urgent.push("food");
-  if (urgent.length || msd) {
+  const stopped =
+    (msd || has("benefit", "benefits")) &&
+    has("stopped", "suspended", "cancelled", "cut");
+  const review =
+    (msd || has("benefit", "benefits", "grant")) &&
+    (stopped ||
+      has(
+        "decision",
+        "decisions",
+        "refusal",
+        "declined",
+        "denied",
+        "decided",
+      )) &&
+    has("challenge", "review", "appeal", "disagree", "dispute", "reconsider");
+  if (urgent.length || msd || review || has("benefit", "benefits")) {
     const access = workAndIncomeOptions(has, topic);
+    if (review) {
+      const id = has("medical") ? "msd-review-medical" : "msd-review";
+      return has("tonight", "nowhere")
+        ? direct(...urgent, id, ...access)
+        : direct(id, ...urgent, ...access);
+    }
     if (urgent.length) return direct(...urgent, ...access);
-    if (
-      has("decision", "decisions", "refusal", "declined") &&
-      has("challenge", "review", "appeal", "disagree", "dispute", "reconsider")
-    )
+    if (stopped)
       return direct(
-        has("medical") ? "msd-review-medical" : "msd-review",
-        ...access,
+        "urgent-costs",
+        ...(has("rent", "housing") ? ["housing-costs"] : []),
+        ...(access.length ? access : ["msd"]),
       );
+    if (msd && (has("agent", "advocate") || (has("person") && has("support"))))
+      return direct(
+        "work-income-meeting-agent",
+        ...(access.length ? access : ["msd"]),
+      );
+    if (msd && has("whanganui") && !access.length && keys.size <= 2)
+      return direct("msd-centre", "msd");
     if (access.length) {
       if (
         has("power", "electricity", "heating") ||
@@ -311,6 +441,11 @@ export function find(topic) {
     }
   }
 
+  if (
+    /\b(fill in|fill out|complete) (the |a |my )?forms?\b/i.test(topic) &&
+    has("someone", "assistance", "reading")
+  )
+    return direct("community-help");
   if (
     has("interpreter") &&
     !has("become", "job", "jobs", "training", "course")
@@ -359,6 +494,18 @@ export function find(topic) {
       service.id === "identity" &&
       has("password", "reset", "login") &&
       !has("realme", "identity")
+    )
+      continue;
+    if (
+      service.id === "car" &&
+      !has("vehicle", "car", "truck", "nzta", "ownership")
+    )
+      continue;
+    if (service.id === "passport" && !has("passport", "uruwhenua")) continue;
+    if (service.id === "ird" && !has("ird", "identification")) continue;
+    if (
+      service.id === "pataka" &&
+      !has("maori", "whenua", "pataka", "maorilandcourt", "land")
     )
       continue;
     if (service.id === "lost" && !has("driver", "driving", "licence")) continue;
