@@ -26,6 +26,8 @@ jobs:
       - run: sh build.sh
       - name: Require the same version, directory and results on the public Worker
         run: npm run verify:hosted
+        env:
+          EXPECTED_MCP_SHA: ${{ github.sha }}
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

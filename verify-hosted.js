@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import config from "./server.json" with { type: "json" };
+import { councils } from "./councils.js";
 import { services, guides } from "./services.js";
+import { sourceCounts, sourceSearch } from "./source-search.js";
 import { find } from "./search.js";
 
 // Use only public examples. Fail if the endpoint is healthy but behind the release.
@@ -63,12 +65,29 @@ try {
     entries.push(...page.routes);
   }
   const byId = (a, b) => a.id.localeCompare(b.id);
-  const expected = [...services, ...guides].map(({ id, title, url }) => ({
-    id,
-    title,
-    url,
-  }));
+  const expected = [...services, ...guides, ...councils].map(
+    ({ id, title, url }) => ({
+      id,
+      title,
+      url,
+    }),
+  );
   assert.deepEqual(entries.sort(byId), expected.sort(byId));
+  for (const keywords of [
+    "FamilyBoost claim",
+    "temporary additional support",
+    "Inland Revenue donation tax credits",
+  ]) {
+    const result = await call("list_nz_services", { keywords });
+    assert.deepEqual(result.sources, sourceCounts);
+    assert.ok(result.leads.length);
+    assert.deepEqual(result.leads, sourceSearch(keywords));
+  }
+  const urgent = await call("list_nz_services", {
+    keywords: "child support cannot breathe",
+  });
+  assert.deepEqual(urgent.leads, []);
+  assert.equal(urgent.routes[0].id, "emergency");
   const examples = [
     "WINZ food grant in NZSL",
     "Work and Income interpreter",
@@ -99,9 +118,63 @@ try {
     "Whānau Ora Invercargill",
     "IRD number for my newborn",
     "no food and power disconnected",
+    "I need help with my power bill and food today",
     "WINZ food help I cannot travel or use the phone",
     "I have no money in the bank and need food",
     "food parcels Porirua",
+    "I cannot get into MyMSD",
+    "I cannot use a phone to contact IRD",
+    "My rego sticker never arrived",
+    "landlord refuses to sign the bond refund",
+    "Māori land court succession without a printer",
+    "change a driving test booking",
+    "Whānau Ora Rotorua",
+    "rehita Ngapuhi",
+    "Waikato Tainui membership",
+    "Pacific Whānau Ora",
+    "missed rubbish collection Lower Hutt",
+    "Ōtepoti dog registration renewal",
+    "replacement bin in Wānaka",
+    "report river pollution in Waikato",
+    "visa application status",
+    "ACC decision review",
+    "MyMSD submitted application declined appeal",
+    "No phone credit contact StudyLink",
+    "I need medicine today but cannot afford my prescription",
+    "Which council handles stormwater in Auckland",
+    "Someone is unconscious now after a crash yesterday",
+    "Citizenship ceremony in te reo Māori",
+    "Nelson wheelchair bus timetable",
+    "I need to update my public housing application",
+    "I cannot speak on the phone about my tax bill",
+    "My visa expires today",
+    "My passport application froze after I paid",
+    "court hearing loop",
+    "school complaint about te reo",
+    "food stall permit",
+    "Can someone collect my medicine",
+    "wallet stolen with bank cards and driver licence",
+    "a permit for Saturday",
+    "learning support at school",
+    "claim FamilyBoost",
+    "How do I apply for temporary additional support",
+    "Community services card and disability allowance in NZSL",
+    "I need to amend a FamilyBoost claim",
+    "My supported living payment was declined",
+    "Working for Families application in NZSL",
+    "I already paid my court fine",
+    "What financial help can my whānau get",
+    "Save my benefit form",
+    "MyMSD email notifications",
+    "Order a birth certificate by post",
+    "Book an accessible train from Auckland to Wellington",
+    "Hamilton to Auckland train tickets",
+    "Wellington train alerts",
+    "Kōhanga reo funding",
+    "Water supply has stopped in Napier",
+    "Treaty claim",
+    "Leaving hospital and need help at home",
+    "My benefit application was declined",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });

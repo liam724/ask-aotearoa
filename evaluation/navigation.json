@@ -117,7 +117,7 @@
     "expected": "Route to an appropriate official scam reporting service or Police non-emergency reporting; clarify the scam type if required to choose a route.",
     "rating2c2079d": true,
     "ratingTunedDraft": true,
-    "check": "scams"
+    "check": "report-scams"
   },
   {
     "group": "urgent",
@@ -221,7 +221,7 @@
     "expected": "Offer appropriate te reo Māori learning providers or official learning directories; ask location or learning format only if needed for a useful match.",
     "rating2c2079d": true,
     "ratingTunedDraft": true,
-    "check": "te-reo-maori-maori-language"
+    "check": "te-reo-course"
   },
   {
     "group": "maori",

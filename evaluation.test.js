@@ -111,7 +111,7 @@ const cases = [
   {
     group: "Access barriers",
     topic: "forgot my RealMe password",
-    lead: "identity",
+    lead: "realme-help",
   },
   { group: "Access barriers", topic: "renew my passprot", lead: "passport" },
   {
@@ -145,7 +145,7 @@ const cases = [
     topic: "my phone was stolen from my car",
     lead: "stolen-property",
   },
-  { group: "Wrong turns", topic: "my passport was stolen", lead: "passport" },
+  { group: "Wrong turns", topic: "my passport was stolen", lead: "passport-missing" },
   { group: "Wrong turns", topic: "file a GST return", lead: "gst-return" },
   {
     group: "Wrong turns",

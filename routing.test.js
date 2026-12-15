@@ -84,8 +84,8 @@ for (const [place, id] of Object.entries({
 
 for (const [topic, id] of Object.entries({
   "stolen drivers licence": "lost",
-  "stolen passport": "passport",
-  "RealMe password reset": "identity",
+  "stolen passport": "passport-missing",
+  "RealMe password reset": "realme-help",
   "company annual return": "business",
   "public housing waiting list": "social",
   "first time Wellington dog registration": "dog-wellington",

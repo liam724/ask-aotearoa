@@ -26,6 +26,28 @@ Try asking in a new chat.
 
 **Keep personal details out of chat.** A service name and, for local services, a town or region are enough. Leave out names, addresses, ID numbers, documents and whakapapa. [How privacy works](PRIVACY.md)
 
+## From a question to the next step
+
+- **“What financial help could my whānau get?”** Start with [Work and Income’s checker](https://www.workandincome.govt.nz/online-services/eligibility/index.html). Check [Working for Families](https://www.ird.govt.nz/working-for-families/estimate-your-entitlement) separately. Enter household details only on the official sites. Exit the checker and open [Apply online](https://www.workandincome.govt.nz/online-services/apply/index.html) to start a form.
+- **“I saved my application. Where is it?”** [Find a saved or submitted form in MyMSD](https://www.workandincome.govt.nz/online-services/help/cant-find-your-application). For new letters, [check the email option](https://www.workandincome.govt.nz/online-services/mymsd/view-letters.html) before giving up postal delivery.
+- **“Can I order a birth certificate by post?”** Use the [ordering methods on Govt.nz](https://www.govt.nz/browse/passports-citizenship-and-identity/proving-and-protecting-your-identity/order-a-birth-certificate/). If you already paid, check with the office before ordering again.
+- **“Can I book a train from Hamilton to Auckland?”** [Te Huia](https://www.tehuiatrain.co.nz/fares/) has no advance seat bookings. For a scenic train such as the [Northern Explorer](https://www.greatjourneysnz.com/scenic-trains/), check operating dates and [accessibility arrangements](https://www.greatjourneysnz.com/travel-experience/accessibility/) before booking.
+
+Ask Aotearoa can guide you through these steps. You sign in, order, submit, pay or set up alerts on the provider’s site. The assistant cannot monitor your account or confirm a result.
+
+## When you get stuck
+
+Tell your assistant what you already tried and what would make the next step easier. Keep the example general.
+
+- “My rego label never arrived. Can you find the replacement process?”
+- “I can’t get into MyMSD. I changed my phone number.”
+- “I need to contact IRD without calling. Show me a written option.”
+- “Kei hea he kaiārahi Whānau Ora i Rotorua?”
+- “I need help with food and the power bill. Please include an NZSL contact.”
+- “How do I apply for Supported Living Payment and the Accommodation Supplement? I can’t use the internet.”
+
+If the answer takes you to a homepage, ask your assistant to open the organisation’s own site and find the exact form or contact page. Some chat apps cannot browse. In that case, use the suggested search words on the linked site.
+
 ## What makes it useful?
 
 “I need help paying for food and I use NZSL.” Here are both links in case your chat only gives you one. Open **How to apply** on [Work and Income’s food page](https://www.workandincome.govt.nz/eligibility/urgent-costs/food). For help without a voice call, use [Deaf Services by text or email, or NZ Relay](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment).
@@ -49,6 +71,10 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 ## What to check
 
 The Claude plugin and other connected apps use the same hosted directory. Updates appear automatically once deployed. [Check the latest deployment](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml). If an answer misses an accessible contact option, try the direct links above.
+
+The directory includes all 78 councils. It can point you to a local site and suggest what to search for there. It only knows some local forms and place names. For a council task, give a town or district and leave out the street address. Confirm service areas, deadlines and fees with the organisation.
+
+For Work and Income and Inland Revenue, the assistant can also search page addresses published by the agencies. Try “Where can I update a FamilyBoost claim?” The [weekly check](.github/workflows/check.yml) prepares updates for review. A matching address is a lead. Ask your assistant to check the current page, or open it yourself if your app cannot browse.
 
 We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save.
 
@@ -101,7 +127,7 @@ Search runs on your computer. Your AI app still processes the chat. Download a f
 
 ## Help make it better
 
-Our ambition is to make New Zealand the easiest country in the world to navigate using AI.
+Our ambition is to make New Zealand the easiest country in the world to navigate using AI. [See the roadmap](ROADMAP.md).
 
 [Suggest a service or report a wrong answer](https://github.com/liam724/ask-aotearoa/issues/new/choose). Include the public search words, where you ended up and the link you expected. GitHub issues are public. Please leave out personal information.
 

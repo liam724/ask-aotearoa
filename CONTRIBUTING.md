@@ -5,16 +5,24 @@ Start with a question someone would actually ask. A public link and an example a
 ## Add a route
 
 1. Open the organisation’s own page. Check who it serves and find the action someone can take there. Prefer public instructions over a login or a PDF. Label independent directories clearly.
-2. Add a unique ID, title, destination, everyday search terms and first step in [services.js](services.js). Keep changing details like fees and deadlines on the source page. Use macrons and each organisation’s own name. Respect requests to correct or remove a listing.
+2. Add a unique ID, title, destination, everyday search terms and first step in [the registry](data/services.json). Keep changing details like fees and deadlines on the source page. Use macrons and each organisation’s own name. Respect requests to correct or remove a listing.
 3. If two tasks sound alike, add a question to [navigation.js](navigation.js). Use [search.js](search.js) for matching rules and [priorities.js](priorities.js) for tasks that need a specific destination before general search. Check both with and without macrons.
 4. Add examples to [routing.test.js](routing.test.js) or [test.js](test.js). Include a paraphrase and a nearby topic that should go somewhere else. Check every result for irrelevant links.
 5. Check the counts in the README and distribution notes when the directory changes. Open a pull request with the source links, date checked and test results.
 
 ## How it works
 
+Set `explicitOnly` in the registry for a destination where a loose word match would mislead. Use `reviewedOn` and `check` for a dated source check. Reference the route ID in [an ordered plan](data/plans.json) where several providers or actions belong together. Check the page, record a short distinctive phrase from its main content for the link checker and add a regression case. Keep the review date tied to the sources actually checked. For local services, check the council’s own domain in [councils.js](councils.js). Confirm place aliases before adding them. Preserve any specific accessible link when a generic council search could also match.
+
+## Refresh agency links
+
+Try the publisher index before adding a new rule. Run `npm run sources:refresh` using Node 24. Review the change to [the index](data/source-index.json), run `npm test` and submit it through normal review. The weekly [check](.github/workflows/check.yml) also generates a candidate file with a summary of changes. It cannot write to the repo or deploy. A failed or incomplete download leaves the deployed copy unchanged.
+
+The [publisher list](data/publishers.json) defines the trusted government domains and public sections. Only dated page paths are indexed. A public catalogue can supply service names automatically. For assisted sections, check that the responsible provider matches the service and link its contact options by registry ID. Omit broad headings such as property. Use a service’s `requiresAny` terms to guard against weak matches on words such as payment or claim. Keep the published names of Māori services and the spelling of te reo in reviewed entries. Exclude case data, redirects, private forms, queries, page content and time-sensitive policy. Treat matches as unverified until someone opens the current page. Some providers do not publish an accessible index.
+
 The same registry supplies the MCP server and text guide. The matcher uses local data and returns a search hint scoped to the source domain. It requires no model or search subscription. The caller handles browsing.
 
-The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Six overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
+The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Eight overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route, all council websites and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
 
 ## Check whether it helps
 

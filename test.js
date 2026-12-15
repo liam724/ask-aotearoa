@@ -14,7 +14,7 @@ test("unique https sources", () => {
     assert.equal(url.protocol, "https:");
     assert.match(
       url.hostname,
-      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz|ngaitahu\.iwi\.nz|ebus\.nz|deaf\.org\.nz|foodbank\.co\.nz|watercare\.co\.nz|cab\.org\.nz|wellingtoncitymission\.org\.nz)$/,
+      /\.govt\.nz$|^(www\.)?(greatjourneysnz\.com|tehuiatrain\.co\.nz|metlink\.org\.nz|ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz|ngaitahu\.iwi\.nz|ebus\.nz|deaf\.org\.nz|foodbank\.co\.nz|watercare\.co\.nz|cab\.org\.nz|heritage\.org\.nz|wananga\.com|animalregister\.co\.nz|waikatotainui\.com|ngapuhi\.iwi\.nz|tatoucollective\.nz|tearawawhanauora\.org\.nz|wellingtoncitymission\.org\.nz)$/,
     );
     assert.ok(s.step);
   }
@@ -109,13 +109,37 @@ for (const [name, transport] of [
         );
       }
       assert.equal((await call("123456789")).isError, true);
+      const keywords = async (keywords) =>
+        client.callTool({ name: "list_nz_services", arguments: { keywords } });
+      const found = JSON.parse(
+        (await keywords("FamilyBoost claim")).content[0].text,
+      );
+      assert.ok(
+        found.leads[0].url.endsWith("/familyboost/claim-your-familyboost"),
+      );
+      assert.equal((await keywords("123456789")).isError, true);
+      const emergency = JSON.parse(
+        (await keywords("child support cannot breathe")).content[0].text,
+      );
+      assert.deepEqual(emergency.leads, []);
+      assert.equal(emergency.routes[0].id, "emergency");
+      const privateLookup = JSON.parse(
+        (await keywords("What payment does my neighbour get")).content[0].text,
+      );
+      assert.deepEqual(privateLookup.leads, []);
+      assert.match(privateLookup.guidance, /private details/);
       const list = await client.callTool({
         name: "list_nz_services",
         arguments: {},
       });
       const directory = JSON.parse(list.content[0].text);
       assert.equal(directory.routes.length, services.length);
-      assert.equal(directory.sections.length, 15);
+      assert.equal(directory.sections.length, 16);
+      const councilList = await client.callTool({
+        name: "list_nz_services",
+        arguments: { section: "councils" },
+      });
+      assert.equal(JSON.parse(councilList.content[0].text).routes.length, 78);
       const transportList = await client.callTool({
         name: "list_nz_services",
         arguments: { section: "transport" },
@@ -187,14 +211,14 @@ for (const [topic, destination] of Object.entries({
   "child passport": "passport",
   "get an IRD number for my child": "get-an-ird-number-for-your-child",
   "convert overseas licence": "convert-your-overseas-driver-licence",
-  "learn te reo Māori": "te-reo-maori-maori-language",
+  "learn te reo Māori": "te-reo-course",
   Whāngai: "whangai",
   "get legal aid": "legal-aid",
   "community services card": "community-services-card",
   "where to apply for divorce": "applying-for-a-divorce",
   "How do I find a GP": "find-a-doctor",
   "student loan repayment": "paying-back-your-student-loan",
-  "report a scam": "scams",
+  "report a scam": "report-scams",
   "how do I make a statutory declaration": "making-a-statutory-declaration",
   "change name on my passport": "changing-your-name-on-your-passport",
   "pay a speeding ticket": "pay-fines-speeding-parking-safety-camera",
@@ -227,7 +251,7 @@ for (const topic of [
 for (const [topic, id] of Object.entries({
   "Wellington dog registration": "dog-wellington",
   "Wellington dog registration renewal": "renew-dog-wellington",
-  "dog registration in Auckland": "council",
+  "dog registration in Auckland": "council-auckland-council",
   "Upper Hutt dog registration Wellington": "council",
   "Hamilton building consent": "build-hamilton",
   "Wellington city building consent": "building",
@@ -235,7 +259,7 @@ for (const [topic, id] of Object.entries({
   "Whanau Ora Auckland": "rangitamiro",
   "Whānau Ora South Island": "tauraki",
   "Whānau Ora Christchurch": "tauraki",
-  "Whānau Ora Rotorua": "whanau-ora",
+  "Whānau Ora Rotorua": "te-arawa",
   "rubbish collection": "council",
   "my first driver licence": "get-your-driver-licence",
   "new driver licence": "get-your-driver-licence",

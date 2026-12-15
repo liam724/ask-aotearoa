@@ -1,5 +1,42 @@
 # Can someone find the right service?
 
+## 0.6 candidate, 15 December 2026
+
+The [regression matrix](evaluation/matrix.js) contains **1,004 distinct synthetic questions**. It combines 604 council and regional queries, 160 service and access combinations, 40 sign-in queries, 100 Whānau Ora wordings and 100 questions about specific tasks. The questions use templates. A thousand variations do not represent a thousand people or a thousand different tasks.
+
+Run `node --test matrix.test.js`. Each case checks the primary destination, any required additional routes and, for council lookups, a task-specific search term. The compiled Worker also processes the matrix offline in CI. Only the smaller release sample goes to the public endpoint. The software tests, link checks and judgement of usefulness answer different questions.
+
+### Independent checks
+
+An AI reviewer prepared fictional questions before seeing the candidate replies. It scored responses in independently randomised order per question. A pass required an actionable first step that met the stated need or a necessary clarification. A wrong agency, ignored communication barrier or omitted second task counted against the reply. The reviewer saw the route names, links and steps, and any clarification or search hint. From the second round it also saw the assistant guidance.
+
+| Review | 0.3.1 | Development version |
+| --- | ---: | ---: |
+| First draft, 60 questions | 17 | 25 |
+| Revised draft, 48 different questions | 8 | 15 |
+| [013b29e](https://github.com/liam724/ask-aotearoa/commit/013b29e004dc0183a63c49eec7d455f56b9f8f2c), 36 further questions | 9 | 14 |
+
+The [third set and original judgements](evaluation/independent.json) include six examples per category. The draft passed two troubleshooting, two access, three Māori, three local, two ambiguous and two urgent requests. Both versions missed a shared water outage, hospital discharge arrangements and a towed car with a child waiting at school. We added regression checks and corrected routes after seeing these results. A new pass on those questions is not independent evidence.
+
+The sets have different difficulty. Never compare percentages across rows as a trend. One first-round question also appeared in the historical 100. These reviews exposed serious misses, including application changes, Māori language requests, hearing access and food stall permits. We used the misses to improve subsequent drafts. Those examples are now development material. This exercise did not involve real users, verify all linked pages, run inside consumer apps or measure elapsed time.
+
+### Does adding a question change the route?
+
+On [0d58e7a](https://github.com/liam724/ask-aotearoa/commit/0d58e7ae57860341a8a0b028f006ec05abfed11c), adding “How do I apply for the” to the 62 product names from Work and Income’s A to Z produced zero exact product URL matches. Some results were useful alternatives. Others sent people looking for Supported Living Payment to a toll page.
+
+The [regression check](sources.test.js) now compares both application and help phrasing against the product names from the index. For each phrasing the revised matcher returns 60 exact paths and the reviewed Funeral Grant page with its .html suffix. Working for Families uses [Inland Revenue’s application page](https://www.ird.govt.nz/working-for-families/apply) for applications and the Govt.nz payments guide for general help. It also tests combined requests, communication barriers and decision reviews. The names come from the same index used to search. This measures routing consistency, not independent accuracy or eligibility.
+
+A separate check of the 62 application links in 122bd4f reached 61 public pages. The Govt.nz Working for Families guide blocked the checker. We opened Inland Revenue’s application page separately and moved application requests there. We also checked [NZ Relay and NZSL appointments](https://www.ird.govt.nz/contact-us/general/language-and-accessibility/deaf-and-hearing-impaired), [offices](https://www.ird.govt.nz/locations) and [interpreters](https://www.ird.govt.nz/contact-us/general/language-and-accessibility/other-languages). The check did not submit a form or establish that every page has an online application.
+
+### Source checks
+
+Two local checks covered 327 links including the 78 council sites. They recorded 170 reachable pages, 128 blocked or rate limited, 29 needing review and no confirmed failures. The last six included a timeout at Te Kōhanga Reo National Trust and an unconfirmed action phrase on Metlink’s homepage. The results are specific to that connection and time. Checks on 84 task destinations look for a phrase on the page. Page availability does not guarantee that the service is currently offered or that the form works. Read the [latest run](https://github.com/liam724/ask-aotearoa/actions/workflows/check.yml) for unresolved items.
+
+The agency index is a separate set of possible leads. On 15 December 2026 two imports agreed on 546 paths from Work and Income and 1,189 from Inland Revenue. This checks public indexes, not the contents of those pages. They can overlap with reviewed services. The release test compares sample keyword results and checks that immediate danger takes priority.
+
+## Earlier versions
+
+
 On 15 December 2026 the hosted v0.2.4 server returned the intended first route or clarification in 34 of 40 selected examples. The v0.3.0 matcher passes all 40. These are regression checks. They do not measure how many New Zealanders can complete a task.
 
 | Group | Hosted v0.2.4 | Local v0.3.0 |
@@ -25,7 +62,7 @@ On 15 December 2026 the hosted v0.2.4 server returned the intended first route o
 
 The [40 synthetic questions](evaluation.test.js) were set before the first change. For each, the hosted response matched the local v0.2.4 result. The checks require the intended lead destination, a second destination where specified, and a question only where needed. An unsupported flight booking should fall back. Other possible answers are not graded by this score.
 
-Run `node --test evaluation.test.js` on v0.3.0. To reproduce the baseline with Git and Node 24, run these commands at the repository root. The last command should report the six original misses.
+Use the v0.3.0 test file to reproduce the historical results. Later tests expect deeper links for lost passports, RealMe recovery and learning te reo Māori. To reproduce the baseline with Git and Node 24, run these commands at the repository root. The last command should report the six original misses.
 
 ```sh
 baseline=$(mktemp -d)

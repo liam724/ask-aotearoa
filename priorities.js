@@ -1,3 +1,4 @@
+import { matchCouncils } from "./councils.js";
 // These rules resolve tasks where a single matching word can suggest a harmful
 // or unrelated page. They cannot determine whether someone is safe.
 export const emergencyGuidance =
@@ -89,7 +90,7 @@ export function priorityRoute(topic, has, direct, ask) {
       (has("smoke") && has("pouring", "coming", "filling", "billowing")));
   const medical =
     mentions(
-      /\b(not breathing|stopped breathing|cant breathe|cannot breathe|unconscious|need (an )?ambulance|ambulance now)\b/,
+      /\b(not breathing|stopped breathing|difficulty breathing|trouble breathing|struggling to breathe|cant breathe|cannot breathe|unconscious|need (an )?ambulance|ambulance now)\b/,
     ) ||
     (has("unresponsive", "collapsed") &&
       !has(
@@ -122,7 +123,7 @@ export function priorityRoute(topic, has, direct, ask) {
   // A past event in another clause must not suppress a current emergency.
   const currentDanger =
     mentions(
-      /\b(cant breathe|cannot breathe|is not breathing|isnt breathing|is unconscious|is on fire|is being attacked|is breaking into|is in immediate danger)\b/,
+      /\b(cant breathe|cannot breathe|is not breathing|isnt breathing|is unconscious|unconscious (?:right )?now|is (?:having (?:difficulty|trouble) breathing|struggling to breathe)|(?:difficulty breathing|trouble breathing) (?:right )?now|is on fire|is being attacked|is breaking into|is in immediate danger)\b/,
     ) &&
     !mentions(
       /\b(pretend|practice|drill|training|yesterday (?:they|he|she) said)\b/,
@@ -133,7 +134,17 @@ export function priorityRoute(topic, has, direct, ask) {
     (currentDanger ||
       !nonEmergency ||
       (immediate && !has("not", "drill")) ||
-      (medical && has("breathing") && !has("was", "were")))
+      (medical &&
+        has("breathing") &&
+        !has(
+          "was",
+          "were",
+          "yesterday",
+          "last",
+          "drill",
+          "practice",
+          "training",
+        )))
   ) {
     const result = direct(
       "emergency",
@@ -171,6 +182,43 @@ export function priorityRoute(topic, has, direct, ask) {
     )
   )
     return direct("emergency-text");
+  if (
+    has("stolen", "lost", "missing", "stole") &&
+    has("card", "cards") &&
+    has("bank", "banking", "debit", "credit", "eftpos")
+  )
+    return direct(
+      "lost-cards",
+      ...(has("licence") ? ["lost"] : []),
+      ...(has("stolen", "stole") ? ["stolen-property"] : []),
+    );
+  if (
+    has("crime") &&
+    has("report", "reporting") &&
+    has("writing", "write", "online", "deaf", "speak", "text")
+  ) {
+    const r = direct("police-non-emergency-online");
+    r.guidance =
+      emergencyGuidance +
+      " Use this written reporting option only for non-emergencies.";
+    return r;
+  }
+  if (
+    has("court", "courts") &&
+    (has("loop", "amplifier") || (has("hearing") && has("aid", "aids")))
+  )
+    return direct("court-hearing");
+  if (
+    has("jury", "juror", "summons") &&
+    !has("fine", "traffic", "debt", "witness")
+  ) {
+    const r = direct("jury");
+    if (has("language", "interpreter", "reo", "nzsl", "deaf")) {
+      r.routes[0].step =
+        "Contact the jury registry on your summons before attending. Ask what language or access arrangements are possible for jury service. Do not assume a particular arrangement is available.";
+    }
+    return r;
+  }
   if (has("cab") || mentions(/\bcitizens advice bureau\b/))
     return direct("community-help");
   if (has("tsunami"))
@@ -203,10 +251,39 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("health-advice");
   }
   if (
+    has(
+      "medicine",
+      "medication",
+      "pharmacy",
+      "prescription",
+      "prescriptions",
+    ) &&
+    has(
+      "afford",
+      "cost",
+      "costs",
+      "pay",
+      "payment",
+      "grant",
+      "money",
+      "expensive",
+    )
+  )
+    return direct("medicine-cost", "pharmacy", "health-advice");
+  if (
     has("pharmacy", "pharmacies", "chemist", "prescription") &&
     !has("subsidy", "grant", "costs")
   )
     return direct("pharmacy", "health-advice");
+  if (
+    has("medicine", "medication", "medicines", "meds") &&
+    has("collect", "pick", "pickup", "deliver", "delivery", "collecting")
+  ) {
+    const r = direct("pharmacy");
+    r.routes[0].step =
+      "Ask the dispensing pharmacy whether someone else can collect the medicine or whether delivery is available. Check their permission and identification requirements before anyone goes.";
+    return r;
+  }
   if (has("diagnose", "symptoms", "healthline")) return direct("health-advice");
   if (
     (has("police") || (nonEmergency && has("report") && has("assault"))) &&
@@ -225,7 +302,7 @@ export function priorityRoute(topic, has, direct, ask) {
     has("passport") &&
     (has("paper", "offline") ||
       mentions(
-        /\b(no|without|cant use|cannot use|dont have) (a |an )?(login|realme|internet|computer)\b/,
+        /\b(no|without|cant use|cannot use|dont have|do not have) (a |an )?(login|realme|internet|computer)\b/,
       ))
   )
     return direct("passport-paper", "passport");
@@ -273,6 +350,8 @@ export function priorityRoute(topic, has, direct, ask) {
     if (has("wellington", "porirua", "hutt", "kapiti"))
       return direct("wellington-food", "food");
     if (has("oamaru", "waitaki")) return direct("oamaru-foodbank", "food");
+    if (matchCouncils(topic).length === 1)
+      return direct("foodbank-directory", "food");
     return ask(
       "Which town or district should I look in for a foodbank?",
       "food",
@@ -287,7 +366,7 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("ngai-tahu-registration");
   if (
     has("marae") &&
-    has("emergency", "preparedness", "disaster", "evacuation")
+    has("emergency", "preparedness", "disaster", "evacuation", "defence")
   )
     return direct("marae-preparedness");
   if (
@@ -305,7 +384,7 @@ export function priorityRoute(topic, has, direct, ask) {
   )
     return direct("tangihanga-funeral-grant");
   if (
-    has("tiriti", "waitangi") &&
+    has("tiriti", "waitangi", "treaty") &&
     has(
       "claim",
       "claims",
@@ -319,10 +398,19 @@ export function priorityRoute(topic, has, direct, ask) {
     return has("contact", "phone", "enquiry")
       ? direct("waitangi-enquiry")
       : direct("waitangi-lodge", "waitangi-enquiry");
+  if (
+    has("land", "whenua") &&
+    has("court", "kooti") &&
+    has("letter", "notice", "translator", "explain", "reo")
+  )
+    return direct("mlc-rotorua", "court-interpreter");
   if (has("land", "whenua") && has("maori", "whanau", "whenua", "court")) {
     if (has("trust", "trusts", "incorporation"))
       return direct("maori-land-trust");
-    if (has("office", "offices", "phone", "contact", "location"))
+    if (
+      !has("succession", "inherit") &&
+      has("office", "offices", "phone", "contact", "location")
+    )
       return direct("mlc-rotorua");
   }
   if (has("rongoa"))
@@ -343,7 +431,25 @@ export function priorityRoute(topic, has, direct, ask) {
   )
     return direct("community-driver-support");
   if (
+    has("driving", "driver", "restricted", "licence") &&
+    has("test") &&
+    has(
+      "disability",
+      "wheelchair",
+      "adjustments",
+      "accommodations",
+      "disabled",
+      "accessibility",
+    )
+  ) {
+    const r = direct("driving-test");
+    r.routes[0].step =
+      "Before booking, ask NZTA or the testing agent which arrangements are available for your test and location. Check the support person section. Confirm any adjustments with the testing agent.";
+    return r;
+  }
+  if (
     has("restricted") &&
+    !has("cancel", "change", "reschedule", "move", "rebook", "postpone") &&
     has("driving", "driver", "licence", "test") &&
     has("book", "booking", "test")
   )
@@ -426,8 +532,31 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("bond", ...tenancyContact);
   if (has("school") && has("uniform", "uniforms", "stationery"))
     return direct("msd-school-uniforms");
+  if (
+    has("parental") &&
+    has("leave") &&
+    has("paid", "payment", "payments") &&
+    has(
+      "challenge",
+      "dispute",
+      "review",
+      "appeal",
+      "declined",
+      "denied",
+      "refused",
+      "wrong",
+    )
+  )
+    return direct("parental-payment-contact", "ird-message");
   if (has("parental") && has("leave") && has("paid", "payment"))
-    return direct("ird-parental-leave-apply");
+    return direct(
+      "ird-parental-leave-apply",
+      ...(has("baby", "child", "pepi") &&
+      has("surname", "name") &&
+      has("change")
+        ? ["child-name"]
+        : []),
+    );
   if (
     has("parenting") &&
     (has("support", "programme", "programmes", "providers") ||
@@ -457,7 +586,7 @@ export function priorityRoute(topic, has, direct, ask) {
       "colleague",
       "coworker",
     ) &&
-    has("benefit", "payments", "details")
+    has("benefit", "benefits", "allowance", "payment", "payments", "details")
   )
     return {
       ...direct("directory"),
@@ -486,6 +615,7 @@ export function priorityRoute(topic, has, direct, ask) {
     );
   if (
     has("licence") &&
+    !has("food") &&
     !has(
       "driver",
       "driving",

@@ -3,10 +3,20 @@ import {
   foodBankRequest,
   powerDisconnection,
 } from "./priorities.js";
-import { services, guides, specialistServices } from "./services.js";
+import {
+  sourceSearch,
+  sourceGuidance,
+  namedProduct,
+  assistedSection,
+} from "./source-search.js";
+import { withPlan } from "./journeys.js";
+import { discover } from "./discovery.js";
+import { resolveTask, enrich } from "./tasks.js";
+import { services, guides, specialistIds, sourceDates } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
   Object.entries({
+    myird: "ird",
     dogs: "dog",
     licences: "licence",
     license: "licence",
@@ -18,6 +28,8 @@ const equivalents = new Map(
     kid: "child",
     challenging: "challenge",
     appealing: "appeal",
+    reviewed: "review",
+    reviewing: "review",
     appealed: "appeal",
     disputing: "dispute",
     beneft: "benefit",
@@ -72,7 +84,10 @@ const words = (text) =>
         .normalize("NFD")
         .replace(/\p{M}/gu, "")
         .replace(/['’]s\b/g, "")
+        .replace(/\bfamily[ -]boost\b/g, "familyboost")
         .replace(/\bmy ir\b/g, "myir")
+        .replace(/\bmy msd\b/g, "mymsd")
+        .replace(/\binland revenue\b/g, "ird")
         .replace(/\btamaki makaurau\b/g, "auckland")
         .replace(/\botautahi\b/g, "christchurch")
         .replace(/\bmurihiku\b/g, "southland")
@@ -89,24 +104,26 @@ const regional = new Map([
   ["build-hamilton", words("hamilton")],
   [
     "rangitamiro",
-    words("rangitamiro auckland waikato hauraki taupo northland"),
+    words(
+      "rangitamiro auckland waikato hauraki taupo northland whangarei hamilton kirikiriroa",
+    ),
   ],
   [
     "mahutonga",
     words(
-      "mahutonga wellington waiariki taranaki manawatu whanganui tairawhiti",
+      "mahutonga wellington waiariki taranaki manawatu whanganui tairawhiti gisborne porirua napier hastings heretaunga poneke",
     ),
   ],
   [
     "tauraki",
     words(
-      "tauraki kaituhwana christchurch dunedin nelson invercargill southland otago canterbury timaru whakatu",
+      "tauraki kaituhwana christchurch dunedin nelson invercargill southland otago canterbury timaru whakatu queenstown wanaka kaikoura oamaru marlborough blenheim greymouth",
     ),
   ],
 ]);
 // Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
 const specific = new Set([
-  ...specialistServices.map(([id]) => id),
+  ...specialistIds,
   "dog-wellington",
   "renew-dog-wellington",
   "food",
@@ -135,7 +152,7 @@ const freq = new Map();
 for (const { terms } of index)
   for (const w of terms) freq.set(w, 1 + (freq.get(w) ?? 0));
 const weak = new Set(
-  "cannot cant couldnt could would please enough need sort kids visit call step someone person register sell buy public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
+  "cannot cant couldnt could would please enough need sort kids visit call step someone person register sell buy public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system status back".split(
     " ",
   ),
 );
@@ -147,9 +164,12 @@ const decisionsByTopic = decisions.map(([a, b, exclude, question, ids]) => ({
   ids: ids.split(" "),
 }));
 function route(service) {
-  const { aliases, ...data } = service;
+  const { aliases, requiresAny, ...data } = service;
   return {
     ...data,
+    ...(sourceDates.has(service.id)
+      ? { sourceReviewed: sourceDates.get(service.id) }
+      : {}),
     searchScope: "site:" + new URL(service.url).hostname.replace(/^www\./, ""),
   };
 }
@@ -176,13 +196,20 @@ function direct(...ids) {
   };
 }
 
+const isOffline = (topic) =>
+  /\b(no|without|don['’]?t have|do not have|can['’]?t use|cannot use|unable to use|no access to) (?:a |an |the )?(internet|computer|smartphone|email|online access)\b/i.test(
+    topic,
+  );
+
 // Keep contact needs alongside the task. An interpreter request must not
 // displace the urgent housing or food route or send other agencies to MSD.
 function workAndIncomeOptions(has, topic) {
   const options = [];
   const plain = has("plain") && has("language");
   const cannotTravel =
-    /\b(cannot|can.t|unable to) (travel|visit|come in|get to)\b/i.test(topic);
+    /\b(cannot|can.t|unable to) (?:(?:phone|call) or )?(travel|visit|come in|get to)\b/i.test(
+      topic,
+    );
   const noVoice =
     /\b(cannot|can.t|unable to) (?:travel (?:or|and) )?(use|talk on|speak on|hear on) (the |a )?phone\b/i.test(
       topic,
@@ -191,10 +218,7 @@ function workAndIncomeOptions(has, topic) {
     /\b(no|without a|without|cannot|can't|can’t|don't have a|don’t have a) (phone|call|voice call)\b/i.test(
       topic,
     );
-  const offline =
-    /\b(no|without|without a|don't have|don't have a|don’t have|don’t have a) (internet|computer|smartphone|email)\b/i.test(
-      topic,
-    );
+  const offline = isOffline(topic);
   const lockedOut =
     /\b(locked out|no login|without (a )?login|(?:cannot|can.t|unable to) (?:log ?in|sign ?in|use mymsd))\b/i.test(
       topic,
@@ -253,11 +277,73 @@ function workAndIncomeOptions(has, topic) {
   return options;
 }
 
+function accessOptions(topic, has, contacts) {
+  const options = new Set();
+  const cannotVisit =
+    /\b(cannot|can.t|unable to) (travel|visit|come in|get to)\b/i.test(topic);
+  const cannotCall =
+    /\b(cannot|can.t|unable to|without|no) (?:use )?(?:a |the )?(phone|call|ring|voice call)\b/i.test(
+      topic,
+    );
+  if (
+    has("deaf", "nzsl", "relay", "speech", "hearing") ||
+    (has("sign") && has("language"))
+  )
+    options.add(contacts.relay);
+  else if (has("interpreter", "translation", "language", "reo") && !cannotCall)
+    options.add(contacts.language);
+  if (
+    has("braille", "accessible", "easyread") ||
+    (has("easy") && has("read")) ||
+    (has("large") && has("print"))
+  )
+    options.add(contacts.format);
+  if (
+    isOffline(topic) ||
+    /\b(in[ -]person|face[ -]to[ -]face|walk[ -]in|office)\b/i.test(topic)
+  )
+    options.add(cannotVisit ? contacts.format : contacts.office);
+  if (cannotCall && !options.size) options.add(contacts.written);
+  return [...options];
+}
+
 function ask(question, ...ids) {
   return { ...direct(...ids), question };
 }
 
 export function find(topic) {
+  return withPlan(
+    topic,
+    discover(topic, enrich(topic, match(topic), direct), direct),
+    direct,
+  );
+}
+// Prefer a specific publisher page to a weak keyword guess. This runs only
+// after the urgent, accessibility, scope and existing transaction checks.
+function indexedResult(topic, leads = sourceSearch(topic, true)) {
+  if (!leads.length) return;
+  return {
+    fallback: false,
+    guidance: sourceGuidance + " " + guidance,
+    routes: leads.map(({ publisher, url, indexedOn }) => ({
+      id: "index/" + url.slice(8),
+      title:
+        publisher +
+        " · " +
+        new URL(url).pathname
+          .split("/")
+          .filter(Boolean)
+          .at(-1)
+          .replace(/[-]/g, " ")
+          .replace(/\.html$/, ""),
+      url,
+      indexedOn,
+      verified: false,
+      step: "Check this page on the publisher’s site before using it. Its address matched the topic. It may cover a different action.",
+    })),
+  };
+}
+function match(topic) {
   const keys = words(topic);
   if (
     keys.has("ird") &&
@@ -272,6 +358,12 @@ export function find(topic) {
     has("stay", "sleep", "shelter", "accommodation", "housing") ||
     (has("safe") && has("somewhere", "nowhere", "place"));
   const urgentHousing =
+    /\b(?:need|no|find) (?:a |some )?(?:safe )?place (?:for )?tonight\b/i.test(
+      topic,
+    ) ||
+    /\b(sleeping rough|nowhere to go tonight|no roof over my head)\b/i.test(
+      topic,
+    ) ||
     has("homeless", "homelessness") ||
     (shelter &&
       has("emergency", "urgent", "tonight", "nowhere") &&
@@ -288,12 +380,16 @@ export function find(topic) {
       "afford",
       "urgent",
       "emergency",
+      "tonight",
+      "now",
       "money",
       "no",
       "winz",
       "msd",
     ) ||
-      /\b(help|need|ran out of|run out of|not enough)\b/i.test(topic) ||
+      /\b(help|need|needed|ran out of|run out of|has run out|ran out|not enough)\b/i.test(
+        topic,
+      ) ||
       /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
         topic,
       ) ||
@@ -306,12 +402,68 @@ export function find(topic) {
       "licence",
       "recall",
       "hygiene",
+      "stall",
+      "market",
+      "permit",
+      "selling",
+      "sell",
+      "festival",
+      "trading",
+      "vendor",
     ) &&
     !foodBankRequest(topic);
-  const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
+  const product = namedProduct(topic);
+  const msdProduct =
+    product &&
+    product.every(
+      (item) => new URL(item.url).hostname === "www.workandincome.govt.nz",
+    ) &&
+    !has("ird", "myir", "studylink", "acc");
+  const msd =
+    has("winz", "msd", "mymsd") ||
+    (has("work") && has("income")) ||
+    msdProduct ||
+    /\bincome support\b/i.test(topic);
   const urgent = [];
   if (urgentHousing) urgent.push("emergency-housing");
-  if (food) urgent.push("food");
+  if (food) {
+    urgent.push("food");
+    if (
+      has("benefit", "benefits", "jobseeker") &&
+      /\b(apply|applying|application|start)\b/i.test(topic)
+    )
+      urgent.push("mymsd");
+  }
+
+  if (
+    has("rent", "rental") &&
+    !has(
+      "bond",
+      "increase",
+      "refund",
+      "repairs",
+      "landlord",
+      "review",
+      "dispute",
+    ) &&
+    (has("arrears", "overdue") ||
+      /\b(?:struggling to|cannot|cant|can.t|unable to|need to|help to|help) (?:pay(?:ing)?|afford) (?:my |our |the )?rent\b/i.test(
+        topic,
+      ))
+  )
+    urgent.push("housing-costs");
+
+  if (
+    urgent.length &&
+    (has("bill", "afford", "pay", "costs") ||
+      /\b(?:food|kai|groceries) and (?:power|electricity|heating)\b/i.test(
+        topic,
+      )) &&
+    !has("attorney", "attorneys", "tool", "tools") &&
+    has("power", "electricity", "heating") &&
+    !powerDisconnection(has)
+  )
+    urgent.push("power");
 
   // Keep an accessible contact alongside specialised Work and Income routes.
   const withContact = (...ids) => {
@@ -321,6 +473,7 @@ export function find(topic) {
           "power",
           "food",
           "msd-school-uniforms",
+          "medicine-cost",
           "dental-costs",
           "tangihanga-funeral-grant",
           "emergency-housing",
@@ -344,7 +497,128 @@ export function find(topic) {
     return direct(...new Set([...ordered, ...options]));
   };
   const priority = priorityRoute(topic, has, withContact, ask);
+  const assisted =
+    !urgent.length &&
+    !msd &&
+    !has("studylink", "myacc", "acc", "tenancy", "court", "immigration")
+      ? assistedSection(topic)
+      : undefined;
+  // Preserve specialist routes. A generic access page for this same
+  // publisher can be narrowed to the named service and contact method.
+  const genericContact =
+    assisted &&
+    priority &&
+    Object.values(assisted.contacts).includes(priority.routes[0]?.id);
+  if (priority && !genericContact) return priority;
+  if (assisted) {
+    const contact = accessOptions(topic, has, assisted.contacts);
+    if (contact.length) {
+      const result = direct(...contact);
+      const page = indexedResult(topic, [assisted.lead]);
+      result.routes.push(...page.routes);
+      result.guidance = "Start with the accessible contact. " + page.guidance;
+      return result;
+    }
+  }
   if (priority) return priority;
+  const resolved = resolveTask(topic, has, direct, msd, urgent);
+  if (resolved) return resolved;
+  if (
+    assisted?.lead.url.endsWith("/apply") &&
+    /\b(apply|applying|register)\b/i.test(topic) &&
+    !has(
+      "review",
+      "appeal",
+      "declined",
+      "status",
+      "existing",
+      "already",
+      "cancel",
+      "update",
+      "change",
+      "decision",
+    )
+  )
+    return indexedResult(topic, [assisted.lead]);
+  if (!urgent.length) {
+    if (
+      has("refund") &&
+      !has(
+        "bond",
+        "tax",
+        "ird",
+        "myir",
+        "gst",
+        "tenancy",
+        "rent",
+        "rental",
+        "flat",
+        "tenant",
+        "landlord",
+        "student",
+        "loan",
+        "rego",
+        "rates",
+      )
+    )
+      return ask("What payment or service do you want refunded?", "directory");
+    if (
+      has("permit") &&
+      !has(
+        "food",
+        "parking",
+        "visa",
+        "immigration",
+        "work",
+        "fire",
+        "building",
+        "mobility",
+        "disability",
+        "wildlife",
+        "fishing",
+        "trade",
+      )
+    )
+      return ask(
+        "What is the permit for, and in which town or district?",
+        "directory",
+      );
+    if (
+      has("fine") &&
+      !has(
+        "court",
+        "police",
+        "parking",
+        "speeding",
+        "ticket",
+        "traffic",
+        "infringement",
+        "council",
+      )
+    )
+      return ask(
+        "Who issued the fine? I can find the payment page but cannot pay for you.",
+        "justice",
+      );
+    if (
+      has("landlord") &&
+      has("report", "complain", "complaint", "dodgy", "bad")
+    )
+      return ask(
+        "Is this about repairs, rent, your bond or another concern?",
+        "tenancy-language-support",
+        "tenancy",
+      );
+  }
+  if (!urgent.length && has("whanau") && has("ora")) {
+    const local = ["rangitamiro", "mahutonga", "tauraki"].filter(
+      (id) =>
+        [...regional.get(id)].some((k) => keys.has(k)) ||
+        (id === "tauraki" && has("south") && has("island")),
+    );
+    if (local.length === 1) return direct(local[0], "whanau-ora");
+    return direct("whanau-ora");
+  }
   if (
     has("tax") &&
     keys.size <= 3 &&
@@ -360,9 +634,12 @@ export function find(topic) {
       "number",
     )
   )
-    return ask(
-      "Are you looking for a refund, filing a return or asking about another tax service?",
-      "tax",
+    return (
+      indexedResult(topic) ??
+      ask(
+        "Are you looking for a refund, filing a return or asking about another tax service?",
+        "tax",
+      )
     );
   if (has("support") && has("number") && keys.size === 2)
     return ask("Which service do you need to contact?", "directory");
@@ -453,6 +730,9 @@ export function find(topic) {
     (msd || has("benefit", "benefits", "grant")) &&
     (stopped ||
       (msd && has("appeal")) ||
+      (msd &&
+        has("application", "submitted") &&
+        has("declined", "denied", "refused")) ||
       has(
         "decision",
         "decisions",
@@ -464,27 +744,81 @@ export function find(topic) {
     has("challenge", "review", "appeal", "disagree", "dispute", "reconsider");
   if (urgent.length || msd || review || has("benefit", "benefits")) {
     const access = workAndIncomeOptions(has, topic);
-    if (review) {
+    if (
+      review ||
+      (msdProduct &&
+        has("challenge", "appeal", "denied", "refused", "rejected", "declined"))
+    ) {
       const id = has("medical") ? "msd-review-medical" : "msd-review";
       return has("tonight", "nowhere")
         ? direct(...urgent, id, ...access)
         : direct(id, ...urgent, ...access);
     }
-    if (urgent.length) return direct(...urgent, ...access);
+    if (urgent.length) {
+      const result = direct(...urgent, ...access);
+      if (msdProduct && !stopped)
+        result.routes.push(...indexedResult(topic, product).routes);
+      return result;
+    }
     if (stopped)
       return direct(
         "urgent-costs",
         ...(has("rent", "housing") ? ["housing-costs"] : []),
         ...(access.length ? access : ["msd"]),
+        ...(has("mymsd") && has("code", "login", "password")
+          ? ["mymsd-login"]
+          : []),
       );
-    if (msd && (has("agent", "advocate") || (has("person") && has("support"))))
-      return direct(
-        "work-income-meeting-agent",
-        ...(access.length ? access : ["msd"]),
-      );
+
+    if (msdProduct) {
+      const result = indexedResult(topic, product);
+      if (access.length) result.routes.push(...direct(...access).routes);
+      return result;
+    }
+    if (
+      /\b(apply|applying|application)\b/i.test(topic) &&
+      has("benefit", "benefits", "jobseeker") &&
+      !has(
+        "declined",
+        "decision",
+        "appeal",
+        "review",
+        "change",
+        "status",
+        "pending",
+        "food",
+        "rent",
+        "power",
+        "housing",
+        "eligibility",
+        "eligible",
+        "check",
+        "qualify",
+        "entitled",
+        "contact",
+        "appointment",
+        "cancel",
+        "submitted",
+        "withdraw",
+        "track",
+        "progress",
+        "login",
+        "locked",
+        "access",
+        "stopped",
+      )
+    ) {
+      if (access.length) return direct(...access, "benefit-apply");
+      return direct("benefit-apply");
+    }
     if (msd && has("whanganui") && !access.length && keys.size <= 2)
       return direct("msd-centre", "msd");
     if (access.length) {
+      if (
+        /\bincome support\b/i.test(topic) &&
+        /\b(apply|applying|application)\b/i.test(topic)
+      )
+        return direct(...access, "benefit-apply");
       if (
         has("power", "electricity", "heating") ||
         (has("bill") && has("gas", "water"))
@@ -542,7 +876,13 @@ export function find(topic) {
   const choice = decisionsByTopic.find(
     (d) => any(d.a) && (!d.b.size || any(d.b)) && !any(d.exclude),
   );
-  if (choice) return { ...direct(...choice.ids), question: choice.question };
+  if (choice)
+    return (
+      (choice.ids.includes("msd") && indexedResult(topic)) || {
+        ...direct(...choice.ids),
+        question: choice.question,
+      }
+    );
   const matches = [];
   for (const { service, title, terms } of index) {
     if (
@@ -556,6 +896,7 @@ export function find(topic) {
       !has("vehicle", "car", "truck", "nzta", "ownership")
     )
       continue;
+    if (service.requiresAny && !has(...service.requiresAny)) continue;
     if (service.id === "passport" && !has("passport", "uruwhenua")) continue;
     if (service.id === "ird" && !has("ird", "identification")) continue;
     if (
@@ -635,9 +976,13 @@ export function find(topic) {
     if (title.size === matched && [...title].every((w) => keys.has(w)))
       score *= 1.25;
     if (region) score *= 1.4;
-    matches.push({ score, service });
+    matches.push({ score, service, matched });
   }
   matches.sort((a, b) => b.score - a.score);
+  if (!matches.length || matches[0].matched < keys.size) {
+    const page = indexedResult(topic);
+    if (page) return page;
+  }
   const selected = matches
     .filter((m) => m.score >= matches[0].score * 0.62)
     .slice(0, 3);

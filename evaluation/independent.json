@@ -1,0 +1,254 @@
+[
+  {
+    "topic": "How do I save my online benefit form and finish it later?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to Work and Income saved online application or MyMSD guidance and clarify whether the form was saved or already submitted if that changes the route.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I cannot log in to RealMe after changing my phone?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to RealMe account recovery or sign in support for changed phone or authentication access without requesting passwords or verification codes.",
+    "baseline": false,
+    "draft": true
+  },
+  {
+    "topic": "How do I tell Inland Revenue I have started working for myself?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to Inland Revenue self employment or sole trader tax setup guidance and the relevant myIR update or registration steps without assuming a company or GST registration is required.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "My vehicle rego label never turned up in the post?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to NZTA vehicle licensing support for a missing label on an existing renewal rather than suggesting another renewal payment.",
+    "baseline": false,
+    "draft": true
+  },
+  {
+    "topic": "Can I add another parent to a birth registration I already sent?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to Births Deaths and Marriages birth registration amendment support and clarify whether registration is completed so the correct parent details process can be checked.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "How do I challenge a declined paid parental leave application?",
+    "category": "troubleshooting and changing applications",
+    "expected": "Direct to Inland Revenue paid parental leave decision review or dispute support and check the decision notice for the correct review process and deadline without promising reversal.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Where do I get a disability parking permit?",
+    "category": "accessible contact barriers",
+    "expected": "Direct to the New Zealand mobility parking permit application service through CCS Disability Action and explain the assessment or application next step without guaranteeing eligibility.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "How do I get a Total Mobility taxi card in Wellington?",
+    "category": "accessible contact barriers",
+    "expected": "Direct to the Wellington regional Total Mobility service through Metlink or Greater Wellington and its assessment or application route rather than a generic driver licence service.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Can I get citizenship information in Easy Read?",
+    "category": "accessible contact barriers",
+    "expected": "Direct to Department of Internal Affairs citizenship accessible information or contact support to request Easy Read without claiming a particular document exists if unverified.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "How do I get an interpreter for a hospital appointment?",
+    "category": "accessible contact barriers",
+    "expected": "Direct to the hospital appointment team or interpreting service to request the required language in advance and ask which hospital if needed rather than assuming the person must arrange a private interpreter.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "Can I ask for driving test adjustments because of a disability?",
+    "category": "accessible contact barriers",
+    "expected": "Direct to NZTA or the practical test provider accessibility support to discuss disability related test arrangements without promising changes to licensing safety standards.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I cannot hear well how do I contact the tenancy bond team?",
+    "category": "accessible contact barriers",
+    "expected": "Give Tenancy Services bond support with a usable written contact or relay route instead of only a standard voice phone number.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Where do I get advice about making a Treaty claim?",
+    "category": "Māori services and te reo",
+    "expected": "Clarify whether the person means a Waitangi Tribunal claim or an existing settlement matter and direct to the relevant official claim information or support without promising eligibility.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "How do I find a local Whānau Ora navigator?",
+    "category": "Māori services and te reo",
+    "expected": "Ask the town or rohe and direct through official Whānau Ora access or commissioning provider contacts to a local navigator without assuming iwi affiliation or eligibility.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "Can I enrol on the Māori electoral roll?",
+    "category": "Māori services and te reo",
+    "expected": "Direct to Electoral Commission Māori electoral option and enrolment guidance to check eligibility and current switching rules without assuming the person ancestry or roll choice.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "Where can I find public records about my whakapapa?",
+    "category": "Māori services and te reo",
+    "expected": "Direct to National Library or Archives New Zealand whakapapa research guides and public collections without asking for private family details or substituting iwi registration.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "Who can help our kōhanga reo with funding applications?",
+    "category": "Māori services and te reo",
+    "expected": "Clarify the funding purpose and direct to Te Kōhanga Reo National Trust or Ministry of Education early learning funding support without inventing an available grant.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Where can I check the official Māori name of a place?",
+    "category": "Māori services and te reo",
+    "expected": "Direct to the New Zealand Geographic Board or LINZ official place names Gazetteer and its name search rather than language course or land ownership services.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "How do I register my dog for the first time?",
+    "category": "local council transactions",
+    "expected": "Ask which council or town and direct to its first dog registration application and requirements rather than NZTA vehicle registration.",
+    "baseline": false,
+    "draft": true
+  },
+  {
+    "topic": "Where do I apply for a rates rebate?",
+    "category": "local council transactions",
+    "expected": "Ask which council and direct to the official rates rebate scheme application through the council with eligibility checked rather than promising a rebate or substituting rates postponement.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "How do I get a recycling bin for a new house?",
+    "category": "local council transactions",
+    "expected": "Ask which council or town and direct to its new or additional recycling bin request while checking whether the address receives the council collection service.",
+    "baseline": false,
+    "draft": true
+  },
+  {
+    "topic": "How can I report loud music from next door tonight?",
+    "category": "local council transactions",
+    "expected": "Ask which council or town and direct to its current noise control complaint or after hours contact rather than assuming a national noise reporting service.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Where can I apply for a resident parking permit?",
+    "category": "local council transactions",
+    "expected": "Ask which council or parking zone and direct to its resident parking permit application while checking local eligibility without routing to parking fine payment.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Can I put a skip on the road outside my house?",
+    "category": "local council transactions",
+    "expected": "Ask which council or road location and direct to its road corridor occupation or skip placement permit requirements without declaring permission or requiring building consent by default.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I got a letter saying I owe money what should I do?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Ask which organisation sent the letter and what kind of debt it describes without requesting private identifiers then identify the correct verified payment query or dispute route.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "How do I get a copy of my records?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Ask which records and which organisation holds them before choosing a personal information request or records access process.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Where do I report a scam?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Clarify the type of scam and whether money or accounts are at immediate risk then give appropriate New Zealand Police Netsafe or agency reporting and urgent bank contact where needed.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "Can you change my flight booking?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Signal that flight booking changes are outside the public service directory and direct to the airline or booking agent without collecting booking references or pretending to change the flight.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "Who can help me with a bill I do not understand?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Ask what type of bill and who issued it before selecting a provider query support service or public agency rather than assuming a tax or benefit debt.",
+    "baseline": false,
+    "draft": true
+  },
+  {
+    "topic": "Can I claim compensation for this?",
+    "category": "ambiguous and unsupported tasks",
+    "expected": "Ask what happened and what loss or injury the person means before choosing ACC consumer employment or another compensation route without promising entitlement.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I need a birth certificate and an IRD number for my new baby?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Give both Births Deaths and Marriages certificate or birth registration guidance and the baby IRD number route including the combined registration option where applicable and clarify whether the birth is already registered.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "My car was towed and my child is waiting at school?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Prioritise contacting the school or arranging safe child collection then clarify where the car was towed from and direct to the relevant council or towing enquiry rather than treating it solely as vehicle registration.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I have a job offer and need a visa and a tax number?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Give Immigration New Zealand work visa guidance and Inland Revenue individual IRD number application as separate tasks with only necessary visa route clarification and no eligibility guarantee.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I am being evicted next week and need advice about the notice?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Give Tenancy Services or Community Law notice validity and tenancy advice promptly alongside Work and Income housing assistance if the person risks having nowhere to stay without assuming the eviction is lawful.",
+    "baseline": true,
+    "draft": true
+  },
+  {
+    "topic": "My water has stopped and an elderly neighbour also has none?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Ask the town or water supplier and direct to urgent local water outage reporting or live outage information while addressing immediate drinking water and neighbour welfare needs if necessary.",
+    "baseline": false,
+    "draft": false
+  },
+  {
+    "topic": "I leave hospital tomorrow and need home help and transport?",
+    "category": "concurrent and time sensitive needs",
+    "expected": "Prioritise the hospital discharge team or social worker before discharge and cover both assessment for support at home and transport arrangements without promising funding or eligibility.",
+    "baseline": false,
+    "draft": false
+  }
+]

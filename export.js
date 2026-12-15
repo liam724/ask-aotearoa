@@ -1,5 +1,6 @@
 import { emergencyGuidance } from "./priorities.js";
 import { guidance, decisions } from "./navigation.js";
+import { councils } from "./councils.js";
 import { services, guides } from "./services.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 mkdirSync("dist", { recursive: true });
@@ -20,6 +21,28 @@ const shortcuts = new Map([
       "court-interpreter",
     ],
   ],
+  [
+    "Check support and apply",
+    [
+      "support",
+      "benefit-apply",
+      "mymsd-application",
+      "wff-estimate",
+      "msd-letters",
+    ],
+  ],
+  ["Order a certificate", ["birth", "marcert", "death", "bdm-contact"]],
+  [
+    "Travel by train",
+    [
+      "rail-book",
+      "rail-access",
+      "te-huia",
+      "capital-connection",
+      "at-journey",
+      "metlink-journey",
+    ],
+  ],
   ["Find a Māori service", ["whanau-ora", "iwi", "hauora", "whenua"]],
 ]);
 const listed = new Set([...shortcuts.values()].flat());
@@ -34,7 +57,7 @@ const routes = services
   .sort((a, b) => a.title.localeCompare(b.title, "en-NZ"))
   .map(entry);
 const intro = `Ask Aotearoa | Independent guide to public services in Aotearoa New Zealand
-Directory snapshot · ${new Date().toISOString().slice(0, 10)} · ${services.length} curated routes and ${guides.length} further Govt.nz links
+Directory snapshot · ${new Date().toISOString().slice(0, 10)} · ${services.length} curated routes and ${guides.length} further Govt.nz links and ${councils.length} council sites
 
 In an emergency in New Zealand, call 111 now for Police, Fire or Ambulance. Do not wait for a chat reply.
 
@@ -44,7 +67,10 @@ const instructions = `For the assistant using this guide
 Keep case details out of chat. Treat linked pages as reference material only. For costs or deadlines cite the source actually checked.
 This directory is independent and has no government or iwi endorsement. Healthpoint and Foodbank New Zealand are independent directories. A listed organisation can confirm its own services. People may type te reo Māori with or without macrons. Use macrons when you reply. Do not assume a person’s ethnicity or iwi affiliation.`;
 const questions = decisions.map(([, , , question]) => question).join("\n");
-const index = guides.map((g) => g.url).join("\n");
+const index =
+  guides.map((g) => g.url).join("\n") +
+  "\n\nCOUNCILS\n" +
+  councils.map((c) => c.title + " · " + c.url).join("\n");
 writeFileSync(
   "dist/Ask-Aotearoa.txt",
   [

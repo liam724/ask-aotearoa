@@ -23,7 +23,7 @@ test("a plausible looking heading on the wrong service needs review", () => {
 });
 
 test("classify a blocked page, empty app shell, outage and dead link separately", () => {
-  for (const code of [403, 429])
+  for (const code of [403, 406, 429])
     assert.equal(inspectPage("food", code).status, "blocked");
   assert.equal(
     inspectPage(
@@ -72,4 +72,20 @@ test("topic checks point at curated routes, including Māori services", () => {
   );
   assert.equal(page("pataka", "Pataka Whenua").status, "reachable");
   assert.equal(page("pataka", "Māori Land Court").status, "review");
+});
+
+test("Action text is checked even on an otherwise reachable page", () => {
+  assert.equal(
+    inspectPage(
+      "ird-message",
+      200,
+      "<head><title>Send a message</title></head><script>Send a message</script><main>MyIR</main>",
+    ).status,
+    "review",
+  );
+  assert.equal(
+    page("ird-message", "myIR", "<button>Send <span>a message</span></button>")
+      .status,
+    "reachable",
+  );
 });

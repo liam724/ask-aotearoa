@@ -19,6 +19,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run verify:hosted
+        env:
+          EXPECTED_MCP_SHA: ${{ github.sha }}
   publish:
     needs: verify
     runs-on: ubuntu-latest

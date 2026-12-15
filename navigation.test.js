@@ -122,7 +122,7 @@ for (const [topic, ids] of Object.entries({
     "tenancy-language-support",
   ],
   "I am Deaf and need my rental bond back": ["bond", "nzsl-interpreters"],
-  "I need food and cannot pay rent and use NZSL": ["food", "access-msd-nzsl"],
+  "I need food and cannot pay rent and use NZSL": ["food", "housing-costs", "access-msd-nzsl"],
   "IRD contact in NZSL": ["ird-accessibility", "nzsl-interpreters"],
 }))
   test("Contact with the task · " + topic, () => {
@@ -221,4 +221,20 @@ test("Concurrent eviction, food and power requests keep all three actions", () =
   assert.equal(ids[0], "emergency-housing");
   for (const id of ["food", "power-disconnection", "tenancy-ending-notice"])
     assert.ok(ids.includes(id));
+});
+
+test("Keep food and power bill support together, including accessible contact", () => {
+  for (const topic of [
+    "I need help with my power bill and food today",
+    "no money for groceries and electricity bills",
+    "help with kai and heating bill",
+    "need help with food and power bills in NZSL",
+  ]) {
+    const ids = find(topic).routes.map((r) => r.id);
+    assert.deepEqual(ids.slice(0, 2), ["food", "power"], topic);
+    if (topic.includes("NZSL")) assert.ok(ids.includes("access-msd-nzsl"));
+  }
+  for (const topic of ["help with food and power of attorney", "food help"]) {
+    assert.ok(!find(topic).routes.some((r) => r.id === "power"));
+  }
 });

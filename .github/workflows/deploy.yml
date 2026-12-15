@@ -28,12 +28,7 @@ jobs:
           EXPECTED_MCP_SHA: ${{ github.sha }}
         run: |
           npx --yes wrangler@4.173.1 deploy --dry-run --outdir dist --define "ASK_REVISION:\"$GITHUB_SHA\""
-          node --input-type=module <<'JS'
-          import worker from "./dist/worker.js";
-          globalThis.fetch = (url, init) => worker.fetch(new Request(url, init));
-          console.log("Testing the local bundle only.");
-          await import("./verify-hosted.js");
-          JS
+          node verify-bundle.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
