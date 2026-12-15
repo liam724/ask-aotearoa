@@ -202,7 +202,7 @@ export const specialistServices = [
     "Family Start programme and provider contacts",
     "www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/",
     "Family Start early parenting support home visiting new parents whanau support whānau support",
-    "Check whether this programme for families with young children fits your needs. Use the provider list to ask a local team about support.",
+    "Check whether this programme for families with young children fits your needs. The provider list is a PDF. If you cannot open it, ask Oranga Tamariki for a local contact.",
   ],
   [
     "passport-urgent",
@@ -381,7 +381,7 @@ export const services = [
     "Te Tauraki · Whānau Ora in the South Island",
     "www.tetauraki.co.nz/commissioning",
     "whanau ora navigator kaitūwhana south island christchurch Ōtautahi dunedin Ōtepoti nelson Te Waipounamu",
-    "Open Kaitūwhana services and look up the nearest provider. Contact the provider directly to check access.",
+    "Use the provider list beside the map to check which area each provider covers. Contact a local team to ask about a navigator.",
   ],
   [
     "death",
@@ -514,7 +514,7 @@ export const services = [
     "Help paying for food · Work and Income",
     "www.workandincome.govt.nz/eligibility/urgent-costs/food",
     "urgent food assistance grant kai groceries WINZ",
-    "Open How to apply. Current clients can check the MyMSD option. If you are new or cannot use MyMSD, use the call instructions on the page.",
+    "Open How to apply. Current clients can check the MyMSD option. If you are new or cannot use MyMSD, check the call instructions or the Work and Income contact options in this guide.",
   ],
   [
     "emergency-housing",

@@ -6,7 +6,7 @@ Start with a question someone would actually ask. A public link and an example a
 
 1. Open the organisation’s own page. Check who it serves and find the action someone can take there. Prefer public instructions over a login or a PDF. Label independent directories clearly.
 2. Add a unique ID, title, destination, everyday search terms and first step in [services.js](services.js). Keep changing details like fees and deadlines on the source page. Use macrons and each organisation’s own name. Respect requests to correct or remove a listing.
-3. If two tasks sound alike, add a question to [navigation.js](navigation.js). Use [search.js](search.js) for matching rules. Check both with and without macrons.
+3. If two tasks sound alike, add a question to [navigation.js](navigation.js). Use [search.js](search.js) for matching rules and [priorities.js](priorities.js) for tasks that need a specific destination before general search. Check both with and without macrons.
 4. Add examples to [routing.test.js](routing.test.js) or [test.js](test.js). Include a paraphrase and a nearby topic that should go somewhere else. Check every result for irrelevant links.
 5. Check the counts in the README and distribution notes when the directory changes. Open a pull request with the source links, date checked and test results.
 
@@ -15,6 +15,10 @@ Start with a question someone would actually ask. A public link and an example a
 The same registry supplies the MCP server and text guide. The matcher uses local data and returns a search hint scoped to the source domain. It requires no model or search subscription. The caller handles browsing.
 
 The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Six overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
+
+## Check whether it helps
+
+Run `npm test` and read [the evaluation](EVALUATION.md). Try the proposed change on questions that were not used to design it. Check the whole reply, including the way someone can contact the service if they cannot call, log in or use a PDF. Use fictional examples and leave out personal details.
 
 ## Review a weekly report
 

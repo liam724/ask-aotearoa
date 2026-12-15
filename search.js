@@ -140,10 +140,25 @@ function route(service) {
   };
 }
 function direct(...ids) {
+  const routes = ids.map((id) => route(services.find((s) => s.id === id)));
+  // Avoid contradicting an alternative contact with a voice-only instruction.
+  const contact = ids.find((id) =>
+    ["access-msd-nzsl", "access-msd-interpreter", "msd-centre"].includes(id),
+  );
+  if (contact) {
+    const label = routes.find((r) => r.id === contact).title;
+    for (const r of routes) {
+      if (r.id === "food" || r.id === "power" || r.id === "msd-school-uniforms")
+        r.step =
+          "Open How to apply. For help with this application, use the accompanying link “" +
+          label +
+          "”. Keep personal details out of chat.";
+    }
+  }
   return {
     fallback: false,
     guidance,
-    routes: ids.map((id) => route(services.find((s) => s.id === id))),
+    routes,
   };
 }
 
@@ -164,6 +179,10 @@ function workAndIncomeOptions(has, topic) {
     );
   const offline =
     /\b(no|without|without a|don't have|don't have a|don’t have|don’t have a) (internet|computer|smartphone|email)\b/i.test(
+      topic,
+    );
+  const lockedOut =
+    /\b(locked out|no login|without (a )?login|(?:cannot|can.t|unable to) (?:log ?in|sign ?in|use mymsd))\b/i.test(
       topic,
     );
   const visit =
@@ -208,9 +227,14 @@ function workAndIncomeOptions(has, topic) {
     (has("alternate", "alternative", "accessible") && has("formats", "format"))
   )
     options.push("msd-formats");
-  if (offline && !noPhone && !visit && !options.length) options.push("msd");
-  if (cannotTravel) return options.length ? options : ["msd", "mymsd"];
-  if (visit || offline || (noPhone && !options.length))
+  if ((offline || lockedOut) && !noPhone && !visit && !options.length)
+    options.push("msd");
+  if (cannotTravel) {
+    if (options.length) return options;
+    if (noPhone) return lockedOut || offline ? ["community-help"] : ["mymsd"];
+    return ["msd", "mymsd"];
+  }
+  if (visit || offline || lockedOut || (noPhone && !options.length))
     options.push("msd-centre");
   return options;
 }
@@ -242,11 +266,6 @@ export function find(topic) {
   };
   const priority = priorityRoute(topic, has, withContact, ask);
   if (priority) return priority;
-  if (keys.size === 1 && has("licence"))
-    return ask(
-      "Which licence do you mean, for example a driver licence or a council licence?",
-      "directory",
-    );
   if (
     has("tax") &&
     keys.size <= 3 &&
@@ -296,8 +315,8 @@ export function find(topic) {
 
   if (
     has("housing") &&
-    /\b(fill in|complete|fill out)\b/i.test(topic) &&
-    /\bform\b/i.test(topic)
+    /\bforms?\b/i.test(topic) &&
+    !has("emergency", "tonight", "nowhere", "public", "social")
   )
     return ask(
       "Is this a Work and Income housing form, a tenancy form or something else?",

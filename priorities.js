@@ -63,7 +63,7 @@ export function priorityRoute(topic, has, direct, ask) {
     has("gas") &&
     has("smell", "smelling", "odour", "odor", "leak", "leaking", "escaping");
   const fire =
-    !has("ban", "permit", "training", "drill", "insurance", "reporting") &&
+    !has("ban", "permit", "training", "drill", "insurance") &&
     (mentions(
       /\b(on fire|burning down|house is burning|building is burning|fire (in|at) (a |the |my |our )?(flat|house|building|kitchen|home)|house fire|need (the )?fire brigade)\b/,
     ) ||
@@ -95,7 +95,10 @@ export function priorityRoute(topic, has, direct, ask) {
     mentions(
       /\b(breaking into (my |a |our |the )?(home|house|flat|car|shop)|being attacked|attacking me|in immediate danger|life is at risk)\b/,
     ) ||
-    (immediate && (harm || partnerThreat || has("intruder", "burglary"))) ||
+    (immediate &&
+      (partnerThreat ||
+        has("intruder", "burglary") ||
+        (harm && has("attacked", "harming", "hitting", "violence")))) ||
     (childConcern && mentions(/\bbeing (hurt|harmed|abused|beaten)\b/));
   const danger = fire || medical || incident;
   if (
@@ -198,13 +201,30 @@ export function priorityRoute(topic, has, direct, ask) {
       ))
   )
     return direct("passport-paper", "passport");
+  const language = has(
+    "language",
+    "interpreter",
+    "translation",
+    "translator",
+    "english",
+    "nzsl",
+  );
+  const tenancyContact = has("nzsl", "deaf")
+    ? ["nzsl-interpreters"]
+    : language
+      ? ["tenancy-language-support"]
+      : [];
   if (
     has("eviction", "evicted") ||
     (has("notice") && has("tenancy", "landlord", "evict", "vacate", "tenants"))
   ) {
     if (has("tonight", "nowhere"))
-      return direct("emergency-housing", "tenancy-ending-notice");
-    return direct("tenancy-ending-notice", "housing-costs");
+      return direct(
+        "emergency-housing",
+        "tenancy-ending-notice",
+        ...tenancyContact,
+      );
+    return direct("tenancy-ending-notice", "housing-costs", ...tenancyContact);
   }
   if (
     has("power", "electricity") &&
@@ -304,14 +324,6 @@ export function priorityRoute(topic, has, direct, ask) {
   )
     return direct("nzta-practical-test-booking");
 
-  const language = has(
-    "language",
-    "interpreter",
-    "translation",
-    "translator",
-    "english",
-    "nzsl",
-  );
   if (
     has("court", "courts") &&
     (language ||
@@ -322,6 +334,8 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("court-interpreter");
   if (has("hospital") && language && has("dunedin"))
     return direct("dunedin-hospital");
+  if (has("ird", "myir") && has("deaf", "nzsl"))
+    return direct("ird-accessibility", "nzsl-interpreters");
   if ((has("ird", "myir") || (has("child") && has("support"))) && language)
     return direct("ird-other-languages", "ird-accessibility");
   if (
@@ -360,12 +374,31 @@ export function priorityRoute(topic, has, direct, ask) {
   if (has("pothole", "potholes") && !has("highway"))
     return direct(has("plymouth", "npdc") ? "npdc-pothole-report" : "council");
   if (has("tenancy", "rent", "rental", "landlord", "flat", "tenant")) {
-    if (language) return direct("tenancy-language-support");
     if (has("damp", "mould", "mold", "dampness"))
-      return direct("tenancy-damp-mould", "tenancy-repairs");
+      return direct("tenancy-damp-mould", "tenancy-repairs", ...tenancyContact);
     if (has("repairs", "repair", "broken", "fixed"))
-      return direct("tenancy-repairs");
+      return direct("tenancy-repairs", ...tenancyContact);
+    if (
+      tenancyContact.length &&
+      !has(
+        "msd",
+        "winz",
+        "benefit",
+        "tonight",
+        "nowhere",
+        "food",
+        "kai",
+        "bond",
+      )
+    )
+      return direct(...tenancyContact);
   }
+  if (
+    has("bond") &&
+    has("back", "refund", "return", "refunded") &&
+    tenancyContact.length
+  )
+    return direct("bond", ...tenancyContact);
   if (has("school") && has("uniform", "uniforms", "stationery"))
     return direct("msd-school-uniforms");
   if (has("parental") && has("leave") && has("paid", "payment"))
