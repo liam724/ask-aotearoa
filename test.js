@@ -14,7 +14,7 @@ test("unique https sources", () => {
     assert.equal(url.protocol, "https:");
     assert.match(
       url.hostname,
-      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz)$/,
+      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz)$/,
     );
     assert.ok(s.step);
   }
@@ -37,7 +37,7 @@ for (const [q, id] of Object.entries({
   "bond refund": "bond",
   "IRD number": "ird",
   "rates rebate": "rates",
-  "dog registration": "directory",
+  "dog registration": "council",
   jobseeker: "support",
   "working for families":
     "guide/family-and-whanau/financial-help-for-your-family/working-for-families-payments",
@@ -200,3 +200,34 @@ for (const topic of [
 ]) {
   test("Clarify " + topic, () => assert.match(find(topic).question, /\?/));
 }
+for (const [topic, id] of Object.entries({
+  "Wellington dog registration": "dog-wellington",
+  "Wellington dog registration renewal": "council",
+  "dog registration in Auckland": "council",
+  "Upper Hutt dog registration Wellington": "council",
+  "Hamilton building consent": "build-hamilton",
+  "Wellington city building consent": "building",
+  "Whānau Ora Wellington": "mahutonga",
+  "Whanau Ora Auckland": "rangitamiro",
+  "Whānau Ora South Island": "tauraki",
+  "Whānau Ora Christchurch": "tauraki",
+  "Whānau Ora Rotorua": "whanau-ora",
+  "rubbish collection": "council",
+  "my first driver licence": "get-your-driver-licence",
+  "new driver licence": "get-your-driver-licence",
+  "how do I get a dog registered": "council",
+}))
+  test(topic, () =>
+    assert.equal(find(topic).routes[0].id.split("/").at(-1), id),
+  );
+test("Keep location-specific and unrelated registration forms out of generic searches", () => {
+  for (const topic of [
+    "Wellington dog registration renewal",
+    "dog registration",
+    "Wellington Porirua dog registration",
+  ])
+    assert.deepEqual(
+      find(topic).routes.map((s) => s.id),
+      ["council"],
+    );
+});

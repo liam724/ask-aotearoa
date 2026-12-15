@@ -54,6 +54,21 @@ const words = (text) =>
       .filter((w) => !skip.has(w))
       .map((w) => equivalents.get(w) ?? w),
   );
+// A place-specific form must never win on the service name alone.
+const regional = new Map([
+  ["build-hamilton", words("hamilton")],
+  [
+    "rangitamiro",
+    words("rangitamiro auckland waikato hauraki taupo northland"),
+  ],
+  [
+    "mahutonga",
+    words(
+      "mahutonga wellington waiariki taranaki manawatu whanganui tairawhiti",
+    ),
+  ],
+  ["tauraki", words("tauraki kaituhwana christchurch dunedin nelson")],
+]);
 const all = [...services, ...guides];
 const index = all.map((service) => {
   const title = words(service.title);
@@ -84,6 +99,26 @@ function route(service) {
 }
 export function find(topic) {
   const keys = words(topic);
+  if (/\bnew driv(?:er|ers|ing) licen[cs]e\b/i.test(topic)) keys.add("first");
+  if (
+    keys.has("dog") &&
+    ["register", "registered", "registration", "renew"].some((w) => keys.has(w))
+  ) {
+    const local =
+      keys.has("wellington") &&
+      !["renew", "hutt", "porirua", "kapiti", "wairarapa", "region"].some((w) =>
+        keys.has(w),
+      );
+    return {
+      fallback: false,
+      guidance,
+      routes: [
+        route(
+          services.find((s) => s.id === (local ? "dog-wellington" : "council")),
+        ),
+      ],
+    };
+  }
   const any = (set) => [...set].some((w) => keys.has(w));
   const exact = guides.find(
     (s) => s.title.toLowerCase() === topic.trim().toLowerCase(),
@@ -101,6 +136,30 @@ export function find(topic) {
     };
   const matches = [];
   for (const { service, title, terms } of index) {
+    if (service.id === "dog-wellington") continue;
+    const region = regional.get(service.id);
+    if (region) {
+      const south =
+        service.id === "tauraki" && keys.has("south") && keys.has("island");
+      if (!any(region) && !south) continue;
+      if (
+        service.id === "build-hamilton" &&
+        !(keys.has("building") && keys.has("consent"))
+      )
+        continue;
+      if (
+        ["rangitamiro", "mahutonga", "tauraki"].includes(service.id) &&
+        ![
+          "rangitamiro",
+          "mahutonga",
+          "tauraki",
+          "kaituhwana",
+          "navigator",
+        ].some((k) => keys.has(k)) &&
+        !(keys.has("whanau") && keys.has("ora"))
+      )
+        continue;
+    }
     let score = 0,
       matched = 0,
       distinctive = false;
@@ -143,6 +202,7 @@ export function find(topic) {
       score *= 1.35;
     if (title.size === matched && [...title].every((w) => keys.has(w)))
       score *= 1.25;
+    if (region) score *= 1.4;
     matches.push({ score, service });
   }
   matches.sort((a, b) => b.score - a.score);

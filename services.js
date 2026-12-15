@@ -2,6 +2,48 @@
 // Keep rates, thresholds, contact details and dates at the source.
 export const services = [
   [
+    "council",
+    "Find the right council · Local Government New Zealand (council directory)",
+    "www.lgnz.co.nz/local-government-in-nz/councils-in-aotearoa/council-websites-and-maps/",
+    "local council dog registration rubbish recycling bins noise collection parking permits district city",
+    "Ask which town or district. Follow the council directory to its own website. Search that domain for the task, confirm its service area and link the exact form. For an address lookup have the person enter their address on the council site.",
+  ],
+  [
+    "dog-wellington",
+    "Register a dog for the first time · Wellington City Council",
+    "services.wellington.govt.nz/register-your-dog/",
+    "wellington dog registration new first",
+    "Confirm Wellington City and a first registration or move to Wellington. Open What you will need before beginning. For renewals use the council’s renewal process.",
+  ],
+  [
+    "build-hamilton",
+    "Building consent applications · Hamilton City Council",
+    "hamilton.govt.nz/property-rates-and-building/building-consents/building-consent-checklist",
+    "hamilton building consent application",
+    "Confirm Hamilton City, review the council checklist and follow its application portal instructions.",
+  ],
+  [
+    "rangitamiro",
+    "Te Rangitāmiro · Whānau Ora",
+    "www.rangitamiro.nz/",
+    "whanau ora navigator auckland waikato hauraki taupo northland",
+    "Check the current region on Te Puni Kōkiri’s For Whānau page, then use Te Rangitāmiro’s contacts to ask about a nearby provider.",
+  ],
+  [
+    "mahutonga",
+    "Māhutonga · Whānau Ora provider network",
+    "www.mahutonga.co.nz/our-providers",
+    "whanau ora navigator wellington waiariki taranaki manawatu whanganui tairawhiti",
+    "Check the region on the provider network page. Follow the appropriate provider or contact Māhutonga to locate a navigator.",
+  ],
+  [
+    "tauraki",
+    "Te Tauraki · Whānau Ora in the South Island",
+    "www.tetauraki.co.nz/commissioning",
+    "whanau ora navigator kaitūwhana south island christchurch dunedin nelson",
+    "Open Kaitūwhana services and look up the nearest provider. Contact the provider directly to check access.",
+  ],
+  [
     "death",
     "Order a death certificate",
     "www.govt.nz/browse/family-and-whanau/death-and-bereavement/get-a-death-certificate/",
@@ -111,7 +153,7 @@ export const services = [
     "Childcare Subsidy · Work and Income",
     "www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",
     "child care childcare subsidy preschool fees",
-    "Open How to apply for preschool care. For before or after school care check OSCAR instead.",
+    "Under How to apply, distinguish a subsidy alone from a combined application. For the subsidy alone check the existing or new client route. For school-age care look for OSCAR.",
   ],
   [
     "social",
@@ -125,7 +167,7 @@ export const services = [
     "Help with power, gas or water bills · Work and Income",
     "www.workandincome.govt.nz/eligibility/living-expenses/heating-and-power-bills",
     "urgent power electricity gas water bills paying heating",
-    "Select the cost you need help with and check the current application instructions. Keep account numbers out of chat.",
+    "Open How to apply and call Work and Income using the number on that page. Check the alternate formats if needed. Keep account numbers out of chat.",
   ],
   [
     "msd",
@@ -139,7 +181,7 @@ export const services = [
     "Search Māori Land Court records · Pātaka Whenua",
     "www.xn--morilandcourt-wqb.govt.nz/the-court-record/our-record",
     "maori land whenua records owner shares block map search pātaka",
-    "Use the court’s records guide for the right search. Enter names or block details only in the official portal.",
+    "Follow Pātaka Whenua from the court guide. Look for guest access to search court records before creating a login. Enter names and block details only on the official portal.",
   ],
   [
     "succession",
@@ -174,7 +216,7 @@ export const services = [
     "Rates rebate application forms · Govt.nz",
     "www.govt.nz/browse/housing-and-property/getting-help-with-housing/getting-a-rates-rebate/rates-rebate-application-form/",
     "council rates rebate discount",
-    "Choose the current form and follow the instructions for your council.",
+    "Use the calculator and document checklist, then print the current form or get it from the council. Check extra declarations for retirement villages and company-share apartments. Follow the council submission instructions.",
   ],
   [
     "register-birth",
@@ -209,7 +251,7 @@ export const services = [
     "Whānau Ora · Te Puni Kōkiri",
     "www.tpk.govt.nz/en/a-matou-whakaarotau/whanau-ora/for-whanau",
     "kaiārahi navigator kaiarahi whānau support Māori services kaiwhina kaiwhakatere",
-    "Use the regional contacts to ask for a local Whānau Ora navigator. Ask for a broad region only if needed.",
+    "Ask for a broad region, then open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation.",
   ],
   [
     "iwi",
@@ -258,7 +300,7 @@ export const services = [
     "Order a birth certificate · Govt.nz",
     "www.govt.nz/browse/passports-citizenship-and-identity/proving-and-protecting-your-identity/order-a-birth-certificate/",
     "tiwhikete whānau birth certificate copy replacement BDM",
-    "Follow the certificate ordering link. Registering a birth is a separate process.",
+    "For an existing registration choose Order online. For a new baby use Register your baby. For family history check the historical records option first.",
   ],
   [
     "identity",
@@ -293,7 +335,7 @@ export const services = [
     "Apply for a bond refund · Tenancy Services",
     "www.tenancy.govt.nz/rent-bond-and-bills/bond/refunding-a-bond/how-to-apply-for-a-bond-refund/",
     "rental bond money back refund tenant landlord",
-    "Use the refund instructions for your type of tenancy. Check the dispute route if the parties disagree.",
+    "Ask if the person is a tenant or landlord. Tenants can ask their landlord to start the refund and check email for the notice. Landlords use Bond Hub or supported property software. If stuck, use the Tenancy Services contact on this page.",
   ],
   [
     "tenancy",
@@ -404,7 +446,7 @@ export const services = [
     "directory",
     "Government A–Z · Govt.nz",
     "www.govt.nz/organisations/",
-    "agency agencies dog registration council local government rates district city consent contacts",
+    "agency agencies government contacts",
     "Look up the agency or council by name. For local services ask for the town or district, then search the council’s own site.",
   ],
   [
@@ -444,19 +486,17 @@ const extraTerms = {
 export const guides = paths
   .map((path) => {
     const slug = path.split("/").at(-1);
-    const name = slug
-      .replaceAll("-", " ")
-      .replace(
-        /\b(maori|whangai|whanau|nz|ird|acc|nzeta|ww1|kiwisaver)\b/g,
-        (k) =>
-          ({
-            maori: "Māori",
-            whangai: "Whāngai",
-            whanau: "whānau",
-            kiwisaver: "KiwiSaver",
-            nzeta: "NZeTA",
-          })[k] ?? k.toUpperCase(),
-      );
+    const name = slug.replaceAll("-", " ").replace(
+      /\b(maori|whangai|whanau|nz|ird|acc|nzeta|ww1|kiwisaver)\b/g,
+      (k) =>
+        ({
+          maori: "Māori",
+          whangai: "Whāngai",
+          whanau: "whānau",
+          kiwisaver: "KiwiSaver",
+          nzeta: "NZeTA",
+        })[k] ?? k.toUpperCase(),
+    );
     return {
       id: "guide/" + path,
       title: name[0].toUpperCase() + name.slice(1),
