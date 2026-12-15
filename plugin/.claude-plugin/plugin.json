@@ -1,10 +1,10 @@
 {
-  "network":{"hosts":["github.com"]},
-  "name":"ask-aotearoa",
-  "version":"0.1.0",
-  "description":"Find New Zealand government and Māori services, application pages and next steps. Independent and read-only.",
-  "author":{"name":"liam724"},
-  "homepage":"https://github.com/liam724/ask-aotearoa",
-  "license":"MIT",
-  "mcpServers":"https://github.com/liam724/ask-aotearoa/releases/download/v0.1.0/ask-aotearoa.mcpb"
+  "network": { "hosts": ["github.com"] },
+  "name": "ask-aotearoa",
+  "version": "0.2.0",
+  "description": "Find New Zealand government and Māori services, application pages and next steps. Independent and read-only.",
+  "author": { "name": "liam724" },
+  "homepage": "https://github.com/liam724/ask-aotearoa",
+  "license": "MIT",
+  "mcpServers": "https://github.com/liam724/ask-aotearoa/releases/download/v0.2.0/ask-aotearoa.mcpb"
 }

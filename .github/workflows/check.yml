@@ -23,12 +23,3 @@ jobs:
       - name: Check public destinations
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm run check
-      - name: Discover public Govt.nz guides for review
-        if: github.event_name == 'workflow_dispatch'
-        run: node discover.js
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          name: govt-guides
-          path: guides.json
-          retention-days: 7

@@ -2,6 +2,174 @@
 // Keep rates, thresholds, contact details and dates at the source.
 export const services = [
   [
+    "death",
+    "Order a death certificate",
+    "www.govt.nz/browse/family-and-whanau/death-and-bereavement/get-a-death-certificate/",
+    "death certificate copy BDM",
+    "Use the ordering page for an existing death record. For reporting a death follow the registration process instead.",
+  ],
+  [
+    "marcert",
+    "Order a marriage certificate",
+    "www.govt.nz/browse/family-and-whanau/getting-married/get-a-marriage-certificate/",
+    "marriage certificate copy married wedding BDM",
+    "Use this for proof of a marriage that already took place. For a future ceremony look for a marriage licence.",
+  ],
+  [
+    "name",
+    "Change your own name",
+    "www.govt.nz/browse/passports-citizenship-and-identity/changing-your-name/change-your-own-name/",
+    "name change legal changing surname adult",
+    "Choose the route for your circumstances and open the current form. Ask whether the change is for an adult or child if unclear.",
+  ],
+  [
+    "building",
+    "Apply for building consent · MBIE",
+    "www.building.govt.nz/projects-and-consents/apply-for-building-consent",
+    "building consent council permit construction build local renovation",
+    "Check the application requirements here. Ask which town or district the building is in and locate the building consent portal on that council’s site.",
+  ],
+  [
+    "road",
+    "Register a vehicle · NZTA",
+    "www.nzta.govt.nz/vehicles/vehicle-registration/registering-your-vehicle",
+    "register car vehicle first imported plates registration",
+    "For first registration, follow NZTA’s registration and plates process. For an existing vehicle check whether the user means renewing rego or changing the registered person.",
+  ],
+  [
+    "rego",
+    "Renew rego and manage a vehicle · NZTA",
+    "www.nzta.govt.nz/do-it-online/motor-vehicles",
+    "car licence license rego renew registration renewal motor vehicle licensing",
+    "Choose the vehicle licensing transaction to renew rego. For a recently bought car use the change of registered person route.",
+  ],
+  [
+    "lost",
+    "Replace a driver licence · NZTA",
+    "www.nzta.govt.nz/driver-licences/renew-or-replace-a-licence/replace-your-licence",
+    "driver drivers driving licence license lost stolen missing damaged replacement",
+    "Follow the replacement route and check identification requirements with NZTA. For an expiring licence use renewal.",
+  ],
+  [
+    "toll",
+    "Pay a road toll · NZTA",
+    "www.nzta.govt.nz/do-it-online/tolling",
+    "toll tolls tolling road Waka Kotahi payment",
+    "Choose the payment option for your trip, toll account or notice on NZTA’s site.",
+  ],
+  [
+    "car",
+    "Change the registered person · NZTA",
+    "www.nzta.govt.nz/vehicles/buying-or-selling-a-vehicle/vehicle-ownership",
+    "bought sold buy sell car vehicle change ownership transfer buying selling",
+    "Choose the buyer or seller instructions. Check each party’s notification steps separately.",
+  ],
+  [
+    "phone",
+    "Change a vehicle address · NZTA",
+    "www.nzta.govt.nz/do-it-online/change-your-vehicle-address",
+    "car vehicle address change moving",
+    "Use NZTA’s vehicle address update. Check driver licence details separately.",
+  ],
+  [
+    "police",
+    "Get your own criminal record · Justice",
+    "www.justice.govt.nz/criminal-records/get-your-own/",
+    "police check conviction history personal background criminal record",
+    "For a copy of your own record follow Justice’s request process. If an organisation requires police vetting, ask it to initiate that instead.",
+  ],
+  [
+    "vet",
+    "Police vetting · NZ Police",
+    "www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service/vetting-faqs",
+    "police vetting agency organisation employer volunteering",
+    "Ask the requesting organisation about its vetting process. For a personal conviction history use Justice’s criminal record service.",
+  ],
+  [
+    "oia",
+    "Request official information · Ombudsman",
+    "www.ombudsman.parliament.nz/what-ombudsman-can-help/requests-official-information/make-request-official-information",
+    "official information act oia lgoima documents request",
+    "Identify the public body holding the information and send your request there. Use the Ombudsman’s guide to frame it. For personal records ask the agency about its privacy process.",
+  ],
+  [
+    "complaint",
+    "Complain about a public organisation · Ombudsman",
+    "www.ombudsman.parliament.nz/make-complaint",
+    "complain complaint government department agency council ombudsman",
+    "Check whether the organisation has considered your complaint first. Use the Ombudsman’s screening questions for the next route.",
+  ],
+  [
+    "park",
+    "Mobility parking permits · CCS Disability Action (independent provider)",
+    "www.ccsdisabilityaction.org.nz/mobility-parking/",
+    "disability disabled mobility parking permit application renewal",
+    "Choose the permit type and check the application or renewal steps with the provider.",
+  ],
+  [
+    "childcare",
+    "Childcare Subsidy · Work and Income",
+    "www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",
+    "child care childcare subsidy preschool fees",
+    "Open How to apply for preschool care. For before or after school care check OSCAR instead.",
+  ],
+  [
+    "social",
+    "Apply for public housing · Work and Income",
+    "www.workandincome.govt.nz/housing/find-a-house/apply-for-public-housing.html",
+    "public state social housing application waiting list",
+    "Start with the Work and Income call instructions, then check the assessment steps. Existing tenants should contact their housing provider about repairs.",
+  ],
+  [
+    "power",
+    "Help with power, gas or water bills · Work and Income",
+    "www.workandincome.govt.nz/eligibility/living-expenses/heating-and-power-bills",
+    "urgent power electricity gas water bills paying heating",
+    "Select the cost you need help with and check the current application instructions. Keep account numbers out of chat.",
+  ],
+  [
+    "msd",
+    "Phone Work and Income",
+    "www.workandincome.govt.nz/about-work-and-income/contact-us/phone-numbers",
+    "winz msd contact work income callback phone number call helpline",
+    "Choose the topic or accessibility option on the contact page for the right number.",
+  ],
+  [
+    "pataka",
+    "Search Māori Land Court records · Pātaka Whenua",
+    "www.xn--morilandcourt-wqb.govt.nz/the-court-record/our-record",
+    "maori land whenua records owner shares block map search pātaka",
+    "Use the court’s records guide for the right search. Enter names or block details only in the official portal.",
+  ],
+  [
+    "succession",
+    "Succession to Māori land · Māori Land Court",
+    "www.xn--morilandcourt-wqb.govt.nz/en/maori-land/becoming-a-landowner/succession",
+    "whenua succession inheritance inherited shares form Māori land",
+    "Read the court’s succession steps and use the linked application and document checklist. Avoid sharing family details in chat.",
+  ],
+  [
+    "kura",
+    "Find a school · Education Counts",
+    "www.educationcounts.govt.nz/find-school",
+    "find school Māori education language kura kaupapa medium nearby schools",
+    "Search by region or school name. Confirm language provision and enrolment directly with the kura.",
+  ],
+  [
+    "kohanga",
+    "Find a kōhanga reo · Te Kōhanga Reo National Trust",
+    "www.kohanga.ac.nz/tuwahi-o-nga-kohanga-reo",
+    "kohanga reo Māori early childhood preschool language",
+    "Use the Trust’s directory to find a kōhanga in the relevant rohe and ask it about enrolment.",
+  ],
+  [
+    "whakapapa",
+    "Research whakapapa · National Library",
+    "natlib.govt.nz/researchers/guides/whakapapa",
+    "whakapapa genealogy Māori ancestry history whānau research",
+    "Choose a collection from the research guide. For iwi registration speak directly to the relevant iwi. Keep personal family details out of chat.",
+  ],
+  [
     "rates",
     "Rates rebate application forms · Govt.nz",
     "www.govt.nz/browse/housing-and-property/getting-help-with-housing/getting-a-rates-rebate/rates-rebate-application-form/",
@@ -33,7 +201,7 @@ export const services = [
     "roll",
     "Māori electoral option · Govt.nz",
     "www.govt.nz/browse/engaging-with-government/enrol-and-vote-in-an-election/choose-between-the-maori-roll-or-general-roll/",
-    "Māori roll general roll switching",
+    "Māori roll general roll switching voter registration",
     "Review the roll options and current dates before changing enrolment.",
   ],
   [
@@ -47,7 +215,7 @@ export const services = [
     "iwi",
     "Te Kāhui Māngai · iwi and Māori organisations",
     "tkm.govt.nz/",
-    "hapū rohe marae affiliation registration iwi contacts directory whakapapa",
+    "hapū rohe local marae affiliation registration iwi contacts directory whakapapa",
     "Look up the relevant iwi or rohe, then contact the organisation directly for registration or whakapapa enquiries.",
   ],
   [
@@ -82,7 +250,7 @@ export const services = [
     "passport",
     "New Zealand Passports",
     "www.passports.govt.nz/home",
-    "passport uruwhenua renew renewal whakahou lost child replacement",
+    "passport baby uruwhenua renew renewal whakahou lost child replacement",
     "Choose the relevant application, renewal or lost passport route. Check the live processing time before booking travel.",
   ],
   [
@@ -138,7 +306,7 @@ export const services = [
     "housing",
     "Kāinga Ora",
     "kaingaora.govt.nz/",
-    "state housing public homes maintenance tenant repairs",
+    "state housing public homes existing maintenance tenant repairs",
     "For an existing tenancy choose tenant services. For a new public housing request check Work and Income.",
   ],
   [
@@ -166,7 +334,7 @@ export const services = [
     "tax",
     "Inland Revenue · myIR",
     "www.ird.govt.nz/",
-    "myir tax refund gst kiwisaver child support working for families paid parental leave",
+    "myir tax refund gst kiwisaver child support paid parental leave",
     "Choose the tax topic for guidance or open myIR directly to manage your account.",
   ],
   [
@@ -243,7 +411,7 @@ export const services = [
     "govt",
     "New Zealand Government",
     "www.govt.nz/",
-    "government services citizenship marriage death register birth certificates",
+    "government services",
     "Browse by topic or search for the exact service and follow the link to its agency.",
   ],
 ].map(([id, title, path, aliases, step]) => ({
@@ -253,3 +421,48 @@ export const services = [
   aliases,
   step,
 }));
+
+import { paths } from "./guides.js";
+const known = new Set(services.map((s) => s.url));
+const extraTerms = {
+  "applying-for-a-divorce": "divorce dissolve dissolution",
+  "te-reo-maori-maori-language": "learn course classes",
+  "register-as-a-citizen-by-descent-and-get-a-passport": "citizenship descent",
+  "dates-for-public-holidays-and-anniversary-days": "public holidays calendar",
+  "get-a-warrant-of-fitness-or-certificate-of-fitness": "wof cof",
+  "get-your-driver-licence": "first learner driving test",
+  "work-in-nz": "visa work",
+  "study-in-nz": "student visa study",
+  "find-a-doctor": "GP enrol practice doctors",
+  "pay-fines-speeding-parking-safety-camera":
+    "ticket speeding infringement traffic",
+  "paying-back-your-student-loan": "repay repayment repayments",
+  "nzeta-and-visitor-visas": "visit visa tourist",
+  "kiwisaver-how-it-works-and-your-options": "kiwi saver",
+  scams: "report scam",
+};
+export const guides = paths
+  .map((path) => {
+    const slug = path.split("/").at(-1);
+    const name = slug
+      .replaceAll("-", " ")
+      .replace(
+        /\b(maori|whangai|whanau|nz|ird|acc|nzeta|ww1|kiwisaver)\b/g,
+        (k) =>
+          ({
+            maori: "Māori",
+            whangai: "Whāngai",
+            whanau: "whānau",
+            kiwisaver: "KiwiSaver",
+            nzeta: "NZeTA",
+          })[k] ?? k.toUpperCase(),
+      );
+    return {
+      id: "guide/" + path,
+      title: name[0].toUpperCase() + name.slice(1),
+      url: "https://www.govt.nz/browse/" + path + "/",
+      aliases: extraTerms[slug] ?? "",
+      step: "Open the Govt.nz guide. Follow the link for the agency that handles this task and check its current steps before giving instructions.",
+    };
+  })
+  .filter((g) => !known.has(g.url));

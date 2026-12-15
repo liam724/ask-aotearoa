@@ -1,0 +1,96 @@
+// Use the same decision points in the MCP and in the portable guide.
+export const decisions = [
+  [
+    "work",
+    "income",
+    "contact phone eligibility check call housing power support appointment online benefit winz childcare",
+    "Are you trying to contact Work and Income, check support or manage an application?",
+    "msd support mymsd",
+  ],
+  [
+    "student",
+    "loan",
+    "pay paying repayment repay back tax ird",
+    "Are you applying for a student loan or paying one back?",
+    "study tax",
+  ],
+  [
+    "citizenship",
+    "descent",
+    "register child proof types",
+    "Are you checking the type of citizenship or registering by descent?",
+    "citizenship",
+  ],
+  [
+    "car vehicle truck",
+    "register registration",
+    "bought sold selling buying first imported new renewal renew rego ownership",
+    "Is this first registration, renewing rego, or changing the registered person after a sale?",
+    "road rego car",
+  ],
+  [
+    "police",
+    "check checks clearance",
+    "vet vetting convictions conviction history criminal",
+    "Do you need your own conviction history, or did an organisation ask for police vetting?",
+    "police vet",
+  ],
+  [
+    "licence license",
+    "driver drivers driving",
+    "renewal renew lost stolen missing damaged replace replacement convert overseas learner restricted full address first test name",
+    "Do you need to renew, replace, or get your first driver licence?",
+    "licence lost",
+  ],
+  [
+    "address",
+    "change moving update",
+    "car vehicle driver drivers licence license tax ird",
+    "Which organisation needs the new address? Updating one record may leave others unchanged.",
+    "directory",
+  ],
+  [
+    "certificate certificates",
+    "",
+    "fitness divorce marriage married birth death name citizenship historical",
+    "Which certificate do you need?",
+    "birth marcert death name",
+  ],
+  [
+    "maori",
+    "",
+    "whangai child care language learning land housing kohanga kura roll election voter electoral health healthcare iwi language education court funding history culture marae school whakapapa reo hauora whanau whenua papakainga",
+    "Are you looking for a local provider, iwi contacts, land records, or another Māori service?",
+    "whanau-ora iwi pataka hauora",
+  ],
+  [
+    "registration",
+    "",
+    "vehicle truck car dog birth baby newborn iwi company marriage electoral voter",
+    "What are you registering?",
+    "directory",
+  ],
+  [
+    "passport passports",
+    "",
+    "lost stolen replacement renew renewal child baby adult name descent abroad overseas australia",
+    "Is this for an adult or child, and is the passport new, expiring or missing?",
+    "passport",
+  ],
+  [
+    "housing",
+    "",
+    "public social private tenant repairs maori state emergency renting rental rent",
+    "Are you applying for public housing, asking about an existing tenancy or seeking another housing service?",
+    "social housing tenancy papakainga",
+  ],
+  [
+    "visa visas",
+    "",
+    "work visitor study student resident residency travel tourist visit australia",
+    "Are you planning to visit, study, work or live in New Zealand?",
+    "immigration",
+  ],
+];
+export const guidance =
+  "Give the closest official link and a concrete first step. If a question is provided, clarify before recommending a transaction. For councils ask only for a town or district. When browsing is available, open the page, check who it covers, follow its Apply, Book or Contact link and cite the verified landing page. Prefer public instructions over a login or a PDF. If a page moved, search the supplied domain with public topic words only. Never invent a URL. If unable to verify, say so and give the starting link. Do not submit forms or collect identifiers.";

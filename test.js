@@ -3,18 +3,18 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { services } from "./services.js";
+import { services, guides } from "./services.js";
 import { find } from "./search.js";
 import worker from "./worker.js";
 
 test("unique https sources", () => {
   assert.equal(new Set(services.map((s) => s.id)).size, services.length);
-  for (const s of services) {
+  for (const s of [...services, ...guides]) {
     const url = new URL(s.url);
     assert.equal(url.protocol, "https:");
     assert.match(
       url.hostname,
-      /\.govt\.nz$|^(www\.)?(vote\.nz|healthpoint\.co\.nz|acc\.co\.nz)$/,
+      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz)$/,
     );
     assert.ok(s.step);
   }
@@ -24,14 +24,14 @@ for (const [q, id] of Object.entries({
   "whanau ora navigator": "whanau-ora",
   "iwi registration": "iwi",
   "hapu contacts": "iwi",
-  "Pātaka Whenua": "whenua",
-  "Māori land succession": "whenua",
+  "Pātaka Whenua": "pataka",
+  "Māori land succession": "succession",
   papakainga: "papakainga",
   "Māori health providers": "hauora",
   hauora: "hauora",
   "renew my drivers license": "licence",
   "renew passport": "passport",
-  rego: "vehicle",
+  rego: "rego",
   "birth certificate": "birth",
   "register birth": "register-birth",
   "bond refund": "bond",
@@ -39,12 +39,13 @@ for (const [q, id] of Object.entries({
   "rates rebate": "rates",
   "dog registration": "directory",
   jobseeker: "support",
-  "working for families": "tax",
+  "working for families":
+    "guide/family-and-whanau/financial-help-for-your-family/working-for-families-payments",
   "Māori roll": "roll",
   "marriage licence": "marriage",
   MyMSD: "mymsd",
   "student loan": "study",
-  "council building consent": "directory",
+  "council building consent": "building",
   citizenship: "citizenship",
   visa: "immigration",
 }))
@@ -88,7 +89,22 @@ for (const [name, transport] of [
         name: "list_nz_services",
         arguments: {},
       });
-      assert.equal(JSON.parse(list.content[0].text).length, services.length);
+      const directory = JSON.parse(list.content[0].text);
+      assert.equal(directory.routes.length, services.length);
+      assert.equal(directory.sections.length, 15);
+      const transportList = await client.callTool({
+        name: "list_nz_services",
+        arguments: { section: "transport" },
+      });
+      assert.ok(
+        JSON.parse(transportList.content[0].text).routes.some((r) =>
+          r.url.includes("convert-your-overseas-driver-licence"),
+        ),
+      );
+      const result = JSON.parse(
+        (await call("How do I get a death certificate?")).content[0].text,
+      );
+      assert.equal(result.routes[0].id, "death");
     } finally {
       await client.close();
     }
@@ -104,3 +120,83 @@ test("reject unrelated origins and paths", async () => {
   );
   assert.equal((await worker.fetch(new Request(url.origin))).status, 404);
 });
+
+test("Guide coverage and deduplication", () => {
+  assert.equal(
+    new Set([...services, ...guides].map((s) => s.url)).size,
+    services.length + guides.length,
+  );
+  assert.ok(guides.length >= 290);
+  for (const g of guides)
+    assert.match(
+      g.url,
+      /^https:\/\/www\.govt\.nz\/browse\/[a-z0-9-]+\/[a-z0-9/-]+\/$/,
+    );
+});
+for (const [topic, destination] of Object.entries({
+  "get a copy of a death certificate": "death",
+  "where can I get my marriage certificate": "marcert",
+  "building consent": "building",
+  "how do I register my first car": "road",
+  "renew my car licence": "rego",
+  "I bought a car change ownership": "car",
+  "lost my drivers license": "lost",
+  "pay a toll": "toll",
+  "change my address with NZTA for car": "phone",
+  "criminal record": "police",
+  "organisation police vetting": "vet",
+  "make an official information request": "oia",
+  "complain about a government department": "complaint",
+  "disability parking permit": "park",
+  "child care subsidy": "childcare",
+  "apply for social housing": "social",
+  "help paying for power": "power",
+  "contact Work and Income": "msd",
+  "Māori land records": "pataka",
+  "inherited Māori land": "succession",
+  "Māori language school": "kura",
+  "find kōhanga reo near me": "kohanga",
+  "research my whakapapa": "whakapapa",
+  "how to change my name": "name",
+  "Māori voter registration": "roll",
+  "where is my local marae": "iwi",
+  "child passport": "passport",
+  "get an IRD number for my child": "get-an-ird-number-for-your-child",
+  "convert overseas licence": "convert-your-overseas-driver-licence",
+  "learn te reo Māori": "te-reo-maori-maori-language",
+  Whāngai: "whangai",
+  "get legal aid": "legal-aid",
+  "community services card": "community-services-card",
+  "where to apply for divorce": "applying-for-a-divorce",
+  "How do I find a GP": "find-a-doctor",
+  "student loan repayment": "paying-back-your-student-loan",
+  "report a scam": "scams",
+  "how do I make a statutory declaration": "making-a-statutory-declaration",
+  "change name on my passport": "changing-your-name-on-your-passport",
+  "pay a speeding ticket": "pay-fines-speeding-parking-safety-camera",
+  "apply for superannuation": "apply-for-nz-superannuation",
+  "Kiwi saver": "kiwisaver-how-it-works-and-your-options",
+  "child support": "child-support",
+}))
+  test(topic, () => {
+    const out = find(topic);
+    assert.equal(out.question, undefined);
+    assert.equal(out.routes[0].id.split("/").at(-1), destination);
+  });
+for (const topic of [
+  "police check",
+  "register my car",
+  "Māori services",
+  "driver licence",
+  "change my address",
+  "work and income",
+  "student loan",
+  "certificate",
+  "visa",
+  "housing",
+  "passport",
+  "registration",
+  "citizenship by descent",
+]) {
+  test("Clarify " + topic, () => assert.match(find(topic).question, /\?/));
+}

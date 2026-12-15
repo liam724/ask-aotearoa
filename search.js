@@ -1,54 +1,164 @@
-import { services } from "./services.js";
-
-const words = (text) =>
-  text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/['’]s\b/g, "")
-    .match(/[a-z]+/g) ?? [];
+import { services, guides } from "./services.js";
+import { decisions, guidance } from "./navigation.js";
+const equivalents = new Map(
+  Object.entries({
+    licences: "licence",
+    license: "licence",
+    drivers: "driver",
+    passports: "passport",
+    visas: "visa",
+    children: "child",
+    kids: "child",
+    fines: "fine",
+    paying: "pay",
+    applying: "apply",
+    registering: "register",
+    certificates: "certificate",
+    renewals: "renew",
+    renewal: "renew",
+    bills: "bill",
+    changing: "change",
+    checks: "check",
+    replacement: "replace",
+    pensions: "pension",
+    super: "superannuation",
+    elections: "election",
+    holiday: "holidays",
+    loans: "loan",
+    schools: "school",
+    doctors: "doctor",
+    voting: "vote",
+    records: "record",
+    learning: "learn",
+    replacing: "replace",
+    repaying: "repay",
+    scam: "scams",
+    visiting: "visit",
+  }),
+);
 const skip = new Set(
-  words(
-    "a the and for to in of at on how do i my me can need where is get find nz new zealand want please you help with or are an my what who which online service services government apply for",
+  "a the and for to in of at on how do i my me can need where is get find nz new zealand want please you help with or are an what who which online service services govt government apply request application form forms department have about do does if as your by when from this that it would like could should we am our us some near go".split(
+    " ",
   ),
 );
-const index = services.map((service) => {
-  const title = new Set(words(service.title));
+const words = (text) =>
+  new Set(
+    (
+      text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/['’]s\b/g, "")
+        .match(/[a-z0-9]+/g) ?? []
+    )
+      .filter((w) => !skip.has(w))
+      .map((w) => equivalents.get(w) ?? w),
+  );
+const all = [...services, ...guides];
+const index = all.map((service) => {
+  const title = words(service.title);
   const terms = new Set([...title, ...words(service.aliases)]);
   return { service, title, terms };
 });
-const frequency = new Map();
+const freq = new Map();
 for (const { terms } of index)
-  for (const word of terms) frequency.set(word, (frequency.get(word) ?? 0) + 1);
-
+  for (const w of terms) freq.set(w, 1 + (freq.get(w) ?? 0));
+const weak = new Set(
+  "public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renewal record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
+    " ",
+  ),
+);
+const decisionsByTopic = decisions.map(([a, b, exclude, question, ids]) => ({
+  a: words(a),
+  b: words(b),
+  exclude: words(exclude),
+  question,
+  ids: ids.split(" "),
+}));
+function route(service) {
+  const { aliases, ...data } = service;
+  return {
+    ...data,
+    searchScope: "site:" + new URL(service.url).hostname.replace(/^www\./, ""),
+  };
+}
 export function find(topic) {
-  const keys = [...new Set(words(topic).filter((w) => !skip.has(w)))];
-  const matches = index
-    .map(({ service, title, terms }) => {
-      let score = 0;
-      for (const key of keys) {
-        if (!terms.has(key)) continue;
-        score += (title.has(key) ? 2 : 1) / Math.sqrt(frequency.get(key));
-      }
-      if (keys.length > 1 && keys.every((k) => terms.has(k))) score *= 2.5;
-      return { service, score };
-    })
-    .sort((a, b) => b.score - a.score);
+  const keys = words(topic);
+  const any = (set) => [...set].some((w) => keys.has(w));
+  const exact = guides.find(
+    (s) => s.title.toLowerCase() === topic.trim().toLowerCase(),
+  );
+  if (exact) return { fallback: false, guidance, routes: [route(exact)] };
+  const choice = decisionsByTopic.find(
+    (d) => any(d.a) && (!d.b.size || any(d.b)) && !any(d.exclude),
+  );
+  if (choice)
+    return {
+      fallback: false,
+      question: choice.question,
+      guidance,
+      routes: choice.ids.map((id) => route(services.find((s) => s.id === id))),
+    };
+  const matches = [];
+  for (const { service, title, terms } of index) {
+    let score = 0,
+      matched = 0,
+      distinctive = false;
+    for (const w of keys) {
+      if (!terms.has(w)) continue;
+      matched++;
+      if (!weak.has(w)) distinctive = true;
+      score += (title.has(w) ? 1.3 : 1) / freq.get(w) ** 0.22;
+    }
+    if (!matched || (matched === 1 && !distinctive && title.size !== 1))
+      continue;
+    const guide = service.id.startsWith("guide/");
+    if (
+      guide &&
+      !service.aliases &&
+      matched === 1 &&
+      title.size > 1 &&
+      ![...keys].some((w) => title.has(w) && freq.get(w) === 1)
+    )
+      continue;
+    if (guide && !service.aliases && title.size > matched * 2 + 1) continue;
+    score *= matched * (guide ? 1 : 1.33);
+    if (
+      guide &&
+      service.aliases &&
+      matched === 1 &&
+      ["gp", "wof", "cof", "nzeta"].some((k) => keys.has(k) && terms.has(k))
+    )
+      score *= 2;
+    if (guide && matched === keys.size && title.size === keys.size)
+      score *= 1.03;
+    if (!guide && new URL(service.url).pathname !== "/") score *= 1.15;
+    if (service.id === "ird") score *= 1.15;
+    if (
+      service.id === "papakainga" &&
+      !any(new Set(["maori", "papakainga", "whenua", "kainga"]))
+    )
+      continue;
+    if (guide && service.aliases && matched > 1 && matched >= keys.size - 1)
+      score *= 1.35;
+    if (title.size === matched && [...title].every((w) => keys.has(w)))
+      score *= 1.25;
+    matches.push({ score, service });
+  }
+  matches.sort((a, b) => b.score - a.score);
   const selected = matches
-    .filter((m) => m.score > 0 && m.score >= matches[0].score * 0.35)
-    .slice(0, 4);
+    .filter((m) => m.score >= matches[0].score * 0.62)
+    .slice(0, 3);
   const fallback = !selected.length;
   const rows = fallback
     ? services.filter((s) => ["directory", "govt"].includes(s.id))
     : selected.map((m) => m.service);
   return {
     fallback,
-    guidance: fallback
-      ? "No specific match. Ask which service or council the person needs and search site:govt.nz with public topic words only."
-      : "Choose the closest route. Ask a clarifying question if ambiguous. These are starting points. Open the source or search its domain for current instructions before citing changing details. If browsing is unavailable, give the link and say what remains unverified.",
-    routes: rows.map(({ aliases, ...s }) => ({
-      ...s,
-      searchScope: "site:" + new URL(s.url).hostname.replace(/^www\./, ""),
-    })),
+    guidance:
+      (fallback
+        ? "No reliable match. Clarify the task. Search site:govt.nz for the agency and action using only public keywords. "
+        : "") + guidance,
+    routes: rows.map(route),
   };
 }

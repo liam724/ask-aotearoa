@@ -1,11 +1,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { find } from "./search.js";
-import { services } from "./services.js";
+import { guides, services } from "./services.js";
 
 export function makeServer() {
   const server = new McpServer(
-    { name: "ask-aotearoa", version: "0.1.0" },
+    { name: "ask-aotearoa", version: "0.2.0" },
     {
       instructions:
         "Independent navigation for Aotearoa New Zealand. Use short public service terms only. Never send personal details. Cite the agency link. Do not determine eligibility or submit applications.",
@@ -25,14 +25,14 @@ export function makeServer() {
     {
       title: "Find a New Zealand service",
       description:
-        'Find the right NZ agency, application route or Māori service. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
+        'Find the right NZ agency, application route or Māori service. Use a short topic like "Whānau Ora", "bond refund" or "IRD number". Use the response question if ambiguous. Open the link and follow the relevant official action before advising. No names, IDs, addresses or case details. Returns curated links and next steps, not live policy.',
       inputSchema: {
         topic: z
           .string()
           .trim()
           .min(2)
           .max(90)
-          .regex(/^[\p{L}\p{M} ’'&-]+$/u),
+          .regex(/^[\p{L}\p{M} ’'&?-]+$/u),
       },
       annotations,
     },
@@ -43,12 +43,22 @@ export function makeServer() {
     {
       title: "Browse New Zealand services",
       description:
-        "List the available NZ service routes, including Māori services and council directories. Coverage is partial.",
-      inputSchema: {},
+        "Browse curated NZ service routes, or provide a Govt.nz section slug to list indexed guide links. Without a section, returns the main directory and section names.",
+      inputSchema: {
+        section: z
+          .enum([...new Set(guides.map((g) => g.id.split("/")[1]))])
+          .optional(),
+      },
       annotations,
     },
-    async () =>
-      reply(services.map(({ id, title, url }) => ({ id, title, url }))),
+    async ({ section }) =>
+      reply({
+        sections: [...new Set(guides.map((g) => g.id.split("/")[1]))],
+        routes: (section
+          ? guides.filter((g) => g.id.split("/")[1] === section)
+          : services
+        ).map(({ id, title, url }) => ({ id, title, url })),
+      }),
   );
   return server;
 }

@@ -20,7 +20,7 @@ If your Claude workspace supports plugin ZIP uploads, use the [complete plugin Z
 
 ## What to expect
 
-The directory has 35 starting points. It includes Te Kāhui Māngai, Whānau Ora, the Māori Land Court, Māori housing, kaupapa Māori providers and the Māori electoral option. You can type Māori words with or without macrons. Full te reo Māori conversations depend on your assistant.
+The directory has 59 curated routes and 294 additional Govt.nz guide links from 15 topic sections. Coverage is partial. The assistant can ask a follow-up if your words point to different services. It includes Te Kāhui Māngai, Whānau Ora, the Māori Land Court, Māori housing, kaupapa Māori providers and the Māori electoral option. You can type Māori words with or without macrons. Full te reo Māori conversations depend on your assistant.
 
 Check the linked organisation for current forms, fees and deadlines. If your assistant has web access, ask it to open the source and show you what it checked. Neither the download nor the plugin can decide eligibility, access your records or submit applications. Keep personal information out of chat. [Privacy](PRIVACY.md)
 
@@ -32,7 +32,7 @@ Our ambition is to make New Zealand the easiest country in the world to navigate
 
 One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. We welcome review from Māori service providers and speakers of te reo Māori. No endorsement is implied.
 
-The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
+The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 59 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
 
 With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
 

@@ -1,11 +1,13 @@
 {
-  "description":"Independent tools for finding New Zealand services.",
-  "name":"ask-aotearoa",
-  "owner":{"name":"liam724"},
-  "plugins":[{
-    "name":"ask-aotearoa",
-    "source":"./plugin",
-    "description":"Find New Zealand government and Māori services, application pages and next steps.",
-    "version":"0.1.0"
-  }]
+  "description": "Independent tools for finding New Zealand services.",
+  "name": "ask-aotearoa",
+  "owner": { "name": "liam724" },
+  "plugins": [
+    {
+      "name": "ask-aotearoa",
+      "source": "./plugin",
+      "description": "Find New Zealand government and Māori services, application pages and next steps.",
+      "version": "0.2.0"
+    }
+  ]
 }

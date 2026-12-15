@@ -4,7 +4,7 @@ npm ci --ignore-scripts --omit=dev
 npm test
 mkdir -p dist
 stage=$(mktemp -d)
-cp -R manifest.json stdio.js server.js search.js services.js package.json node_modules LICENSE PRIVACY.md "$stage/"
+cp -R manifest.json stdio.js server.js search.js services.js navigation.js guides.js package.json node_modules LICENSE PRIVACY.md "$stage/"
 out="$PWD/dist/ask-aotearoa.mcpb"
 (cd "$stage" && zip -q -r -FS "$out" . -x 'node_modules/.bin/*' 'node_modules/.package-lock.json')
 BUNDLE_ENTRY="$stage/stdio.js" node --test --test-name-pattern=stdio
