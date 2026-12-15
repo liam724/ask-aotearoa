@@ -5,7 +5,22 @@ on:
 permissions:
   contents: read
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run verify:hosted
   publish:
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
@@ -14,7 +29,7 @@ jobs:
     env:
       MCP_PUBLISHER_VERSION: v1.8.28
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -32,11 +47,5 @@ jobs:
             "$archive"
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
-      - name: Check the hosted endpoint answers
-        run: |
-          url=$(node -p 'require("./server.json").remotes[0].url')
-          curl --fail --silent --show-error --max-time 20 -X POST "$url" \
-            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q find_nz_service
       - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish
