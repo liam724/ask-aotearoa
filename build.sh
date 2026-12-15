@@ -4,9 +4,12 @@ npm ci --ignore-scripts --omit=dev
 npm test
 mkdir -p dist
 stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+trap 'exit 1' HUP INT TERM
 cp -R manifest.json stdio.js server.js search.js priorities.js services.js navigation.js guides.js package.json node_modules LICENSE PRIVACY.md "$stage/"
 out="$PWD/dist/ask-aotearoa.mcpb"
-(cd "$stage" && zip -q -r -FS "$out" . -x 'node_modules/.bin/*' 'node_modules/.package-lock.json')
+(cd "$stage" && zip -q -r "$stage/ask-aotearoa-build.mcpb" . -x 'node_modules/.bin/*' 'node_modules/.package-lock.json' 'ask-aotearoa-build.mcpb')
+mv "$stage/ask-aotearoa-build.mcpb" "$out"
 BUNDLE_ENTRY="$stage/stdio.js" node --test --test-name-pattern=stdio
 node export.js
 cp plugin/README.md "$stage/"
@@ -20,4 +23,5 @@ fs.writeFileSync(path,JSON.stringify(plugin,null,2))
 JS
 cp "$out" "$stage/"
 pluginZip="$PWD/dist/ask-aotearoa-plugin.zip"
-(cd "$stage" && zip -q -FS "$pluginZip" .claude-plugin/plugin.json .claude-plugin/icon.png README.md ask-aotearoa.mcpb LICENSE PRIVACY.md skills/*/SKILL.md)
+(cd "$stage" && zip -q "$stage/ask-aotearoa-build.zip" .claude-plugin/plugin.json .claude-plugin/icon.png README.md ask-aotearoa.mcpb LICENSE PRIVACY.md skills/*/SKILL.md)
+mv "$stage/ask-aotearoa-build.zip" "$pluginZip"
