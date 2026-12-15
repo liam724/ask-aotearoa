@@ -37,7 +37,7 @@ If your Claude workspace supports plugin ZIP uploads, use the [complete plugin Z
 
 ## What to expect
 
-The directory has 65 services we have checked by hand and 294 more Govt.nz guides from 15 topic sections. It does not cover everything. If your question could mean more than one service, the assistant asks you which one you need.
+This source version has 72 curated services and 294 more Govt.nz guides from 15 topic sections. The hosted service and downloads may be on earlier versions. It does not cover everything. If your question could mean more than one service, the assistant asks you which one you need.
 
 It includes Te Kāhui Māngai for iwi and hapū contacts, Whānau Ora, Te Kooti Whenua Māori (the Māori Land Court), papakāinga and Māori housing support, kaupapa Māori health providers, kōhanga reo and kura, and the choice between the Māori roll and the general roll. Iwi, hapū and providers speak for themselves. For registration, whakapapa or what a provider offers, contact them directly.
 
@@ -53,17 +53,17 @@ Our ambition is to make New Zealand the easiest country in the world to navigate
 
 One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. The Māori content has not yet been reviewed by iwi, Māori service providers or speakers of te reo Māori. We welcome that review and will change wording or remove a listing on request. Listing an organisation does not mean it endorses this project. Write te reo Māori with macrons and use each organisation’s own name for itself.
 
-The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 65 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
+The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 72 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
 
 With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`. That plugin connects to the hosted copy.
 
-For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. The public copy runs on Cloudflare Workers Free with logging off. Test with Wrangler locally before deploying and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
+For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. The hosted service uses Cloudflare Workers with Workers Logs disabled in the configuration. Confirm the Free plan in the Cloudflare dashboard before deploying. Test with Wrangler locally before deploying and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
 
 MIT covers this project’s original code and guide. Third-party content and bundled dependencies retain their own terms.
 
 ## How far does it go?
 
-There are 359 distinct destinations. We indexed 300 public guide URLs across [Govt.nz](https://www.govt.nz/)'s 15 browse sections. Six are also among the 65 curated routes, so the index adds 294. The guide names are search labels derived from public URLs. The catalogue is a snapshot and does not cover every agency, iwi, council, form or transaction.
+There are 366 distinct destinations. We indexed 300 public guide URLs across [Govt.nz](https://www.govt.nz/)'s 15 browse sections. Six are also among the 72 curated routes, so the index adds 294. The guide names are search labels derived from public URLs. The catalogue is a snapshot and does not cover every agency, iwi, council, form or transaction.
 
 | Ask | What the assistant should check |
 | --- | --- |

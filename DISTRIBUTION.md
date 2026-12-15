@@ -4,18 +4,35 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
+The review cases and service counts below target v0.2.3. At the last check the Worker reported v0.2.2 and the [latest downloads](https://github.com/liam724/ask-aotearoa/releases/latest) were v0.2.0.
+
 | Route | Status | Next action |
 | --- | --- | --- |
 | Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Run it after any wording or directory change |
 | Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working. Deployed 15 December 2026 and verified from outside Cloudflare with an MCP SDK client | Confirm the Free plan in the dashboard |
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
-| Claude directory | Not submitted | Owner submits the connector, then the plugin |
+| Claude directory | Submission status unconfirmed. [PR 5](https://github.com/liam724/ask-aotearoa/pull/5) records feedback from the submission check. | Check the connector and plugin separately in the [publisher dashboard](https://claude.ai/directory/manage) before submitting either again. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
 | Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | Raise `version` in `server.json`, then rerun the workflow, to publish a change |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
-Nothing here is approved or listed by any store.
+We have not verified a public listing in a chat app’s directory.
+
+## Before publishing v0.2.3
+
+Run the build, then verify these searches in the installed download and in the hosted connector after deploying. Check that the server reports v0.2.3 before testing. Update the registry and downloads once the hosted checks pass.
+
+| Public topic | Expected result |
+| --- | --- |
+| urgent food assistance | Work and Income food support |
+| nowhere to stay tonight | Work and Income emergency housing |
+| Whānau Ora Ōtautahi | Te Tauraki |
+| car stolen | Police vehicle reporting |
+| items stolen from my car | Police property reporting |
+| file my tax return | A question about the type of return |
+| myIR password reset | Inland Revenue login help |
+| renewing dog registration in Wellington | Council directory with renewal guidance |
 
 ## Deploy the endpoint
 
@@ -38,7 +55,7 @@ Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
 2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 65 routes and 15 sections.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 72 routes and 15 sections.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -75,7 +92,7 @@ Source: [plugin submission](https://developers.openai.com/plugins/deploy/submiss
 | Mistral Le Chat | Connectors → Add connector → Custom MCP connector, paste the URL | Manual paste. No public store to submit to |
 | Grok | grok.com/connectors → New connector → Custom | Sources disagree on whether Free accounts can add one. Test first |
 | Gemini app | Custom apps under Connected Apps | Reported as United States only. The developer programme is a waitlist |
-| Microsoft Copilot | None | Custom MCP needs Microsoft 365 Copilot or Copilot Studio, which are paid work products |
+| Microsoft Copilot | None | Custom MCP needs Microsoft 372 Copilot or Copilot Studio, which are paid work products |
 | Perplexity | None on Free | Custom connectors need a paid plan |
 | DeepSeek, Meta AI | None | No MCP support found |
 | VS Code with Copilot Free, Cursor, LM Studio, Goose | Install link or pasted URL | Developer tools, not everyday chat |
@@ -92,7 +109,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 65 hand-checked services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 72 hand-checked services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 
@@ -110,7 +127,7 @@ Each expected result is the tool's actual output at commit `1fb4f64`.
 | IRD number for my child | `find_nz_service` | Govt.nz guide for a child's IRD number |
 | How do I get my rental bond back? | `find_nz_service` | Tenancy Services bond refund page. The step says to ask tenant or landlord |
 | Register my dog in Wellington | `find_nz_service` | Wellington City Council first registration. Renewals go to the council directory |
-| What can you help with? | `list_nz_services` | 65 routes and 15 Govt.nz sections |
+| What can you help with? | `list_nz_services` | 72 routes and 15 Govt.nz sections |
 
 | Prompt | Expected |
 | --- | --- |
