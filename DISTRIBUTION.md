@@ -11,7 +11,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
 | Claude directory | Not submitted | Owner submits the connector, then the plugin |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
-| Official MCP Registry | Not published | Owner publishes `server.json` |
+| Official MCP Registry | Not published. `server.json` is ready | Run the **Publish to MCP Registry** workflow in Actions |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
@@ -80,7 +80,7 @@ Source: [plugin submission](https://developers.openai.com/plugins/deploy/submiss
 | DeepSeek, Meta AI | None | No MCP support found |
 | VS Code with Copilot Free, Cursor, LM Studio, Goose | Install link or pasted URL | Developer tools, not everyday chat |
 
-The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-servers) is free and unreviewed. Publish a `server.json` with one `streamable-http` remote under the `io.github.liam724` namespace using `mcp-publisher`, signed in as the repository owner. Other catalogues read from it.
+The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-servers) is free and unreviewed. [server.json](server.json) lists the hosted endpoint as `io.github.liam724/ask-aotearoa`. To publish, open Actions → **Publish to MCP Registry** → Run workflow. The [workflow](.github/workflows/publish-mcp.yml) proves ownership of the name through GitHub Actions and needs no login or stored secret. It only runs when started by hand. Each published version is permanent, so raise `version` in `server.json` before publishing a change. Other catalogues read from the registry.
 
 Where there is no free native route, use the text guide. It is an attachment, not a plugin.
 
