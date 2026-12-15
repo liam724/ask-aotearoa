@@ -1,6 +1,8 @@
 # Ask Aotearoa
 
-Find the right New Zealand government or Māori service and the page where you can start. Free, independent and open source. No new account or API key.
+Find the right public service in Aotearoa New Zealand and the official page where you can start. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts and the Māori Land Court.
+
+Ask Aotearoa is free, independent and open source. It is not a government service. You do not need a new account.
 
 ## Try it in your usual chat
 
@@ -35,9 +37,13 @@ If your Claude workspace supports plugin ZIP uploads, use the [complete plugin Z
 
 ## What to expect
 
-The directory has 65 curated routes and 294 additional Govt.nz guide links from 15 topic sections. Coverage is partial. The assistant can ask a follow-up if your words point to different services. It includes Te Kāhui Māngai, Whānau Ora, the Māori Land Court, Māori housing, kaupapa Māori providers and the Māori electoral option. You can type Māori words with or without macrons. Full te reo Māori conversations depend on your assistant.
+The directory has 65 services we have checked by hand and 294 more Govt.nz guides from 15 topic sections. It does not cover everything. If your question could mean more than one service, the assistant asks you which one you need.
 
-Check the linked organisation for current forms, fees and deadlines. If your assistant has web access, ask it to open the source and show you what it checked. Neither the download nor the plugin can decide eligibility, access your records or submit applications. Keep personal information out of chat. [Privacy](PRIVACY.md)
+It includes Te Kāhui Māngai for iwi and hapū contacts, Whānau Ora, Te Kooti Whenua Māori (the Māori Land Court), papakāinga and Māori housing support, kaupapa Māori health providers, kōhanga reo and kura, and the choice between the Māori roll and the general roll. Iwi, hapū and providers speak for themselves. For registration, whakapapa or what a provider offers, contact them directly.
+
+You can type te reo Māori words with or without macrons. Whether you can hold a full conversation in te reo Māori depends on your assistant.
+
+Check the linked organisation for current forms, fees and deadlines. If your assistant can browse the web, ask it to open the page and show you what it checked. Ask Aotearoa cannot decide whether you are eligible, see your records or apply for you. Keep personal information, including whakapapa, out of chat. [Privacy](PRIVACY.md)
 
 Downloads are snapshots. Get a fresh copy from [Releases](https://github.com/liam724/ask-aotearoa/releases/latest) when the directory changes. [Suggest a service or report a broken link](https://github.com/liam724/ask-aotearoa/issues) using only public information.
 
@@ -45,7 +51,7 @@ Downloads are snapshots. Get a fresh copy from [Releases](https://github.com/lia
 
 Our ambition is to make New Zealand the easiest country in the world to navigate using AI.
 
-One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. We welcome review from Māori service providers and speakers of te reo Māori. No endorsement is implied.
+One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. The Māori content has not yet been reviewed by iwi, Māori service providers or speakers of te reo Māori. We welcome that review and will change wording or remove a listing on request. Listing an organisation does not mean it endorses this project. Write te reo Māori with macrons and use each organisation’s own name for itself.
 
 The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check covers the 65 curated links and one eighth of the extra guides. It flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
 
