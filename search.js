@@ -14,6 +14,8 @@ const equivalents = new Map(
     applying: "apply",
     registering: "register",
     certificates: "certificate",
+    renewing: "renew",
+    returns: "return",
     renewals: "renew",
     renewal: "renew",
     bills: "bill",
@@ -49,6 +51,12 @@ const words = (text) =>
         .normalize("NFD")
         .replace(/\p{M}/gu, "")
         .replace(/['’]s\b/g, "")
+        .replace(/\bmy ir\b/g, "myir")
+        .replace(/\btamaki makaurau\b/g, "auckland")
+        .replace(/\botautahi\b/g, "christchurch")
+        .replace(/\botepoti\b/g, "dunedin")
+        .replace(/\bte waipounamu\b/g, "south island")
+        .replace(/\bre-?register(?:ing)?\b/g, "renew")
         .match(/[a-z0-9]+/g) ?? []
     )
       .filter((w) => !skip.has(w))
@@ -69,7 +77,18 @@ const regional = new Map([
   ],
   ["tauraki", words("tauraki kaituhwana christchurch dunedin nelson")],
 ]);
-const all = [...services, ...guides];
+// Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
+const specific = new Set([
+  "dog-wellington",
+  "food",
+  "emergency-housing",
+  "stolen-vehicle",
+  "stolen-property",
+  "tax-return",
+  "gst-return",
+  "myir-login",
+]);
+const all = [...services.filter((s) => !specific.has(s.id)), ...guides];
 const index = all.map((service) => {
   const title = words(service.title);
   const terms = new Set([...title, ...words(service.aliases)]);
@@ -97,6 +116,14 @@ function route(service) {
     searchScope: "site:" + new URL(service.url).hostname.replace(/^www\./, ""),
   };
 }
+function direct(...ids) {
+  return {
+    fallback: false,
+    guidance,
+    routes: ids.map((id) => route(services.find((s) => s.id === id))),
+  };
+}
+
 export function find(topic) {
   const keys = words(topic);
   if (/\bnew driv(?:er|ers|ing) licen[cs]e\b/i.test(topic)) keys.add("first");
@@ -109,34 +136,108 @@ export function find(topic) {
       !["renew", "hutt", "porirua", "kapiti", "wairarapa", "region"].some((w) =>
         keys.has(w),
       );
-    return {
-      fallback: false,
-      guidance,
-      routes: [
-        route(
-          services.find((s) => s.id === (local ? "dog-wellington" : "council")),
-        ),
-      ],
-    };
+    if (local) return direct("dog-wellington");
+    const result = direct("council");
+    if (keys.has("renew")) {
+      result.routes[0].step =
+        "Confirm the town or district and open its council website from the directory. Search the council site for dog registration renewal. Skip first-time registration forms.";
+    }
+    return result;
   }
+  const has = (...terms) => terms.some((w) => keys.has(w));
   const any = (set) => [...set].some((w) => keys.has(w));
   const exact = guides.find(
     (s) => s.title.toLowerCase() === topic.trim().toLowerCase(),
   );
   if (exact) return { fallback: false, guidance, routes: [route(exact)] };
+
+  // A single search can include both immediate needs.
+  const shelter = has("stay", "sleep", "shelter", "accommodation", "housing");
+  const urgentHousing =
+    has("homeless", "homelessness") ||
+    (shelter &&
+      has("emergency", "urgent", "tonight", "nowhere") &&
+      !has("repairs", "maintenance")) ||
+    (has("no") && has("place", "somewhere") && has("stay", "sleep"));
+  const food =
+    has("food", "groceries", "kai") &&
+    (has(
+      "assistance",
+      "support",
+      "grant",
+      "grants",
+      "pay",
+      "afford",
+      "urgent",
+      "emergency",
+      "money",
+      "no",
+      "winz",
+      "msd",
+    ) ||
+      /\b(help|need)\b/i.test(topic) ||
+      (keys.has("food") && keys.size === 1)) &&
+    !has(
+      "safety",
+      "poisoning",
+      "registration",
+      "business",
+      "licence",
+      "recall",
+      "hygiene",
+    );
+  if (urgentHousing && food) return direct("emergency-housing", "food");
+  if (urgentHousing) return direct("emergency-housing");
+  if (food) return direct("food");
+
+  if (has("stolen", "stole", "theft")) {
+    const vehicle = has("car", "vehicle", "van", "truck", "motorcycle");
+    const contents =
+      /\b(?:from|out of|inside) (?:a |the |my |our )?(?:car|vehicle|van|truck)\b/i.test(
+        topic,
+      );
+    if (has("plate", "plates")) return direct("stolen-property");
+    if (!has("licence", "passport", "identity", "driver", "uruwhenua")) {
+      if (
+        vehicle &&
+        !contents &&
+        !has("keys", "wallet", "items", "phone", "bag")
+      )
+        return direct("stolen-vehicle");
+      return direct("stolen-property");
+    }
+  }
+  if (
+    has("myir", "ird") &&
+    (has("password", "username", "locked", "login", "signin", "reset") ||
+      /\b(?:sign|log|logging) (?:in|into)\b/i.test(topic))
+  )
+    return direct("myir-login");
+  if (has("return") && has("tax", "gst")) {
+    if (has("gst")) return direct("gst-return");
+    if (has("company", "business", "trust", "partnership"))
+      return direct("tax");
+    if (has("individual", "personal")) return direct("tax-return");
+  }
   const choice = decisionsByTopic.find(
     (d) => any(d.a) && (!d.b.size || any(d.b)) && !any(d.exclude),
   );
   if (choice)
-    return {
-      fallback: false,
-      question: choice.question,
-      guidance,
-      routes: choice.ids.map((id) => route(services.find((s) => s.id === id))),
-    };
+    return { ...direct(...choice.ids), question: choice.question };
   const matches = [];
   for (const { service, title, terms } of index) {
-    if (service.id === "dog-wellington") continue;
+    if (
+      service.id === "identity" &&
+      has("password", "reset", "login") &&
+      !has("realme", "identity")
+    )
+      continue;
+    if (service.id === "lost" && !has("driver", "driving", "licence")) continue;
+    if (
+      service.id === "power" &&
+      !has("power", "gas", "water", "heating", "electricity")
+    )
+      continue;
     const region = regional.get(service.id);
     if (region) {
       const south =

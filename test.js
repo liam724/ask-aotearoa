@@ -84,6 +84,15 @@ for (const [name, transport] of [
         JSON.parse((await call("papakāinga")).content[0].text).routes[0].id,
         "papakainga",
       );
+      for (const [topic, id] of [
+        ["urgent food assistance", "food"],
+        ["nowhere to stay tonight", "emergency-housing"],
+        ["Whānau Ora Tāmaki Makaurau", "rangitamiro"],
+        ["myIR password reset", "myir-login"],
+      ]) {
+        const result = JSON.parse((await call(topic)).content[0].text);
+        assert.equal(result.routes[0].id, id);
+      }
       assert.equal((await call("123456789")).isError, true);
       const list = await client.callTool({
         name: "list_nz_services",
