@@ -1,0 +1,41 @@
+# Ask Aotearoa
+
+Find the right New Zealand government or Māori service and the page where you can start. Free, independent and open source. No new account or API key.
+
+## Try it in your usual chat
+
+1. [Download the small service guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt).
+2. Attach it to a new chat with the **+** or paperclip button. If your app cannot attach text files, open the guide and paste the text.
+3. Ask **“Use this guide to help me get my bond back. Where do I start?”**
+
+You can use the same guide in ChatGPT, Claude, Gemini, Copilot, Perplexity, Grok, DeepSeek and other chats that accept text. Pasting the guide works for that conversation. It does not install a plugin. Your app's usage limits still apply.
+
+Try “How do I find a Whānau Ora navigator near Rotorua?”, “Where do I renew a driver licence?” or “Which court handles succession to Māori land?”
+
+## Install once on Claude Desktop
+
+[Download Ask Aotearoa for Claude Desktop](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa.mcpb). In Claude Desktop, open **Settings → Desktop app → Extensions → Manage → Advanced settings → Install Extension**. Choose the downloaded file and review the permissions. Some versions put Extensions directly under Settings. [Claude's instructions](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
+
+If your Claude workspace supports plugin ZIP uploads, use the [complete plugin ZIP](https://github.com/liam724/ask-aotearoa/releases/latest/download/ask-aotearoa-plugin.zip). Install one version only. These are independent downloads. The project has no official marketplace approval or public hosted endpoint yet.
+
+## What to expect
+
+The directory has 35 starting points. It includes Te Kāhui Māngai, Whānau Ora, the Māori Land Court, Māori housing, kaupapa Māori providers and the Māori electoral option. You can type Māori words with or without macrons. Full te reo Māori conversations depend on your assistant.
+
+Check the linked organisation for current forms, fees and deadlines. If your assistant has web access, ask it to open the source and show you what it checked. Neither the download nor the plugin can decide eligibility, access your records or submit applications. Keep personal information out of chat. [Privacy](PRIVACY.md)
+
+Downloads are snapshots. Get a fresh copy from [Releases](https://github.com/liam724/ask-aotearoa/releases/latest) when the directory changes. [Suggest a service or report a broken link](https://github.com/liam724/ask-aotearoa/issues) using only public information.
+
+## For contributors
+
+Our ambition is to make New Zealand the easiest country in the world to navigate using AI.
+
+One registry powers the MCP tools and the portable guide. Add a destination, aliases and an action to [services.js](services.js), then add a query to [test.js](test.js). Prefer first-party links. Label independent directories. We welcome review from Māori service providers and speakers of te reo Māori. No endorsement is implied.
+
+The MCP matches short service topics locally and returns a scoped search hint for the client. No separate search API, model or copied policy database. The weekly GitHub Actions check flags missing pages and unexpected redirects. Bot blocks require manual review. A reachable page can still be out of date. Review changes before releasing.
+
+With Node 24, run `npm ci --ignore-scripts`, then `npm test`. Use `npm start` for stdio or `npm run check` for public link checks. Run `sh build.sh` with zip installed to build the downloads. The local marketplace lives in [.claude-plugin](.claude-plugin/marketplace.json). In Claude Code use `/plugin install ask-aotearoa --marketplace liam724/ask-aotearoa`.
+
+For remote clients, [worker.js](worker.js) provides stateless Streamable HTTP at `/mcp`. Test with Wrangler locally before deploying. Use a free account with enforced limits, review host logging and privacy terms, and verify the deployed endpoint from the target client. See [distribution notes](DISTRIBUTION.md).
+
+MIT covers this project’s original code and guide. Third-party content and bundled dependencies retain their own terms.

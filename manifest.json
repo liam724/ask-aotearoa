@@ -1,0 +1,18 @@
+{
+  "manifest_version": "0.3",
+  "name": "ask-aotearoa",
+  "display_name": "Ask Aotearoa",
+  "version": "0.1.0",
+  "description": "Find New Zealand government and Māori services, official links and next steps. Independent, read-only and local.",
+  "author": { "name": "liam724" },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "stdio.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/stdio.js"] }
+  },
+  "tools": [
+    { "name": "find_nz_service", "description": "Find a service by topic" },
+    { "name": "list_nz_services", "description": "Browse the catalogue" }
+  ]
+}

@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+npm ci --ignore-scripts --omit=dev
+npm test
+mkdir -p dist
+stage=$(mktemp -d)
+cp -R manifest.json stdio.js server.js search.js services.js package.json node_modules LICENSE PRIVACY.md "$stage/"
+out="$PWD/dist/ask-aotearoa.mcpb"
+(cd "$stage" && zip -q -r -FS "$out" . -x 'node_modules/.bin/*' 'node_modules/.package-lock.json')
+BUNDLE_ENTRY="$stage/stdio.js" node --test --test-name-pattern=stdio
+node export.js
+cp plugin/README.md "$stage/"
+cp -R plugin/.claude-plugin "$stage/"
+node --input-type=module - "$stage/.claude-plugin/plugin.json" <<'JS'
+import fs from 'node:fs'
+const path=process.argv[2]
+const plugin=JSON.parse(fs.readFileSync(path))
+plugin.mcpServers='./ask-aotearoa.mcpb'
+fs.writeFileSync(path,JSON.stringify(plugin,null,2))
+JS
+cp "$out" "$stage/"
+pluginZip="$PWD/dist/ask-aotearoa-plugin.zip"
+(cd "$stage" && zip -q -FS "$pluginZip" .claude-plugin/plugin.json .claude-plugin/icon.png README.md ask-aotearoa.mcpb LICENSE PRIVACY.md)

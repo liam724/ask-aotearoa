@@ -1,0 +1,29 @@
+{
+  "name": "ask-aotearoa",
+  "version": "0.1.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "start": "node stdio.js",
+    "check": "node check.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liam724/ask-aotearoa.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/liam724/ask-aotearoa/issues"
+  },
+  "homepage": "https://github.com/liam724/ask-aotearoa#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "ask-aotearoa": "stdio.js"
+  }
+}
