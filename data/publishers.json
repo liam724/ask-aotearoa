@@ -3,11 +3,53 @@
     "name": "Work and Income",
     "catalogues": ["products/a-z-benefits"],
     "aliases": ["winz", "msd", "mymsd", "work and income"],
-    "sections": ["eligibility", "housing", "on-a-benefit", "online-services", "products", "work", "about-work-and-income/contact-us", "about-work-and-income/our-services"]
+    "sections": [
+      "eligibility",
+      "housing",
+      "on-a-benefit",
+      "online-services",
+      "products",
+      "work",
+      "about-work-and-income/contact-us",
+      "about-work-and-income/our-services"
+    ]
   },
   "www.ird.govt.nz": {
     "name": "Inland Revenue",
+    "assistedSections": [
+      "familyboost",
+      "working-for-families",
+      "paid-parental-leave",
+      "kiwisaver",
+      "child-support",
+      "income-tax",
+      "gst"
+    ],
+    "contacts": {
+      "relay": "ird-relay",
+      "office": "ird-sites",
+      "language": "ird-other-languages",
+      "format": "ird-accessibility",
+      "written": "ird-message"
+    },
     "aliases": ["ird", "myir", "inland revenue"],
-    "sections": ["child-support", "contact-us", "familyboost", "fees-free", "gst", "income-tax", "kiwisaver", "managing-my-tax", "maori", "myir-help", "paid-parental-leave", "property", "roles", "student-loans", "unclaimedmoney", "working-for-families"]
+    "sections": [
+      "child-support",
+      "contact-us",
+      "familyboost",
+      "fees-free",
+      "gst",
+      "income-tax",
+      "kiwisaver",
+      "managing-my-tax",
+      "maori",
+      "myir-help",
+      "paid-parental-leave",
+      "property",
+      "roles",
+      "student-loans",
+      "unclaimedmoney",
+      "working-for-families"
+    ]
   }
 }

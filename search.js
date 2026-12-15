@@ -3,7 +3,12 @@ import {
   foodBankRequest,
   powerDisconnection,
 } from "./priorities.js";
-import { sourceSearch, sourceGuidance, namedProduct } from "./source-search.js";
+import {
+  sourceSearch,
+  sourceGuidance,
+  namedProduct,
+  assistedSection,
+} from "./source-search.js";
 import { withPlan } from "./journeys.js";
 import { discover } from "./discovery.js";
 import { resolveTask, enrich } from "./tasks.js";
@@ -191,6 +196,11 @@ function direct(...ids) {
   };
 }
 
+const isOffline = (topic) =>
+  /\b(no|without|don['’]?t have|do not have|can['’]?t use|cannot use|unable to use|no access to) (?:a |an |the )?(internet|computer|smartphone|email|online access)\b/i.test(
+    topic,
+  );
+
 // Keep contact needs alongside the task. An interpreter request must not
 // displace the urgent housing or food route or send other agencies to MSD.
 function workAndIncomeOptions(has, topic) {
@@ -208,10 +218,7 @@ function workAndIncomeOptions(has, topic) {
     /\b(no|without a|without|cannot|can't|can’t|don't have a|don’t have a) (phone|call|voice call)\b/i.test(
       topic,
     );
-  const offline =
-    /\b(no|without|don['’]?t have|do not have|can['’]?t use|cannot use|unable to use|no access to) (?:a |an |the )?(internet|computer|smartphone|email)\b/i.test(
-      topic,
-    );
+  const offline = isOffline(topic);
   const lockedOut =
     /\b(locked out|no login|without (a )?login|(?:cannot|can.t|unable to) (?:log ?in|sign ?in|use mymsd))\b/i.test(
       topic,
@@ -268,6 +275,36 @@ function workAndIncomeOptions(has, topic) {
   if (visit || offline || lockedOut || (noPhone && !options.length))
     options.push("msd-centre");
   return options;
+}
+
+function accessOptions(topic, has, contacts) {
+  const options = new Set();
+  const cannotVisit =
+    /\b(cannot|can.t|unable to) (travel|visit|come in|get to)\b/i.test(topic);
+  const cannotCall =
+    /\b(cannot|can.t|unable to|without|no) (?:use )?(?:a |the )?(phone|call|ring|voice call)\b/i.test(
+      topic,
+    );
+  if (
+    has("deaf", "nzsl", "relay", "speech", "hearing") ||
+    (has("sign") && has("language"))
+  )
+    options.add(contacts.relay);
+  else if (has("interpreter", "translation", "language", "reo") && !cannotCall)
+    options.add(contacts.language);
+  if (
+    has("braille", "accessible", "easyread") ||
+    (has("easy") && has("read")) ||
+    (has("large") && has("print"))
+  )
+    options.add(contacts.format);
+  if (
+    isOffline(topic) ||
+    /\b(in[ -]person|face[ -]to[ -]face|walk[ -]in|office)\b/i.test(topic)
+  )
+    options.add(cannotVisit ? contacts.format : contacts.office);
+  if (cannotCall && !options.size) options.add(contacts.written);
+  return [...options];
 }
 
 function ask(question, ...ids) {
@@ -460,9 +497,49 @@ function match(topic) {
     return direct(...new Set([...ordered, ...options]));
   };
   const priority = priorityRoute(topic, has, withContact, ask);
+  const assisted =
+    !urgent.length &&
+    !msd &&
+    !has("studylink", "myacc", "acc", "tenancy", "court", "immigration")
+      ? assistedSection(topic)
+      : undefined;
+  // Preserve specialist routes. A generic access page for this same
+  // publisher can be narrowed to the named service and contact method.
+  const genericContact =
+    assisted &&
+    priority &&
+    Object.values(assisted.contacts).includes(priority.routes[0]?.id);
+  if (priority && !genericContact) return priority;
+  if (assisted) {
+    const contact = accessOptions(topic, has, assisted.contacts);
+    if (contact.length) {
+      const result = direct(...contact);
+      const page = indexedResult(topic, [assisted.lead]);
+      result.routes.push(...page.routes);
+      result.guidance = "Start with the accessible contact. " + page.guidance;
+      return result;
+    }
+  }
   if (priority) return priority;
   const resolved = resolveTask(topic, has, direct, msd, urgent);
   if (resolved) return resolved;
+  if (
+    assisted?.lead.url.endsWith("/apply") &&
+    /\b(apply|applying|register)\b/i.test(topic) &&
+    !has(
+      "review",
+      "appeal",
+      "declined",
+      "status",
+      "existing",
+      "already",
+      "cancel",
+      "update",
+      "change",
+      "decision",
+    )
+  )
+    return indexedResult(topic, [assisted.lead]);
   if (!urgent.length) {
     if (
       has("refund") &&

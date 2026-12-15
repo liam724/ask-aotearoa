@@ -594,7 +594,7 @@
     "title": "Contact Inland Revenue through NZ Relay",
     "url": "https://www.ird.govt.nz/contact-us/general/language-and-accessibility/deaf-and-hearing-impaired",
     "aliases": "hearing speech Deaf NZ Relay",
-    "step": "Open Contact us through NZ Relay for accessible contact options. Keep tax and identity information out of chat.",
+    "step": "Check Contact us through NZ Relay or Make an in-person appointment. For an NZSL interpreter, follow the appointment instructions on this page. Use the appointment email only for arranging the visit. Keep tax and identity information out of chat.",
     "explicitOnly": true,
     "reviewedOn": "2026-12-15",
     "check": "nz relay"

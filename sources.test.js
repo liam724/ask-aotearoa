@@ -134,6 +134,11 @@ test("Publisher product names survive question wording, including nested names",
       // with an older .html suffix, or an inter-agency guide.
       if (name === "working for families") {
         assert.ok(lead.url.includes("/working-for-families"), topic);
+        if (prefix.includes("apply"))
+          assert.equal(
+            lead.url,
+            "https://www.ird.govt.nz/working-for-families/apply",
+          );
         continue;
       }
       assert.equal(
@@ -220,4 +225,46 @@ test("Distinguish starting from amending a claim without inventing a claim provi
   ])
     assert.ok(find(topic).question, topic);
   assert.equal(find("I was injured at work").routes[0].id, "acc");
+});
+
+test("Use the responsible agency's own accessible channels when a benefit is listed by two publishers", () => {
+  for (const provider of Object.values(publishers)) {
+    for (const id of Object.values(provider.contacts ?? {}))
+      assert.ok(services.find((s) => s.id === id));
+  }
+  for (const [suffix, access] of [
+    ["in NZSL", "ird-relay"],
+    ["in person", "ird-sites"],
+    ["without internet", "ird-sites"],
+    ["with an interpreter", "ird-other-languages"],
+    ["without a phone", "ird-message"],
+    ["in Easy Read", "ird-accessibility"],
+  ]) {
+    for (const subject of [
+      "Working for Families",
+      "FamilyBoost",
+      "Inland Revenue Working for Families",
+    ]) {
+      const r = find("Apply for " + subject + " " + suffix);
+      assert.equal(r.routes[0].id, access, subject + suffix);
+      assert.ok(
+        r.routes.every((s) => new URL(s.url).hostname === "www.ird.govt.nz"),
+      );
+      assert.ok(
+        r.routes.some(
+          (s) =>
+            s.url.endsWith(
+              subject === "FamilyBoost"
+                ? "/familyboost"
+                : "/working-for-families/apply",
+            ) && s.verified === false,
+        ),
+      );
+    }
+  }
+  assert.equal(
+    find("Someone cannot breathe now and needs Working for Families in NZSL")
+      .routes[0].id,
+    "emergency",
+  );
 });

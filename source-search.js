@@ -103,6 +103,35 @@ export function namedProduct(topic) {
   return unique.flatMap((item) => item.leads);
 }
 
+// Name a provider only when a reviewed service section exists in its
+// current snapshot. Do not infer one from broad categories such as property.
+export function assistedSection(topic) {
+  const text = " " + plain(topic).replace(/[^a-z]+/g, " ") + " ";
+  const matches = [];
+  for (const [host, provider] of Object.entries(publishers)) {
+    for (const section of provider.assistedSections ?? []) {
+      if (
+        !text.includes(" " + section.replaceAll("-", " ") + " ") ||
+        !index[host].paths.includes(section)
+      )
+        continue;
+      const path = section + "/apply";
+      const apply =
+        /\b(apply|applying|application|register)\b/.test(text) &&
+        index[host].paths.includes(path);
+      matches.push({
+        contacts: provider.contacts,
+        lead: {
+          publisher: provider.name,
+          url: "https://" + host + "/" + (apply ? path : section),
+          indexedOn: index[host].indexedOn,
+        },
+      });
+    }
+  }
+  if (matches.length === 1) return matches[0];
+}
+
 const optional = new Set(
   "apply applying application make check looking find tell am after back made claim".split(
     " ",
