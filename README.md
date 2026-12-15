@@ -44,6 +44,7 @@ Tell your assistant what you already tried and what would make the next step eas
 - “I need to contact IRD without calling. Show me a written option.”
 - “Kei hea he kaiārahi Whānau Ora i Rotorua?”
 - “I need help with food and the power bill. Please include an NZSL contact.”
+- “How do I apply for Supported Living Payment and the Accommodation Supplement? I can’t use the internet.”
 
 If the answer takes you to a homepage, ask your assistant to open the organisation’s own site and find the exact form or contact page. Some chat apps cannot browse. In that case, use the suggested search words on the linked site.
 

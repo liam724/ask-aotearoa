@@ -3,7 +3,7 @@ import {
   foodBankRequest,
   powerDisconnection,
 } from "./priorities.js";
-import { sourceSearch, sourceGuidance } from "./source-search.js";
+import { sourceSearch, sourceGuidance, namedProduct } from "./source-search.js";
 import { withPlan } from "./journeys.js";
 import { discover } from "./discovery.js";
 import { resolveTask, enrich } from "./tasks.js";
@@ -79,6 +79,7 @@ const words = (text) =>
         .normalize("NFD")
         .replace(/\p{M}/gu, "")
         .replace(/['’]s\b/g, "")
+        .replace(/\bfamily[ -]boost\b/g, "familyboost")
         .replace(/\bmy ir\b/g, "myir")
         .replace(/\bmy msd\b/g, "mymsd")
         .replace(/\binland revenue\b/g, "ird")
@@ -146,7 +147,7 @@ const freq = new Map();
 for (const { terms } of index)
   for (const w of terms) freq.set(w, 1 + (freq.get(w) ?? 0));
 const weak = new Set(
-  "cannot cant couldnt could would please enough need sort kids visit call step someone person register sell buy public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system".split(
+  "cannot cant couldnt could would please enough need sort kids visit call step someone person register sell buy public local office first check number card register change organisation child pay fee cost support copy details date address information contact contacts renew record permit legal issue other personal community home update people family time right work access buy order provide dates self start getting system status back".split(
     " ",
   ),
 );
@@ -158,7 +159,7 @@ const decisionsByTopic = decisions.map(([a, b, exclude, question, ids]) => ({
   ids: ids.split(" "),
 }));
 function route(service) {
-  const { aliases, ...data } = service;
+  const { aliases, requiresAny, ...data } = service;
   return {
     ...data,
     ...(sourceDates.has(service.id)
@@ -208,7 +209,7 @@ function workAndIncomeOptions(has, topic) {
       topic,
     );
   const offline =
-    /\b(no|without|without a|don't have|don't have a|don’t have|don’t have a) (internet|computer|smartphone|email)\b/i.test(
+    /\b(no|without|don['’]?t have|do not have|can['’]?t use|cannot use|unable to use|no access to) (?:a |an |the )?(internet|computer|smartphone|email)\b/i.test(
       topic,
     );
   const lockedOut =
@@ -282,8 +283,7 @@ export function find(topic) {
 }
 // Prefer a specific publisher page to a weak keyword guess. This runs only
 // after the urgent, accessibility, scope and existing transaction checks.
-function indexedResult(topic) {
-  const leads = sourceSearch(topic, true);
+function indexedResult(topic, leads = sourceSearch(topic, true)) {
   if (!leads.length) return;
   return {
     fallback: false,
@@ -343,12 +343,16 @@ function match(topic) {
       "afford",
       "urgent",
       "emergency",
+      "tonight",
+      "now",
       "money",
       "no",
       "winz",
       "msd",
     ) ||
-      /\b(help|need|needed|ran out of|run out of|not enough)\b/i.test(topic) ||
+      /\b(help|need|needed|ran out of|run out of|has run out|ran out|not enough)\b/i.test(
+        topic,
+      ) ||
       /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
         topic,
       ) ||
@@ -371,7 +375,18 @@ function match(topic) {
       "vendor",
     ) &&
     !foodBankRequest(topic);
-  const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
+  const product = namedProduct(topic);
+  const msdProduct =
+    product &&
+    product.every(
+      (item) => new URL(item.url).hostname === "www.workandincome.govt.nz",
+    ) &&
+    !has("ird", "myir", "studylink", "acc");
+  const msd =
+    has("winz", "msd", "mymsd") ||
+    (has("work") && has("income")) ||
+    msdProduct ||
+    /\bincome support\b/i.test(topic);
   const urgent = [];
   if (urgentHousing) urgent.push("emergency-housing");
   if (food) {
@@ -652,13 +667,22 @@ function match(topic) {
     has("challenge", "review", "appeal", "disagree", "dispute", "reconsider");
   if (urgent.length || msd || review || has("benefit", "benefits")) {
     const access = workAndIncomeOptions(has, topic);
-    if (review) {
+    if (
+      review ||
+      (msdProduct &&
+        has("challenge", "appeal", "denied", "refused", "rejected", "declined"))
+    ) {
       const id = has("medical") ? "msd-review-medical" : "msd-review";
       return has("tonight", "nowhere")
         ? direct(...urgent, id, ...access)
         : direct(id, ...urgent, ...access);
     }
-    if (urgent.length) return direct(...urgent, ...access);
+    if (urgent.length) {
+      const result = direct(...urgent, ...access);
+      if (msdProduct && !stopped)
+        result.routes.push(...indexedResult(topic, product).routes);
+      return result;
+    }
     if (stopped)
       return direct(
         "urgent-costs",
@@ -669,6 +693,11 @@ function match(topic) {
           : []),
       );
 
+    if (msdProduct) {
+      const result = indexedResult(topic, product);
+      if (access.length) result.routes.push(...direct(...access).routes);
+      return result;
+    }
     if (
       /\b(apply|applying|application)\b/i.test(topic) &&
       has("benefit", "benefits", "jobseeker") &&
@@ -708,6 +737,11 @@ function match(topic) {
     if (msd && has("whanganui") && !access.length && keys.size <= 2)
       return direct("msd-centre", "msd");
     if (access.length) {
+      if (
+        /\bincome support\b/i.test(topic) &&
+        /\b(apply|applying|application)\b/i.test(topic)
+      )
+        return direct(...access, "benefit-apply");
       if (
         has("power", "electricity", "heating") ||
         (has("bill") && has("gas", "water"))
@@ -785,6 +819,7 @@ function match(topic) {
       !has("vehicle", "car", "truck", "nzta", "ownership")
     )
       continue;
+    if (service.requiresAny && !has(...service.requiresAny)) continue;
     if (service.id === "passport" && !has("passport", "uruwhenua")) continue;
     if (service.id === "ird" && !has("ird", "identification")) continue;
     if (

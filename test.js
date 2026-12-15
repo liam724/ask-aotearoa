@@ -123,6 +123,11 @@ for (const [name, transport] of [
       );
       assert.deepEqual(emergency.leads, []);
       assert.equal(emergency.routes[0].id, "emergency");
+      const privateLookup = JSON.parse(
+        (await keywords("What payment does my neighbour get")).content[0].text,
+      );
+      assert.deepEqual(privateLookup.leads, []);
+      assert.match(privateLookup.guidance, /private details/);
       const list = await client.callTool({
         name: "list_nz_services",
         arguments: {},

@@ -38,7 +38,7 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
-For v0.6.0, expect 582 directory entries and 82 matching searches, plus four keyword lookups including an emergency check. The deployment check compares the version, every URL and title, and all example results. The release and registry workflows also require the revision header on every response.
+For v0.6.0, expect 582 directory entries and 85 matching searches, plus four keyword lookups including an emergency check. The deployment check compares the version, every URL and title, and all example results. The release and registry workflows also require the revision header on every response.
 
 Historical check for v0.3.1 follows.  The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
 

@@ -1340,7 +1340,12 @@
     "title": "Pay a road toll · NZTA",
     "url": "https://www.nzta.govt.nz/do-it-online/tolling",
     "aliases": "toll tolls tolling road Waka Kotahi payment",
-    "step": "Choose the payment option for your trip, toll account or notice on NZTA’s site."
+    "step": "Choose the payment option for your trip, toll account or notice on NZTA’s site.",
+    "requiresAny": [
+      "toll",
+      "tolls",
+      "tolling"
+    ]
   },
   {
     "id": "car",
@@ -1641,7 +1646,16 @@
     "title": "Apply for a bond refund · Tenancy Services",
     "url": "https://www.tenancy.govt.nz/rent-bond-and-bills/bond/refunding-a-bond/how-to-apply-for-a-bond-refund/",
     "aliases": "rental bond money back refund tenant landlord",
-    "step": "Ask if the person is a tenant or landlord. Tenants can ask their landlord to start the refund and check email for the notice. Landlords use Bond Hub or supported property software. If stuck, use the Tenancy Services contact on this page."
+    "step": "Ask if the person is a tenant or landlord. Tenants can ask their landlord to start the refund and check email for the notice. Landlords use Bond Hub or supported property software. If stuck, use the Tenancy Services contact on this page.",
+    "requiresAny": [
+      "bond",
+      "tenancy",
+      "tenant",
+      "landlord",
+      "rental",
+      "rent",
+      "flat"
+    ]
   },
   {
     "id": "tenancy",
@@ -1717,8 +1731,16 @@
     "id": "acc",
     "title": "ACC",
     "url": "https://www.acc.co.nz/",
-    "aliases": "injury accident claim compensation rehabilitation myacc",
-    "step": "Use the claims guidance or open MyACC to manage a claim."
+    "aliases": "injured injury accident claim compensation rehabilitation myacc",
+    "step": "Use the claims guidance or open MyACC to manage a claim.",
+    "requiresAny": [
+      "injury",
+      "injured",
+      "accident",
+      "acc",
+      "myacc",
+      "rehabilitation"
+    ]
   },
   {
     "id": "health",

@@ -20,6 +20,12 @@ The [third set and original judgements](evaluation/independent.json) include six
 
 The sets have different difficulty. Never compare percentages across rows as a trend. One first-round question also appeared in the historical 100. These reviews exposed serious misses, including application changes, Māori language requests, hearing access and food stall permits. We used the misses to improve subsequent drafts. Those examples are now development material. This exercise did not involve real users, verify all linked pages, run inside consumer apps or measure elapsed time.
 
+### Does adding a question change the route?
+
+On [0d58e7a](https://github.com/liam724/ask-aotearoa/commit/0d58e7ae57860341a8a0b028f006ec05abfed11c), adding “How do I apply for the” to the 62 product names from Work and Income’s A to Z produced zero exact product URL matches. Some results were useful alternatives. Others sent people looking for Supported Living Payment to a toll page.
+
+The [regression check](sources.test.js) now compares both application and help phrasing against the product names from the index. For each phrasing the revised matcher returns 60 exact paths, the reviewed Funeral Grant page with its .html suffix and the Govt.nz Working for Families payments guide. It also tests combined requests, communication barriers and decision reviews. The names come from the same index used to search. This measures routing consistency, not independent accuracy or eligibility.
+
 ### Source checks
 
 Two local checks covered 327 links including the 78 council sites. They recorded 170 reachable pages, 128 blocked or rate limited, 29 needing review and no confirmed failures. The last six included a timeout at Te Kōhanga Reo National Trust and an unconfirmed action phrase on Metlink’s homepage. The results are specific to that connection and time. Checks on 84 task destinations look for a phrase on the page. Page availability does not guarantee that the service is currently offered or that the form works. Read the [latest run](https://github.com/liam724/ask-aotearoa/actions/workflows/check.yml) for unresolved items.

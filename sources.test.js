@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { allowed, collect, refresh } from "./refresh-sources.js";
-import { sourceSearch } from "./source-search.js";
+import { namedProduct, sourceSearch } from "./source-search.js";
 import { find } from "./search.js";
 import index from "./data/source-index.json" with { type: "json" };
 import publishers from "./data/publishers.json" with { type: "json" };
@@ -114,4 +114,110 @@ test("Discover new tasks using only agency path terms", () => {
     ),
   );
   assert.equal(find("child support cannot breathe").routes[0].id, "emergency");
+});
+
+test("Publisher product names survive question wording, including nested names", () => {
+  const host = "www.workandincome.govt.nz";
+  const paths = index[host].paths.filter((p) =>
+    p.startsWith("products/a-z-benefits/"),
+  );
+  assert.ok(paths.length > 40);
+  for (const path of paths) {
+    const name = path.split("/").at(-1).replaceAll("-", " ");
+    for (const prefix of [
+      "How do I apply for the ",
+      "Can I get help with the ",
+    ]) {
+      const topic = prefix + name;
+      const lead = find(topic).routes[0];
+      // Two independent alternatives: a reviewed action on the same domain
+      // with an older .html suffix, or an inter-agency guide.
+      if (name === "working for families") {
+        assert.ok(lead.url.includes("/working-for-families"), topic);
+        continue;
+      }
+      assert.equal(
+        lead.url.replace(/\.html$/, ""),
+        "https://" + host + "/" + path,
+        topic,
+      );
+    }
+  }
+  assert.deepEqual(
+    namedProduct(
+      "Child Disability Allowance and Temporary Additional Support",
+    ).map((r) => r.url.split("/").at(-1)),
+    ["child-disability-allowance", "temporary-additional-support"],
+  );
+  assert.equal(namedProduct("Temporary additional supporters"), undefined);
+  assert.equal(
+    namedProduct("Winter energy payment")[0].url.endsWith(
+      "/winter-energy-payment",
+    ),
+    true,
+  );
+});
+test("Keep access and urgent needs alongside indexed benefits, and reviews before new applications", () => {
+  for (const [topic, expected] of [
+    [
+      "Community services card and disability allowance in NZSL",
+      "community-services-card disability-allowance access-msd-nzsl",
+    ],
+    [
+      "Apply for a supported living payment and an accommodation supplement",
+      "supported-living-payment accommodation-supplement",
+    ],
+    [
+      "Supported Living Payment in NZSL",
+      "supported-living-payment access-msd-nzsl",
+    ],
+    [
+      "I can’t use the internet and need a Disability Allowance",
+      "disability-allowance msd msd-centre",
+    ],
+    [
+      "Apply for child disability allowance in person",
+      "child-disability-allowance msd-centre",
+    ],
+    [
+      "Supported Living Payment and food tonight",
+      "food supported-living-payment",
+    ],
+    ["My supported living payment was declined", "msd-review"],
+    ["Appeal a decision on my Winter Energy Payment", "msd-review"],
+    ["My supported living payment stopped", "urgent-costs msd"],
+    [
+      "Apply for income support with an NZSL interpreter",
+      "access-msd-nzsl benefit-apply",
+    ],
+  ])
+    assert.deepEqual(
+      find(topic).routes.map((r) => r.id.split("/").at(-1)),
+      expected.split(" "),
+      topic,
+    );
+});
+test("Distinguish starting from amending a claim without inventing a claim provider", () => {
+  for (const [topic, suffix] of [
+    ["How do I make a FamilyBoost claim", "claim-your-familyboost"],
+    ["change my claim for Family Boost", "update-a-claim"],
+    ["I need to amend my FamilyBoost claim", "update-a-claim"],
+    ["How do I claim a tax credit for donations", "donation-tax-credits"],
+  ]) {
+    const lead = find(topic).routes[0];
+    assert.ok(
+      lead.url.startsWith("https://www.ird.govt.nz/") &&
+        lead.url.endsWith("/" + suffix),
+      topic,
+    );
+    assert.equal(lead.verified, false);
+  }
+  for (const topic of [
+    "My claim",
+    "how do I check the status of my claim",
+    "what do I do about a payment",
+    "how to get my money back",
+  ])
+    assert.ok(find(topic).question, topic);
+  assert.equal(find("I was injured at work").routes[0].id, "acc");
 });

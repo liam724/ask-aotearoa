@@ -586,7 +586,7 @@ export function priorityRoute(topic, has, direct, ask) {
       "colleague",
       "coworker",
     ) &&
-    has("benefit", "payments", "details")
+    has("benefit", "benefits", "allowance", "payment", "payments", "details")
   )
     return {
       ...direct("directory"),

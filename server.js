@@ -52,7 +52,12 @@ export function makeServer() {
   function lookup(keywords) {
     const result = find(keywords);
     const lead = result.routes[0];
-    if (!lead || protectRoute(lead.id)) return { ...result, leads: [] };
+    if (
+      !lead ||
+      protectRoute(lead.id) ||
+      (result.fallback && !result.routes.some((r) => r.id === "govt"))
+    )
+      return { ...result, leads: [] };
     return {
       guidance: emergencyGuidance + " " + sourceGuidance,
       sources: sourceCounts,

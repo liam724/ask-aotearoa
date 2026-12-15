@@ -131,7 +131,7 @@ export function resolveTask(topic, has, direct, msd, urgent) {
       return direct("msd-letters");
     if (
       has("declined", "denied", "refused", "rejected") &&
-      /\b(application|benefits?|jobseeker|decision)\b/.test(t) &&
+      (msd || /\b(application|benefits?|jobseeker|decision)\b/.test(t)) &&
       !has("review", "challenge", "appeal", "dispute")
     )
       return direct(has("medical") ? "msd-review-medical" : "msd-review");

@@ -1,6 +1,7 @@
 {
   "www.workandincome.govt.nz": {
     "name": "Work and Income",
+    "catalogues": ["products/a-z-benefits"],
     "aliases": ["winz", "msd", "mymsd", "work and income"],
     "sections": ["eligibility", "housing", "on-a-benefit", "online-services", "products", "work", "about-work-and-income/contact-us", "about-work-and-income/our-services"]
   },
