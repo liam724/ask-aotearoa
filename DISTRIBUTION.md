@@ -4,24 +4,24 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-The review cases and service counts below target v0.2.3. At the last check the Worker reported v0.2.2 and the [latest downloads](https://github.com/liam724/ask-aotearoa/releases/latest) were v0.2.0.
+The [v0.2.3 downloads](https://github.com/liam724/ask-aotearoa/releases/tag/v0.2.3) passed the package checks. The Worker last reported v0.2.2. The review cases below target v0.2.3.
 
 | Route | Status | Next action |
 | --- | --- | --- |
 | Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Run it after any wording or directory change |
 | Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working. Deployed 15 December 2026 and verified from outside Cloudflare with an MCP SDK client | Confirm the Free plan in the dashboard |
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
-| Claude directory | Submission status unconfirmed. [PR 5](https://github.com/liam724/ask-aotearoa/pull/5) records feedback from the submission check. | Check the connector and plugin separately in the [publisher dashboard](https://claude.ai/directory/manage) before submitting either again. |
+| Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) approved and publication requested on 15 December 2026. Separate connector listing unconfirmed. | Check for Live in the [publisher dashboard](https://claude.ai/directory/manage), then test installation on a different account. Avoid duplicate submissions. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
-| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | Raise `version` in `server.json`, then rerun the workflow, to publish a change |
+| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | After deploying v0.2.3, verify the hosted version before running the registry workflow |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
 We have not verified a public listing in a chat app’s directory.
 
-## Before publishing v0.2.3
+## Verify a release
 
-Run the build, then verify these searches in the installed download and in the hosted connector after deploying. Check that the server reports v0.2.3 before testing. Update the registry and downloads once the hosted checks pass.
+Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run verify:hosted` from the matching checkout. It uses the public MCP endpoint to verify the server version, read-only tools, directory and sample results. Run these examples in an actual chat as well. Update the registry after the hosted checks pass.
 
 | Public topic | Expected result |
 | --- | --- |
@@ -40,7 +40,7 @@ The public copy was deployed with `npx wrangler deploy` to an account with no ot
 
 The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 260 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
 
-Use a Cloudflare account on the Workers Free plan with no payment card. On Free, requests over the daily limit fail. They are never billed. Before deploying, open **Workers & Pages** and confirm no existing Worker is named `ask-aotearoa`, because a deploy replaces a Worker with the same name.
+Use a Cloudflare account on the Workers Free plan with no payment card. On Free, requests over the daily limit fail. They are never billed. For an update, confirm the existing Worker is `ask-aotearoa` on the `ask-aotearoa-nz.workers.dev` subdomain. Check the account and current deployment before replacing it. For a separate installation, choose an unused name.
 
 Either route works.
 
@@ -60,7 +60,7 @@ Run these from outside Cloudflare.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
 
-All six passed for the public copy on 15 December 2026.
+The previous deployment was checked on 15 December 2026. Repeat these checks when the hosted version changes.
 
 ## Claude
 
@@ -92,7 +92,7 @@ Source: [plugin submission](https://developers.openai.com/plugins/deploy/submiss
 | Mistral Le Chat | Connectors → Add connector → Custom MCP connector, paste the URL | Manual paste. No public store to submit to |
 | Grok | grok.com/connectors → New connector → Custom | Sources disagree on whether Free accounts can add one. Test first |
 | Gemini app | Custom apps under Connected Apps | Reported as United States only. The developer programme is a waitlist |
-| Microsoft Copilot | None | Custom MCP needs Microsoft 372 Copilot or Copilot Studio, which are paid work products |
+| Microsoft Copilot | None | Custom MCP needs Microsoft 365 Copilot or Copilot Studio, which are paid work products |
 | Perplexity | None on Free | Custom connectors need a paid plan |
 | DeepSeek, Meta AI | None | No MCP support found |
 | VS Code with Copilot Free, Cursor, LM Studio, Goose | Install link or pasted URL | Developer tools, not everyday chat |
