@@ -1,0 +1,24 @@
+name: Suggest a service or fix a link
+description: Help people find the right public service in Aotearoa.
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Leave out names, addresses, account numbers, personal documents and whakapapa.
+  - type: input
+    id: search
+    attributes:
+      label: What would someone ask?
+      placeholder: Where can I find a Whānau Ora navigator in Auckland?
+    validations:
+      required: true
+  - type: textarea
+    id: destination
+    attributes:
+      label: Where should the answer take them?
+      description: If you know the right page, add its public link. If a step was confusing, tell us what went wrong.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app or guide did you use?
