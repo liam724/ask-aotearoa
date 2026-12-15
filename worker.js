@@ -4,6 +4,8 @@ import { makeServer } from "./server.js";
 function privateResponse(response) {
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", "no-store");
+  if (typeof ASK_REVISION === "string")
+    headers.set("X-Ask-Aotearoa-Revision", ASK_REVISION);
   headers.set("X-Content-Type-Options", "nosniff");
   return new Response(response.body, {
     status: response.status,

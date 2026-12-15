@@ -3,6 +3,7 @@
 export const expectedTopics = new Map(
   Object.entries({
     emergency: "111 emergency services",
+    "wellington-food": "social supermarket",
     "child-safety": "worried about a child",
     "safe-housing": "escaping family violence",
     "hb-tsunami": "tsunami hazards",

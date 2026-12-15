@@ -1,0 +1,86 @@
+name: Deploy and verify MCP
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Bundle and exercise the exact Worker without production access
+        env:
+          EXPECTED_MCP_SHA: ${{ github.sha }}
+        run: |
+          npx --yes wrangler@4.173.1 deploy --dry-run --outdir dist --define "ASK_REVISION:\"$GITHUB_SHA\""
+          node --input-type=module <<'JS'
+          import worker from "./dist/worker.js";
+          globalThis.fetch = (url, init) => worker.fetch(new Request(url, init));
+          console.log("Testing the local bundle only.");
+          await import("./verify-hosted.js");
+          JS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: worker-${{ github.sha }}
+          path: dist/worker.js
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  deploy:
+    if: github.repository == 'liam724/ask-aotearoa' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: production
+    concurrency:
+      group: ask-aotearoa-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: worker-${{ github.sha }}
+          path: dist
+      - name: Reject superseded commits and old reruns
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA" || {
+            echo "::error::A newer commit is on main. Run the workflow on current main."
+            exit 1
+          }
+      - name: Update the existing Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node .github/deploy-worker.mjs
+      - name: Verify the public MCP and deployed revision
+        env:
+          EXPECTED_MCP_SHA: ${{ github.sha }}
+        run: |
+          npm ci --ignore-scripts
+          sh verify-rollout.sh
+          echo "Public MCP verified at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"

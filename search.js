@@ -1,4 +1,8 @@
-import { priorityRoute } from "./priorities.js";
+import {
+  priorityRoute,
+  foodBankRequest,
+  powerDisconnection,
+} from "./priorities.js";
 import { services, guides, specialistServices } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
@@ -12,6 +16,10 @@ const equivalents = new Map(
     children: "child",
     kids: "child",
     kid: "child",
+    challenging: "challenge",
+    appealing: "appeal",
+    appealed: "appeal",
+    disputing: "dispute",
     beneft: "benefit",
     wanganui: "whanganui",
     goverment: "government",
@@ -67,6 +75,7 @@ const words = (text) =>
         .replace(/\bmy ir\b/g, "myir")
         .replace(/\btamaki makaurau\b/g, "auckland")
         .replace(/\botautahi\b/g, "christchurch")
+        .replace(/\bmurihiku\b/g, "southland")
         .replace(/\botepoti\b/g, "dunedin")
         .replace(/\bte waipounamu\b/g, "south island")
         .replace(/\bre-?regist(?:er(?:ing)?|ration)\b/g, "renew")
@@ -88,7 +97,12 @@ const regional = new Map([
       "mahutonga wellington waiariki taranaki manawatu whanganui tairawhiti",
     ),
   ],
-  ["tauraki", words("tauraki kaituhwana christchurch dunedin nelson")],
+  [
+    "tauraki",
+    words(
+      "tauraki kaituhwana christchurch dunedin nelson invercargill southland otago canterbury timaru whakatu",
+    ),
+  ],
 ]);
 // Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
 const specific = new Set([
@@ -170,7 +184,7 @@ function workAndIncomeOptions(has, topic) {
   const cannotTravel =
     /\b(cannot|can.t|unable to) (travel|visit|come in|get to)\b/i.test(topic);
   const noVoice =
-    /\b(cannot|can.t|unable to) (use|talk on|speak on|hear on) (the |a )?phone\b/i.test(
+    /\b(cannot|can.t|unable to) (?:travel (?:or|and) )?(use|talk on|speak on|hear on) (the |a )?phone\b/i.test(
       topic,
     );
   const noPhone =
@@ -245,24 +259,89 @@ function ask(question, ...ids) {
 
 export function find(topic) {
   const keys = words(topic);
+  if (
+    keys.has("ird") &&
+    keys.has("number") &&
+    ["baby", "newborn", "tamariki", "daughter", "son"].some((w) => keys.has(w))
+  )
+    keys.add("child");
   if (/\bnew driv(?:er|ers|ing) licen[cs]e\b/i.test(topic)) keys.add("first");
   const has = (...terms) => terms.some((w) => keys.has(w));
+  // A single search can include both immediate needs.
+  const shelter =
+    has("stay", "sleep", "shelter", "accommodation", "housing") ||
+    (has("safe") && has("somewhere", "nowhere", "place"));
+  const urgentHousing =
+    has("homeless", "homelessness") ||
+    (shelter &&
+      has("emergency", "urgent", "tonight", "nowhere") &&
+      !has("repairs", "maintenance")) ||
+    (has("no") && has("place", "somewhere") && has("stay", "sleep"));
+  const food =
+    has("food", "groceries", "kai") &&
+    (has(
+      "assistance",
+      "support",
+      "grant",
+      "grants",
+      "pay",
+      "afford",
+      "urgent",
+      "emergency",
+      "money",
+      "no",
+      "winz",
+      "msd",
+    ) ||
+      /\b(help|need|ran out of|run out of|not enough)\b/i.test(topic) ||
+      /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
+        topic,
+      ) ||
+      (keys.has("food") && keys.size === 1)) &&
+    !has(
+      "safety",
+      "poisoning",
+      "registration",
+      "business",
+      "licence",
+      "recall",
+      "hygiene",
+    ) &&
+    !foodBankRequest(topic);
+  const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
+  const urgent = [];
+  if (urgentHousing) urgent.push("emergency-housing");
+  if (food) urgent.push("food");
+
   // Keep an accessible contact alongside specialised Work and Income routes.
   const withContact = (...ids) => {
     if (
       !ids.some((id) =>
         [
           "power",
+          "food",
           "msd-school-uniforms",
           "dental-costs",
           "tangihanga-funeral-grant",
           "emergency-housing",
+          "tenancy-ending-notice",
         ].includes(id),
       )
     )
       return direct(...ids);
     const options = workAndIncomeOptions(has, topic);
-    return direct(...new Set([...ids, ...options]));
+    // Preserve urgent costs alongside an eviction, disconnection or grant.
+    // Never add unrelated help to emergency, safety or general results.
+    const needs =
+      powerDisconnection(has) && !ids.includes("power-disconnection")
+        ? [...urgent, "power-disconnection", "power"]
+        : urgent;
+    const extra = needs.filter((id) => !ids.includes(id));
+    const ordered =
+      ids[0] === "emergency-housing" || ids[0] === "power-disconnection"
+        ? [ids[0], ...extra, ...ids.slice(1)]
+        : [...extra, ...ids];
+    return direct(...new Set([...ordered, ...options]));
   };
   const priority = priorityRoute(topic, has, withContact, ask);
   if (priority) return priority;
@@ -367,56 +446,13 @@ export function find(topic) {
   );
   if (exact) return { fallback: false, guidance, routes: [route(exact)] };
 
-  // A single search can include both immediate needs.
-  const shelter =
-    has("stay", "sleep", "shelter", "accommodation", "housing") ||
-    (has("safe") && has("somewhere", "nowhere", "place"));
-  const urgentHousing =
-    has("homeless", "homelessness") ||
-    (shelter &&
-      has("emergency", "urgent", "tonight", "nowhere") &&
-      !has("repairs", "maintenance")) ||
-    (has("no") && has("place", "somewhere") && has("stay", "sleep"));
-  const food =
-    has("food", "groceries", "kai") &&
-    (has(
-      "assistance",
-      "support",
-      "grant",
-      "grants",
-      "pay",
-      "afford",
-      "urgent",
-      "emergency",
-      "money",
-      "no",
-      "winz",
-      "msd",
-    ) ||
-      /\b(help|need|ran out of|run out of|not enough)\b/i.test(topic) ||
-      /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
-        topic,
-      ) ||
-      (keys.has("food") && keys.size === 1)) &&
-    !has(
-      "safety",
-      "poisoning",
-      "registration",
-      "business",
-      "licence",
-      "recall",
-      "hygiene",
-    );
-  const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
-  const urgent = [];
-  if (urgentHousing) urgent.push("emergency-housing");
-  if (food) urgent.push("food");
   const stopped =
     (msd || has("benefit", "benefits")) &&
     has("stopped", "suspended", "cancelled", "cut");
   const review =
     (msd || has("benefit", "benefits", "grant")) &&
     (stopped ||
+      (msd && has("appeal")) ||
       has(
         "decision",
         "decisions",

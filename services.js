@@ -2,6 +2,13 @@
 // Keep rates, thresholds, contact details and dates at the source.
 export const specialistServices = [
   [
+    "wellington-food",
+    "Social Supermarket · Wellington City Mission",
+    "wellingtoncitymission.org.nz/what-we-do/social-supermarket/",
+    "food parcels Wellington region foodbank community food assistance",
+    "Check how to arrange a visit before travelling. Shopping is by appointment or referral. If you already have a support worker, ask about a referral. The agency referral form is for organisations.",
+  ],
+  [
     "power-disconnection",
     "Help before disconnection · Electricity Authority",
     "www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-finding-it-hard-to-pay-your-bill/",
@@ -41,7 +48,7 @@ export const specialistServices = [
     "Find an office · Māori Land Court",
     "www.xn--morilandcourt-wqb.govt.nz/en/contact-us/our-offices",
     "Rotorua Māori Land Court Waiariki office Maori land court contact",
-    "Choose your district on the court’s office list. For Rotorua, open Waiariki for phone and email details.",
+    "Choose the district that covers the requested area. Open the office listing for phone and email details.",
   ],
   [
     "maori-land-trust",
@@ -675,7 +682,7 @@ export const services = [
     "Whānau Ora · Te Puni Kōkiri",
     "www.tpk.govt.nz/en/a-matou-whakaarotau/whanau-ora/for-whanau",
     "kaiārahi navigator kaiarahi whānau support Māori services kaiwhina kaiwhakatere",
-    "Ask for a broad region, then open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation.",
+    "Use the town or region already given. Ask for a region only if it is missing. Open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation.",
   ],
   [
     "iwi",

@@ -12,12 +12,22 @@ const client = new Client({
 });
 const url = new URL(config.remotes[0].url);
 const transport = new StreamableHTTPClientTransport(url, {
-  fetch: (input, init) =>
-    fetch(input, {
+  fetch: async (input, init) => {
+    const response = await fetch(input, {
       ...init,
       signal: AbortSignal.timeout(15000),
       redirect: "error",
-    }),
+    });
+    if (process.env.EXPECTED_MCP_SHA) {
+      assert.equal(
+        response.headers.get("x-ask-aotearoa-revision"),
+        process.env.EXPECTED_MCP_SHA,
+        "The Worker is serving another commit",
+      );
+      assert.equal(response.headers.get("cache-control"), "no-store");
+    }
+    return response;
+  },
 });
 async function call(name, args) {
   const result = await client.callTool({ name, arguments: args });
@@ -84,6 +94,14 @@ try {
     "IRD accessible formats",
     "booking restricted driving test",
     "Ōamaru foodbank",
+    "food bank Wellington",
+    "MSD appeal no PDF",
+    "Whānau Ora Invercargill",
+    "IRD number for my newborn",
+    "no food and power disconnected",
+    "WINZ food help I cannot travel or use the phone",
+    "I have no money in the bank and need food",
+    "food parcels Porirua",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });
