@@ -1,5 +1,13 @@
 # Can someone find the right service?
 
+## Hosted checks, 15 December 2026
+
+We compared the 17,413 distinct agency URLs at [86fa81e](https://github.com/liam724/ask-aotearoa/commit/86fa81ee01c7a391c9d21fdb45e68b962d0089e2) with the [daily import](https://github.com/liam724/ask-aotearoa/actions/runs/49621840996). The sets matched. We also checked five pages per publisher, taking the first five unique URLs sorted by SHA-256 of `2026-12-15-sample:` plus the full URL. Of 135 pages, 125 opened on the first check. Five WorkSafe pages opened after raising the test client's header limit. Study with New Zealand rate-limited all five requests. A page opening does not establish that its advice is current or that a person can complete the task.
+
+In one hosted run, 14 of 26 optional sitemap rechecks returned live results and 12 returned dated results labelled unavailable. The Department of Conservation uses the dated directory only. These numbers describe a single run from one location. Use the [extended check](DISTRIBUTION.md#verify-a-release) for a fresh breakdown.
+
+We found wrong turns on power suppliers, business numbers, redundancy and childcare costs. The [regression tests](confidence.test.js) check these alongside safety, accessibility and ambiguous requests. The [publisher cases](evaluation/publishers.json) are selected examples with expected first links. The [support check](evaluation/support-check.js) compares the responses with the local files. Neither is an independent assessment of policy or eligibility.
+
 ## 0.6 candidate, 15 December 2026
 
 The [regression matrix](evaluation/matrix.js) contains **1,004 distinct synthetic questions**. It combines 604 council and regional queries, 160 service and access combinations, 40 sign-in queries, 100 Whānau Ora wordings and 100 questions about specific tasks. The questions use templates. A thousand variations do not represent a thousand people or a thousand different tasks.

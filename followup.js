@@ -488,6 +488,7 @@ export function followUp(t, has, direct) {
     has("reo") &&
     has(
       "learn",
+      "ako",
       "course",
       "courses",
       "classes",

@@ -2,6 +2,7 @@ import {
   priorityRoute,
   foodBankRequest,
   powerDisconnection,
+  rentSupport,
 } from "./priorities.js";
 import {
   sourceSearch,
@@ -435,23 +436,7 @@ function match(topic) {
       urgent.push("mymsd");
   }
 
-  if (
-    has("rent", "rental") &&
-    !has(
-      "bond",
-      "increase",
-      "refund",
-      "repairs",
-      "landlord",
-      "review",
-      "dispute",
-    ) &&
-    (has("arrears", "overdue") ||
-      /\b(?:struggling to|cannot|cant|can.t|unable to|need to|help to|help) (?:pay(?:ing)?|afford) (?:my |our |the )?rent\b/i.test(
-        topic,
-      ))
-  )
-    urgent.push("housing-costs");
+  if (rentSupport(topic,has)) urgent.push("housing-costs");
 
   if (
     urgent.length &&
@@ -523,6 +508,88 @@ function match(topic) {
   if (priority) return priority;
   const resolved = resolveTask(topic, has, direct, msd, urgent);
   if (resolved) return resolved;
+  // Keep all the costs in a short support query. Don't send a change,
+  // review or named payment back to the start of the application.
+  const careCosts =
+    !product &&
+    /\b(day ?care|child ?care|preschool|pre school)\b/i.test(topic) &&
+    (has(
+      "afford",
+      "cost",
+      "costs",
+      "pay",
+      "fees",
+      "fee",
+      "rent",
+      "nzsl",
+      "interpreter",
+      "deaf",
+    ) ||
+      /\bhelp (?:with|paying)\b/i.test(topic)) &&
+    !has(
+      "school",
+      "oscar",
+      "familyboost",
+      "ird",
+      "complaint",
+      "decision",
+      "review",
+      "appeal",
+      "declined",
+      "stopped",
+      "change",
+      "update",
+      "status",
+      "cancel",
+      "application",
+      "subsidy",
+      "overpayment",
+      "landlord",
+      "bond",
+      "dispute",
+    );
+  if (careCosts && urgent.length === 0) {
+    const result = direct(
+      "childcare",
+      ...(has("rent") ? ["housing-costs"] : []),
+      ...workAndIncomeOptions(has, topic),
+    );
+    result.guidance +=
+      " Use explore_nz_support for early-childcare and any other costs mentioned, such as rent. Use only the relevant broad categories.";
+    return result;
+  }
+  if (
+    !urgent.length &&
+    has("redundant", "redundancy") &&
+    !msdProduct &&
+    !has(
+      "tax",
+      "ird",
+      "kiwisaver",
+      "visa",
+      "insurance",
+      "benefit",
+      "appeal",
+      "review",
+    )
+  ) {
+    const employmentFirst =
+      has(
+        "rights",
+        "employer",
+        "process",
+        "unfair",
+        "notice",
+        "legal",
+        "compensation",
+        "dismissal",
+      ) || !has("redundant", "support", "help", "winz", "msd");
+    const ids = ["redundancy-support", "redundancy-process"];
+    return direct(
+      ...(employmentFirst ? ids.reverse() : ids),
+      ...workAndIncomeOptions(has, topic),
+    );
+  }
   if (
     assisted?.lead.url.endsWith("/apply") &&
     /\b(apply|applying|register)\b/i.test(topic) &&
@@ -755,7 +822,11 @@ function match(topic) {
         : direct(id, ...urgent, ...access);
     }
     if (urgent.length) {
-      const result = direct(...urgent, ...access);
+      const result = direct(
+        ...urgent,
+        ...(careCosts ? ["childcare"] : []),
+        ...access,
+      );
       if (msdProduct && !stopped)
         result.routes.push(...indexedResult(topic, product).routes);
       return result;

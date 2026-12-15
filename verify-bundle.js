@@ -7,6 +7,8 @@ import assert from "node:assert/strict";
 
 globalThis.fetch = (url, init) => worker.fetch(new Request(url, init));
 console.log("Testing the local bundle only.");
+process.env.VERIFY_ALL_SUPPORT = "1";
+delete process.env.VERIFY_LIVE_INDEXES;
 await import("./verify-hosted.js");
 
 // Exercise the hosted-only network branch against a local XML fixture.
