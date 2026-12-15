@@ -24,6 +24,8 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: sh build.sh
+      - name: Require the same version, directory and results on the public Worker
+        run: npm run verify:hosted
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

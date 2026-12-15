@@ -6,7 +6,7 @@ import { guides, services } from "./services.js";
 
 export function makeServer() {
   const server = new McpServer(
-    { name: "ask-aotearoa", version: "0.3.0" },
+    { name: "ask-aotearoa", version: "0.3.1" },
     {
       instructions:
         emergencyGuidance +

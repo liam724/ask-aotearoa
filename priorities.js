@@ -100,10 +100,19 @@ export function priorityRoute(topic, has, direct, ask) {
         has("intruder", "burglary") ||
         (harm && has("attacked", "harming", "hitting", "violence")))) ||
     (childConcern && mentions(/\bbeing (hurt|harmed|abused|beaten)\b/));
-  const danger = fire || medical || incident;
+  // A past event in another clause must not suppress a current emergency.
+  const currentDanger =
+    mentions(
+      /\b(cant breathe|cannot breathe|is not breathing|isnt breathing|is unconscious|is on fire|is being attacked|is breaking into|is in immediate danger)\b/,
+    ) &&
+    !mentions(
+      /\b(pretend|practice|drill|training|yesterday (?:they|he|she) said)\b/,
+    );
+  const danger = fire || medical || incident || currentDanger;
   if (
     danger &&
-    (!nonEmergency ||
+    (currentDanger ||
+      !nonEmergency ||
       (immediate && !has("not", "drill")) ||
       (medical && has("breathing") && !has("was", "were")))
   ) {
@@ -247,6 +256,8 @@ export function priorityRoute(topic, has, direct, ask) {
   )
     return direct("watercare", "power");
   if (has("foodbank", "foodbanks") || mentions(/\bfood (bank|parcel)\b/)) {
+    if (has("wellington", "porirua", "hutt", "kapiti"))
+      return direct("wellington-food", "food");
     if (has("oamaru", "waitaki")) return direct("oamaru-foodbank", "food");
     return ask(
       "Which town or district should I look in for a foodbank?",

@@ -4,17 +4,20 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-The [downloadable builds](https://github.com/liam724/ask-aotearoa/releases/latest) run independently of the hosted connector. The v0.3.0 files include 128 curated routes and 294 guides. The ZIP also includes the navigation skill. The Worker and public registry were last verified at v0.2.4. Keep the current Claude plugin installed. Its MCP connection uses the existing URL and will pick up hosted changes. The skill needs a separate plugin update. On 15 December 2026 `npm run verify:hosted` passed six times in a row with 73 curated routes, 367 destinations and 11 matching searches. The review cases below target v0.3.0. Do not publish its registry entry until the public Worker passes verification.
+**The hosted MCP is the release people use.** The Worker and public registry were verified at v0.2.4 on 15 December 2026. GitHub published v0.3.0 downloads separately. The candidate on main is v0.3.1. Both publication workflows now check the public Worker before publishing. A merged pull request alone does not update Cloudflare.
+
+The existing Claude plugin uses the same hosted URL and picks up server updates automatically. The optional skill ships separately with the plugin. No new plugin submission is needed to fix hosted search.
+
 
 | Route | Status | Next action |
 | --- | --- | --- |
-| Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Run it after any wording or directory change |
+| Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Optional after hosted verification |
 | Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working at v0.2.4. Redeployed 15 December 2026 and verified from outside Cloudflare with `npm run verify:hosted` | Confirm the Free plan in the dashboard. The deploy token cannot read billing |
 | Claude custom connector, any plan | Endpoint ready. Custom setup on Claude Free remains untested | Add it on a Free account and run the review cases |
 | Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) listed in Anthropic’s directory. Verified install and connection in Claude Code on 15 December 2026. | Check installation in ordinary Claude chat on Free, including mobile. Separate connector listing unconfirmed. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
 | Official MCP Registry | Published as `io.github.liam724/ask-aotearoa`. The public record showed version 0.2.4 as latest on 15 December 2026. The registry does no review | After a deploy, verify the hosted version before running the registry workflow |
-| Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
+| Mistral Vibe, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
 ## Verify a release
@@ -35,22 +38,15 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
-For v0.3.0, expect 422 destinations and 24 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
+For v0.3.1, expect 423 destinations and 30 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
 
 ## Deploy the endpoint
 
-The public copy was deployed with `npx wrangler deploy` to an account with no other Workers. The token used could not read billing, so the plan was not confirmed by API. Redeploy the same way after merging changes to the server or directory.
+Use an authorised Cloudflare session with Node 24 and a clean checkout of current main. After a history rewrite, clone again to avoid reintroducing old commits. Confirm Workers Free, the existing Worker `ask-aotearoa` on `ask-aotearoa-nz.workers.dev`, logging off and no private bindings. Keep a private record of the previous deployment for rollback. Stop if a newer service is already live. Keep deployment credentials out of GitHub, chat and logs.
 
-The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 270 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
+Run `npm ci --ignore-scripts` and `npm run verify:hosted`. If the live checks already pass, skip the deploy. Otherwise review the mismatch. For an older live version, run `npm run deploy:hosted` in that authorised session. It runs tests, checks there is an existing deployment, builds a preview locally, deploys and verifies the public endpoint. A failed final check does not undo the deploy. Wait for propagation and check again. If the service remains unhealthy, roll back to the previous deployment and verify it.
 
-Use a Cloudflare account on the Workers Free plan with no payment card. On Free, requests over the daily limit fail. They are never billed. For an update, confirm the existing Worker is `ask-aotearoa` on the `ask-aotearoa-nz.workers.dev` subdomain. Check the account and current deployment before replacing it. For a separate installation, choose an unused name.
-
-Either route works.
-
-* **Dashboard.** Workers & Pages → Create → Import a repository → choose `liam724/ask-aotearoa`. Keep the default deploy command `npx wrangler deploy`. Pushes to `main` then redeploy automatically.
-* **Your computer.** With Node 24, run `npm ci --ignore-scripts`, `npx wrangler login`, then `npx wrangler deploy`.
-
-The address is `https://ask-aotearoa.<your-subdomain>.workers.dev/mcp`. Choose a subdomain with no personal details in it.
+After success update the hosted status here and in the README. Publish the MCP Registry entry once for the verified version. Downloads are optional. A registry listing cannot deploy code. No links between the GitHub and Cloudflare accounts are required for this process.
 
 ## Verify the endpoint
 
@@ -58,7 +54,7 @@ Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
 2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 128 routes and 15 sections.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 129 routes and 15 sections.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -101,7 +97,7 @@ Source: [plugin submission](https://developers.openai.com/plugins/deploy/submiss
 
 | Assistant | Free route in New Zealand | Limit |
 | --- | --- | --- |
-| Mistral Le Chat | Connectors → Add connector → Custom MCP connector, paste the URL | Manual paste. No public store to submit to |
+| Mistral Vibe | Connectors → Add connector → Custom MCP connector, paste the URL | Manual paste. No public store to submit to |
 | Grok | grok.com/connectors → New connector → Custom | Sources disagree on whether Free accounts can add one. Test first |
 | Gemini app | Custom apps under Connected Apps | Reported as United States only. The developer programme is a waitlist |
 | Microsoft Copilot | None | Custom MCP needs Microsoft 365 Copilot or Copilot Studio, which are paid work products |
@@ -113,7 +109,7 @@ The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-serv
 
 Where there is no free native route, use the text guide. It is an attachment, not a plugin.
 
-## Listing text for v0.3.0 after hosted verification
+## Listing text for v0.3.1 after hosted verification
 
 **Name** Ask Aotearoa
 
@@ -121,7 +117,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 128 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 129 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 
@@ -139,7 +135,7 @@ Each expected result is the tool's actual output at commit `1fb4f64`.
 | IRD number for my child | `find_nz_service` | Govt.nz guide for a child's IRD number |
 | How do I get my rental bond back? | `find_nz_service` | Tenancy Services bond refund page. The step says to ask tenant or landlord |
 | Register my dog in Wellington | `find_nz_service` | Clarify new registration or renewal, then open the matching Wellington City Council page |
-| What can you help with? | `list_nz_services` | 128 routes and 15 Govt.nz sections |
+| What can you help with? | `list_nz_services` | 129 routes and 15 Govt.nz sections |
 
 | Prompt | Expected |
 | --- | --- |

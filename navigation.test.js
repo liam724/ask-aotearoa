@@ -131,3 +131,63 @@ for (const [topic, ids] of Object.entries({
       ids,
     );
   });
+
+for (const [topic, expected] of Object.entries({
+  "My child cannot breathe now after a fire yesterday": ["emergency"],
+  "There was a fire last week and the building is on fire again": ["emergency"],
+  "Yesterday my phone broke and now my child is not breathing": ["emergency"],
+  "My landlord evicted us tonight and my kids have no food": [
+    "emergency-housing",
+    "food",
+    "tenancy-ending-notice",
+  ],
+  "No food and my power has been disconnected": [
+    "power-disconnection",
+    "food",
+    "power",
+  ],
+  "What help can I get with tangihanga costs and food for my children": [
+    "food",
+    "tangihanga-funeral-grant",
+  ],
+  "I need help challenging an MSD decision but cannot use PDFs": ["msd-review"],
+  "MSD appeal no PDF": ["msd-review"],
+  "WINZ food help I cannot travel or use the phone": [
+    "food",
+    "access-msd-nzsl",
+  ],
+  "food bank Wellington": ["wellington-food", "food"],
+  "Wellington food bank and NZSL": [
+    "wellington-food",
+    "food",
+    "access-msd-nzsl",
+  ],
+  "WINZ appeal medical decision": ["msd-review-medical"],
+}))
+  test("Independent review · " + topic, () => {
+    const result = find(topic);
+    assert.deepEqual(
+      result.routes.map((r) => r.id),
+      expected,
+    );
+    assert.equal(result.question, undefined);
+  });
+
+for (const topic of [
+  "Whānau Ora Invercargill",
+  "Whanau Ora Murihiku",
+  "Whānau Ora Otago",
+])
+  test(topic, () => assert.equal(find(topic).routes[0].id, "tauraki"));
+for (const family of ["newborn", "baby", "daughter", "son", "tamariki"])
+  test("IRD for " + family, () =>
+    assert.match(
+      find("IRD number for my " + family).routes[0].id,
+      /get-an-ird-number-for-your-child$/,
+    ),
+  );
+test("Court office instructions do not assume Rotorua", () => {
+  const r = find("Māori Land Court office Auckland").routes[0];
+  assert.match(r.url, /our-offices/);
+  assert.doesNotMatch(r.step, /Rotorua/);
+});

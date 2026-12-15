@@ -1,11 +1,12 @@
 {
   "name": "ask-aotearoa",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "",
   "scripts": {
     "test": "node --test",
     "start": "node stdio.js",
     "check": "node check.js",
+    "deploy:hosted": "sh deploy-hosted.sh",
     "verify:hosted": "node verify-hosted.js"
   },
   "repository": {

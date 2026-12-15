@@ -84,6 +84,12 @@ try {
     "IRD accessible formats",
     "booking restricted driving test",
     "Ōamaru foodbank",
+    "food bank Wellington",
+    "MSD appeal no PDF",
+    "Whānau Ora Invercargill",
+    "IRD number for my newborn",
+    "no food and power disconnected",
+    "WINZ food help I cannot travel or use the phone",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });

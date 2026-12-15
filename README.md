@@ -4,7 +4,7 @@
 
 **Find the right New Zealand public service, the page you need and what to do next.** Ask in the AI chat you already use. You don’t need to know which agency, council or Māori service provider to start with.
 
-[**Open in Claude**](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) · [**Download the guide for other chats**](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt)
+[**Open in Claude**](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) · [**Connect your AI app**](#connect-once)
 
 Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s usual limits apply. This is a community project with no government or iwi endorsement.
 
@@ -16,11 +16,11 @@ Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s 
 
 ## Try it
 
-**In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. We verified installation and connection through Anthropic’s directory in Claude Code. If your app doesn’t show Install, use the guide or [add the connector](#connect-once) below.
+**In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. We verified installation and connection through Anthropic’s directory in Claude Code. If your app doesn’t show Install, [add the connector](#connect-once) below.
 
-**In ChatGPT, Gemini, Copilot, Claude or another chat that accepts files**, [download the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt). Read it directly or attach it to a chat with the **+** or paperclip button. The file is a snapshot. Download a fresh copy to get updates.
+**In other apps with remote MCP support**, [connect once](#connect-once). Your app will use the hosted directory whenever it looks up a service.
 
-Try asking this in a new chat with the plugin enabled or the guide attached.
+Try asking in a new chat.
 
 > Use Ask Aotearoa. I’m moving out of my flat. Where do I start to get my bond back? Show me the official link and the first step.
 
@@ -28,7 +28,7 @@ Try asking this in a new chat with the plugin enabled or the guide attached.
 
 ## What makes it useful?
 
-“I need help paying for food and I use NZSL.” The [v0.3.0 downloads](https://github.com/liam724/ask-aotearoa/releases/tag/v0.3.0) cover both parts. Open **How to apply** on [Work and Income’s food page](https://www.workandincome.govt.nz/eligibility/urgent-costs/food). For help without a voice call, use [Deaf Services by text or email, or NZ Relay](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment).
+“I need help paying for food and I use NZSL.” Here are both links in case your chat only gives you one. Open **How to apply** on [Work and Income’s food page](https://www.workandincome.govt.nz/eligibility/urgent-costs/food). For help without a voice call, use [Deaf Services by text or email, or NZ Relay](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment).
 
 “I need a police check” sounds simple. It can mean two different things. Ask Aotearoa prompts your assistant to check which one you mean.
 
@@ -48,14 +48,14 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 
 ## What to check
 
-The **v0.3.0 downloads** cover 128 selected services and 294 more Govt.nz guides across 15 topics. The **hosted Claude plugin and connector** last checked on 15 December 2026 still use v0.2.4 with 73 selected services and the same 294 guides. Use the downloads for the new contact options, decision reviews and local services until the hosted update is verified.
+The hosted service was last verified on 15 December 2026 at v0.2.4 with 73 selected services and 294 Govt.nz guides. It can miss contact options, including NZSL, and some local services. [Check deployment status](DISTRIBUTION.md#status) for changes that are still waiting to go live.
 
 We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save.
 
 ## Connect once
 
 <details>
-<summary><strong>Claude Free, Mistral Le Chat and other apps that support custom connectors</strong></summary>
+<summary><strong>Claude Free and other apps that support custom connectors</strong></summary>
 
 Copy this address.
 
@@ -64,10 +64,16 @@ https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp
 ```
 
 - **Claude** · Open **Customize → Connectors → Add custom connector**. Name it **Ask Aotearoa**, paste the address and choose no authentication. [Claude Free allows one custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
-- **Mistral Le Chat** · Open **Connectors → Add connector → Custom MCP connector** and paste the address.
 - **Other compatible apps** · Choose a remote MCP server using Streamable HTTP. No API key is needed.
 
 The connector sends short search topics to the hosted service. Skip this setup if you already installed the Claude plugin.
+
+</details>
+
+<details>
+<summary><strong>ChatGPT Free or another app without a supported connector</strong></summary>
+
+We haven’t verified a listing in ChatGPT. If your app accepts attachments, [use the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt) in one conversation. This is a snapshot. It won’t receive hosted updates.
 
 </details>
 
