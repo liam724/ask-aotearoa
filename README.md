@@ -8,13 +8,17 @@
 
 Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s usual limits apply. This is a community project with no government or iwi endorsement.
 
+> **In an emergency in New Zealand, [call 111 now](https://www.police.govt.nz/call-111).** Don’t wait for a chat reply. [111 TXT requires prior registration](https://www.police.govt.nz/faq/can-i-text-111).
+>
 > **Need help with food or somewhere to stay tonight?** Go straight to Work and Income for [food assistance](https://www.workandincome.govt.nz/eligibility/urgent-costs/food) or [emergency housing](https://www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html).
+
+**Want to go straight to a person?** Find [Work and Income text, email and NZ Relay options for Deaf people](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment), [language support](https://www.workandincome.govt.nz/about-work-and-income/contact-us/language-lines/index.html) or [a local Citizens Advice Bureau](https://www.cab.org.nz/find-a-cab).
 
 ## Try it
 
 **In Claude**, open [Ask Aotearoa](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory), sign in and choose **Install** if it appears. We verified installation and connection through Anthropic’s directory in Claude Code. If your app doesn’t show Install, use the guide or [add the connector](#connect-once) below.
 
-**In ChatGPT, Gemini, Copilot, Claude or another chat that accepts files**, [download the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt). Start a chat and attach the file with the **+** or paperclip button. It works in that conversation. No installation needed.
+**In ChatGPT, Gemini, Copilot, Claude or another chat that accepts files**, [download the text guide](https://github.com/liam724/ask-aotearoa/releases/latest/download/Ask-Aotearoa.txt). Read it directly or attach it to a chat with the **+** or paperclip button. The file is a snapshot. Download a fresh copy to get updates.
 
 Try asking this in a new chat with the plugin enabled or the guide attached.
 
@@ -23,6 +27,8 @@ Try asking this in a new chat with the plugin enabled or the guide attached.
 **Keep personal details out of chat.** A service name and, for local services, a town or region are enough. Leave out names, addresses, ID numbers, documents and whakapapa. [How privacy works](PRIVACY.md)
 
 ## What makes it useful?
+
+“I need help paying for food and I use NZSL.” The [v0.3.0 downloads](https://github.com/liam724/ask-aotearoa/releases/tag/v0.3.0) cover both parts. Open **How to apply** on [Work and Income’s food page](https://www.workandincome.govt.nz/eligibility/urgent-costs/food). For help without a voice call, use [Deaf Services by text or email, or NZ Relay](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment).
 
 “I need a police check” sounds simple. It can mean two different things. Ask Aotearoa prompts your assistant to check which one you mean.
 
@@ -42,7 +48,9 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 
 ## What to check
 
-Ask Aotearoa covers **73 selected services and 294 more Govt.nz guides** across 15 topics. The hosted plugin and the [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) have the same coverage, including food assistance, emergency housing, myIR login help and Wellington dog renewals. The hosted version was last checked against the download on 15 December 2026.
+The **v0.3.0 downloads** cover 128 selected services and 294 more Govt.nz guides across 15 topics. The **hosted Claude plugin and connector** last checked on 15 December 2026 still use v0.2.4 with 73 selected services and the same 294 guides. Use the downloads for the new contact options, decision reviews and local services until the hosted update is verified.
+
+We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save. You can [try two fictional tasks](USABILITY.md) and tell us where you got stuck.
 
 The directory is a starting point. It can miss services or return an outdated link. Ask your assistant to open the source if it can browse. Check current fees, deadlines and eligibility with the organisation. Ask Aotearoa can’t see your records, decide what you qualify for or submit a form.
 
@@ -95,4 +103,4 @@ Our ambition is to make New Zealand the easiest country in the world to navigate
 
 We welcome corrections from service providers, iwi, hapū and speakers of te reo Māori. The Māori content has yet to receive an independent community review.
 
-[How to contribute](CONTRIBUTING.md) · [How we check links and releases](DISTRIBUTION.md) · [Privacy](PRIVACY.md) · [MIT licence](LICENSE)
+[Report a security concern privately](SECURITY.md) · [How to contribute](CONTRIBUTING.md) · [How we check links and releases](DISTRIBUTION.md) · [Privacy](PRIVACY.md) · [MIT licence](LICENSE)

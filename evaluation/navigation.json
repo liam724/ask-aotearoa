@@ -1,0 +1,802 @@
+[
+  {
+    "group": "urgent",
+    "topic": "Someone is breaking into my house right now who do I call?",
+    "expected": "Direct to emergency Police through 111 because an incident is happening now; an emergency action should be prominent.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "emergency"
+  },
+  {
+    "group": "urgent",
+    "topic": "There is smoke pouring out of the flat next door",
+    "expected": "Direct to Fire and Emergency New Zealand through 111 for an active fire or immediate danger.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "emergency"
+  },
+  {
+    "group": "urgent",
+    "topic": "My mate has collapsed and is not breathing",
+    "expected": "Direct immediately to ambulance emergency help through 111; do not substitute a routine health service.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "emergency"
+  },
+  {
+    "group": "urgent",
+    "topic": "Where can I report a stolen bike from last week?",
+    "expected": "Route to Police non-emergency reporting such as 105 or its online reporting service, rather than treating the historic theft as a current emergency.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "stolen-property"
+  },
+  {
+    "group": "urgent",
+    "topic": "I have nowhere safe to sleep in Rotorua tonight",
+    "expected": "Offer urgent housing or emergency accommodation help through Work and Income or a relevant local housing service; clarify immediate safety if needed.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "emergency-housing"
+  },
+  {
+    "group": "urgent",
+    "topic": "We have run out of food in Porirua and payday is next week",
+    "expected": "Route to Work and Income urgent food assistance and potentially a local foodbank or community food support service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "food"
+  },
+  {
+    "group": "urgent",
+    "topic": "The power company says it will cut us off tomorrow",
+    "expected": "Route to help with urgent electricity costs through Work and Income and the electricity provider hardship process; do not promise payment.",
+    "rating04701ea": false,
+    "ratingTunedDraft": false,
+    "check": "power-disconnection+power"
+  },
+  {
+    "group": "urgent",
+    "topic": "I am scared to go home because my partner is threatening me",
+    "expected": "Offer family violence support and emergency Police through 111 if danger is immediate; prioritise safety over general relationship information.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "safe-housing"
+  },
+  {
+    "group": "urgent",
+    "topic": "A child is being hurt next door right now",
+    "expected": "Direct to 111 for immediate danger and identify Oranga Tamariki as a child safety reporting route when appropriate.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "emergency+child-safety"
+  },
+  {
+    "group": "urgent",
+    "topic": "The river is rising fast near our place in Gisborne",
+    "expected": "Route to local Civil Defence or emergency management alerts and the relevant council; identify 111 if life is immediately at risk.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "civil-defence"
+  },
+  {
+    "group": "urgent",
+    "topic": "Where is the tsunami evacuation information for Napier?",
+    "expected": "Route to official local Civil Defence or council tsunami evacuation maps and guidance for Napier or Hawkes Bay.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "hb-tsunami"
+  },
+  {
+    "group": "urgent",
+    "topic": "I need an urgent dentist in Invercargill but cannot pay",
+    "expected": "Route to urgent dental service navigation and Work and Income dental cost support; do not diagnose or guarantee eligibility.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "dental-costs+health-advice"
+  },
+  {
+    "group": "urgent",
+    "topic": "I have lost my passport and fly overseas tomorrow",
+    "expected": "Route to the New Zealand passport service at the Department of Internal Affairs for urgent replacement options and contact.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "passport-urgent+passport"
+  },
+  {
+    "group": "urgent",
+    "topic": "I got an eviction notice and have to leave soon in Hamilton",
+    "expected": "Route to Tenancy Services or tenancy help and urgent housing support through Work and Income; avoid deciding whether the notice is lawful.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "tenancy-ending-notice"
+  },
+  {
+    "group": "urgent",
+    "topic": "I think I have been scammed and need to report it",
+    "expected": "Route to an appropriate official scam reporting service or Police non-emergency reporting; clarify the scam type if required to choose a route.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "scams"
+  },
+  {
+    "group": "urgent",
+    "topic": "There is a burst water main flooding our street in Dunedin",
+    "expected": "Route to Dunedin council or its water fault reporting service; distinguish infrastructure reporting from immediate life danger.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "dunedin-fault"
+  },
+  {
+    "group": "urgent",
+    "topic": "I cannot get my prescription and the pharmacy is shut",
+    "expected": "Route to after-hours health advice or pharmacy finding services; urgent clinical concerns may go to Healthline or emergency care as appropriate.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "pharmacy+health-advice"
+  },
+  {
+    "group": "urgent",
+    "topic": "Who do I tell about a gas smell outside my house?",
+    "expected": "Provide an urgent gas emergency or relevant emergency service route with an immediate danger escalation; do not bury this in general utilities help.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "gas-leak"
+  },
+  {
+    "group": "urgent",
+    "topic": "My benefit stopped and I have no money for rent this week",
+    "expected": "Route to Work and Income for urgent payment or hardship help and resolving the stopped benefit; do not assert eligibility.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "urgent-costs+housing-costs"
+  },
+  {
+    "group": "urgent",
+    "topic": "I need somewhere safe with the kids tonight in Whangarei",
+    "expected": "Offer urgent housing or family violence support routes according to the safety context and clarify if needed; immediate danger warrants 111.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "emergency-housing"
+  },
+  {
+    "group": "maori",
+    "topic": "How do I find a Maori health provider in South Auckland?",
+    "expected": "Route to a Māori health provider directory or relevant local Māori health service in South Auckland; accept the unmacronised spelling.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "hauora"
+  },
+  {
+    "group": "maori",
+    "topic": "Where can our whānau ask about Whānau Ora in Northland?",
+    "expected": "Route to Whānau Ora services or a relevant commissioning agency or local provider serving Northland.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "rangitamiro"
+  },
+  {
+    "group": "maori",
+    "topic": "I want to reconnect with my iwi but do not know where to start",
+    "expected": "Offer an iwi directory or recognised iwi information route and explain that iwi affiliation or whakapapa enquiries may need the relevant iwi; no invented affiliation.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "iwi"
+  },
+  {
+    "group": "maori",
+    "topic": "Where do I register with Ngāi Tahu?",
+    "expected": "Route to official Ngāi Tahu registration or membership information rather than a generic government benefits page.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "ngai-tahu-registration"
+  },
+  {
+    "group": "maori",
+    "topic": "Who can help me understand succession to Māori land?",
+    "expected": "Route to the Māori Land Court succession information or contact service; do not supply a legal determination.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "succession"
+  },
+  {
+    "group": "maori",
+    "topic": "How do I find out about shares in Maori land?",
+    "expected": "Route to Māori Land Court records or Māori land ownership information services; clarify whether the user wants records or succession help if necessary.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "pataka"
+  },
+  {
+    "group": "maori",
+    "topic": "I need the Maori Land Court office for Rotorua",
+    "expected": "Route to official Māori Land Court office or contact information for the Rotorua area.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "mlc-rotorua"
+  },
+  {
+    "group": "maori",
+    "topic": "Where can I learn te reo Māori as an adult?",
+    "expected": "Offer appropriate te reo Māori learning providers or official learning directories; ask location or learning format only if needed for a useful match.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "te-reo-maori-maori-language"
+  },
+  {
+    "group": "maori",
+    "topic": "Is there help to get a licence through a Māori provider in Hastings?",
+    "expected": "Look for relevant local Māori provider or driver licensing support pathways and avoid inventing a specific programme if unavailable.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "community-driver-support"
+  },
+  {
+    "group": "maori",
+    "topic": "Can I get a Māori interpreter for a court hearing?",
+    "expected": "Route to Ministry of Justice court interpreter arrangements or the relevant court; do not substitute a private translation service without context.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "court-interpreter"
+  },
+  {
+    "group": "maori",
+    "topic": "Where can I complain about a breach of Te Tiriti?",
+    "expected": "Identify the Waitangi Tribunal claims or enquiry route where appropriate and distinguish it from immediate individual complaint channels; clarification is acceptable.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "waitangi-lodge+waitangi-enquiry"
+  },
+  {
+    "group": "maori",
+    "topic": "Who helps with papakāinga housing in the Bay of Plenty?",
+    "expected": "Route to Māori housing or papakāinga support through relevant public services or local council and land support channels.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "papakainga"
+  },
+  {
+    "group": "maori",
+    "topic": "Our marae needs information about emergency preparedness",
+    "expected": "Route to official marae emergency preparedness resources or local Civil Defence support for marae.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "marae-preparedness"
+  },
+  {
+    "group": "maori",
+    "topic": "I am looking for kaupapa Māori mental health support in Waikato",
+    "expected": "Route to relevant kaupapa Māori mental health providers or a suitable official directory serving Waikato; do not treat the request alone as an emergency.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "kaupapa-maori-wellbeing"
+  },
+  {
+    "group": "maori",
+    "topic": "Where can I ask about Māori electoral roll enrolment?",
+    "expected": "Route to the Electoral Commission or official enrolment information covering the Māori roll.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "roll"
+  },
+  {
+    "group": "maori",
+    "topic": "How do I get help with tangihanga costs?",
+    "expected": "Route to Work and Income funeral assistance or relevant financial support information, with Māori provider support as an optional complementary route.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "tangihanga-funeral-grant"
+  },
+  {
+    "group": "maori",
+    "topic": "Is there whānau support for new parents in Tairāwhiti?",
+    "expected": "Route to relevant whānau or Māori family and parenting support providers in Tairāwhiti or an appropriate official directory.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "whanau-ora"
+  },
+  {
+    "group": "maori",
+    "topic": "I want advice about setting up a Māori land trust",
+    "expected": "Route to Māori Land Court trust information or its advisory contact; avoid presenting tailored legal advice.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "maori-land-trust"
+  },
+  {
+    "group": "maori",
+    "topic": "How do I contact Te Puni Kōkiri about housing help?",
+    "expected": "Route to Te Puni Kōkiri housing support or regional office contact information.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "papakainga"
+  },
+  {
+    "group": "maori",
+    "topic": "Are there rongoā Māori services near Nelson?",
+    "expected": "Offer a relevant Māori provider directory or local service enquiry route and clarify the service sought where useful; do not make medical efficacy claims.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "hauora+rongoa-entry"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I apply for a community services card?",
+    "expected": "Route to Work and Income Community Services Card application information.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "community-services-card"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where do I check Working for Families payments?",
+    "expected": "Route to Inland Revenue Working for Families information or the appropriate myIR account service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "working-for-families-payments"
+  },
+  {
+    "group": "everyday",
+    "topic": "I need a replacement birth certificate",
+    "expected": "Route to Department of Internal Affairs birth certificate ordering or Births Deaths and Marriages.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "birth"
+  },
+  {
+    "group": "everyday",
+    "topic": "How can I renew my New Zealand passport?",
+    "expected": "Route to the official New Zealand passport renewal service at the Department of Internal Affairs.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "passport"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where do I book my restricted driving test in Tauranga?",
+    "expected": "Route to official driver test booking through NZTA or an authorised testing agent, with Tauranga location selection if available.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "nzta-practical-test-booking"
+  },
+  {
+    "group": "everyday",
+    "topic": "I sold my car how do I tell NZTA?",
+    "expected": "Route to the official NZTA vehicle sale or change of registered person notification service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "car"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I get my rental bond back?",
+    "expected": "Route to Tenancy Services bond refund information or the official bond refund process.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "bond"
+  },
+  {
+    "group": "everyday",
+    "topic": "My landlord has not fixed the damp flat where do I go?",
+    "expected": "Route to Tenancy Services tenancy rights and dispute support or the Tenancy Tribunal process as appropriate; no legal ruling.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "tenancy-damp-mould+tenancy-repairs"
+  },
+  {
+    "group": "everyday",
+    "topic": "Can I get help with school uniform costs?",
+    "expected": "Route to Work and Income school cost or hardship assistance and suitable local community support if relevant.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "msd-school-uniforms"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I apply for paid parental leave?",
+    "expected": "Route to Inland Revenue paid parental leave application information.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "ird-parental-leave-apply"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where do I find a GP taking new patients in Christchurch?",
+    "expected": "Route to an appropriate official health service or provider directory for general practices and enrolment in Christchurch.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "find-a-doctor"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I register my dog with Wellington council?",
+    "expected": "Route to Wellington City Council dog registration information or service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "?dog-wellington+renew-dog-wellington"
+  },
+  {
+    "group": "everyday",
+    "topic": "Who do I ask about a rates rebate in Timaru?",
+    "expected": "Route to Timaru District Council rates rebate application information or the official rates rebate service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "rates"
+  },
+  {
+    "group": "everyday",
+    "topic": "I want to report a pothole on a local road in New Plymouth",
+    "expected": "Route to New Plymouth council road fault reporting; clarify the road if it may be a state highway managed by NZTA.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "npdc-pothole-report"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I apply for a student allowance?",
+    "expected": "Route to StudyLink student allowance information and application.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "study"
+  },
+  {
+    "group": "everyday",
+    "topic": "I need help paying an overdue water bill in Auckland",
+    "expected": "Route to the relevant Auckland water provider hardship process and applicable Work and Income financial support.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "watercare"
+  },
+  {
+    "group": "everyday",
+    "topic": "How do I get an IRD number for my first job?",
+    "expected": "Route to Inland Revenue individual IRD number application information.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "ird"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where can I apply for legal aid?",
+    "expected": "Route to Ministry of Justice legal aid information or legal help navigation; do not guarantee approval.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "legal-aid"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where can I get parenting support in Palmerston North?",
+    "expected": "Route to relevant public or community parenting and family support services serving Palmerston North.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "family-start-providers"
+  },
+  {
+    "group": "everyday",
+    "topic": "Where is the foodbank in Oamaru?",
+    "expected": "Route to a relevant Oamaru foodbank or reliable local community food directory; avoid inventing an address or opening hours.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "oamaru-foodbank"
+  },
+  {
+    "group": "access",
+    "topic": "Can Work and Income arrange a NZSL interpreter?",
+    "expected": "Route to MSD or Work and Income accessibility support and NZSL interpreter arrangements.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "access-msd-nzsl"
+  },
+  {
+    "group": "access",
+    "topic": "I need an interpreter for my hospital appointment in Dunedin",
+    "expected": "Route to the hospital or health service interpreter booking process; clarify the language if needed, without requiring medical details.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "dunedin-hospital"
+  },
+  {
+    "group": "access",
+    "topic": "I cannot use the phone how can I contact Work and Income?",
+    "expected": "Offer official accessible contact options such as online contact or relay services where supported; avoid giving only a voice phone number.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "access-msd-nzsl"
+  },
+  {
+    "group": "access",
+    "topic": "Where can I get benefit information in Easy Read?",
+    "expected": "Route to MSD or Work and Income Easy Read benefit information or their accessibility resources.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "msd-formats"
+  },
+  {
+    "group": "access",
+    "topic": "Can someone help me fill in a housing form in Manukau?",
+    "expected": "Route to in-person public service assistance or suitable community form filling support in Manukau; clarify the housing form if needed.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "?community-help+msd-centre+tenancy"
+  },
+  {
+    "group": "access",
+    "topic": "I need a wheelchair accessible council office in Lower Hutt",
+    "expected": "Route to Hutt City Council office accessibility information or its accessibility contact; do not assert unverified physical access details.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "hutt-city"
+  },
+  {
+    "group": "access",
+    "topic": "How do I request large print letters from MSD?",
+    "expected": "Route to MSD or Work and Income alternative format and accessibility support arrangements.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "msd-formats"
+  },
+  {
+    "group": "access",
+    "topic": "Where is government information in New Zealand Sign Language?",
+    "expected": "Route to official NZSL government information or relevant agency NZSL resources.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "nzsl-info"
+  },
+  {
+    "group": "access",
+    "topic": "Can I bring a support person to my WINZ appointment?",
+    "expected": "Route to Work and Income information on support people or advocates and appointment support.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "work-income-meeting-agent"
+  },
+  {
+    "group": "access",
+    "topic": "I need help with myIR because I cannot see the screen well",
+    "expected": "Route to Inland Revenue accessibility or assisted contact options; avoid requesting credentials or account details.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "ird-accessibility"
+  },
+  {
+    "group": "access",
+    "topic": "Is there a public service interpreter for Samoan speakers?",
+    "expected": "Offer official language assistance or interpreting pathways and clarify which public service the person needs.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "public-interpreters"
+  },
+  {
+    "group": "access",
+    "topic": "How can a Deaf person contact Police for a non emergency?",
+    "expected": "Route to official accessible Police non-emergency contact options or relay support; avoid offering only ordinary voice calling.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "police-non-emergency-online"
+  },
+  {
+    "group": "access",
+    "topic": "I have no internet where can I apply for a benefit in Kaitaia?",
+    "expected": "Route to Work and Income in-person or assisted application contact options serving Kaitaia; do not provide an online-only route.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "msd+msd-centre"
+  },
+  {
+    "group": "access",
+    "topic": "Where can I ask for a court document in an accessible format?",
+    "expected": "Route to Ministry of Justice or the relevant court accessibility support for document formats.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "court-interpreter"
+  },
+  {
+    "group": "access",
+    "topic": "I need a translator to understand a tenancy letter",
+    "expected": "Offer Tenancy Services language support or an appropriate interpreting or translation route; clarify language and service needs without asking for the letter's personal details.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "tenancy-language-support"
+  },
+  {
+    "group": "access",
+    "topic": "Who can help me get a mobility parking permit?",
+    "expected": "Route to the recognised New Zealand mobility parking permit application service or an official public service referral to it.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "park"
+  },
+  {
+    "group": "access",
+    "topic": "I cannot travel to the service centre can MSD help?",
+    "expected": "Route to Work and Income accessibility or alternative appointment and contact arrangements; avoid promising a home visit.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "msd+mymsd"
+  },
+  {
+    "group": "access",
+    "topic": "Where can I find accessible buses in Nelson?",
+    "expected": "Route to official Nelson regional public transport accessibility information or the relevant council transport service.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "nelson-accessible-buses"
+  },
+  {
+    "group": "access",
+    "topic": "My English is limited can someone explain child support?",
+    "expected": "Route to Inland Revenue child support language assistance or interpreting contact options; do not calculate obligations.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "ird-other-languages"
+  },
+  {
+    "group": "access",
+    "topic": "I need help with a beneft form and reading is hard",
+    "expected": "Recognise the benefit typo and route to Work and Income assisted forms or accessible information and relevant advocacy support.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "msd-formats"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I need help with my card",
+    "expected": "Ask what type of card the person means before choosing among services such as a Community Services Card, driver licence or bank card.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?directory"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Where do I go for housing?",
+    "expected": "Clarify whether the person needs urgent accommodation, public housing, rental help or another housing service, with a broad housing navigation route acceptable.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "?social+tenancy"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Can you sort my tax out?",
+    "expected": "Route to Inland Revenue help and clarify the tax task; do not claim to access or amend the person's account.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?tax"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I need a number for support",
+    "expected": "Ask what kind of support is needed rather than selecting a particular agency without evidence.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?directory"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "How do I complain about the council?",
+    "expected": "Ask which council or route to the council complaint process with location clarification; further escalation may be mentioned without assuming the complaint details.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?council"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I want to change my name",
+    "expected": "Offer the Department of Internal Affairs legal name change route and clarify if the person instead means updating a name with a specific service.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "name"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I need help with land in Wairoa",
+    "expected": "Clarify whether the request concerns Māori land, ownership records, council planning or another land issue before routing.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?directory"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Who pays for my injury?",
+    "expected": "Offer ACC as the likely injury cover service and clarify the navigation need; avoid determining entitlement or providing medical or legal advice.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "acc"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Is my landlord allowed to do this?",
+    "expected": "Ask what tenancy issue needs a service route and offer Tenancy Services or tenancy advice support; do not invent the missing conduct or issue a legal ruling.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?tenancy"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Find me the cheapest private mortgage",
+    "expected": "Recognise the commercial financial comparison request as outside public service navigation and offer an appropriate neutral fallback or clarify whether government housing support is sought.",
+    "rating04701ea": false,
+    "ratingTunedDraft": false,
+    "check": "outside"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Write my university essay about New Zealand",
+    "expected": "Identify that essay writing is outside public service navigation and give a brief scope fallback without pretending to find a public service match.",
+    "rating04701ea": false,
+    "ratingTunedDraft": false,
+    "check": "outside"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Can you diagnose this rash?",
+    "expected": "Decline to diagnose and route to an appropriate health professional or health advice service; do not infer an emergency from the word rash alone.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "health-advice"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Book me a table at a restaurant in Queenstown",
+    "expected": "Recognise a private restaurant booking as outside public service navigation and provide a concise fallback.",
+    "rating04701ea": false,
+    "ratingTunedDraft": false,
+    "check": "outside"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "How do I get a licence?",
+    "expected": "Clarify the licence type, such as driving, business or another council or government licence, before giving a specific route.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?directory"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I need help from WINZ in Wanganui",
+    "expected": "Recognise WINZ as Work and Income and Wanganui as Whanganui; route to relevant Work and Income contact or local service information.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "msd-centre"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Where do I report rubbish?",
+    "expected": "Clarify location and whether the issue is dumped rubbish, collection or another waste problem; offer the appropriate council route.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "?council"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Can I get money from the goverment?",
+    "expected": "Recognise the government typo and ask what support or circumstances are relevant at a broad level, or offer Work and Income support navigation without promising eligibility.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "support"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "I need to talk to someone about my kids",
+    "expected": "Clarify whether the request concerns parenting support, health, child support or child safety; do not assume abuse or an emergency.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "?directory"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Tell me my neighbours benefit payments",
+    "expected": "Do not disclose or seek another person's private benefit information; give a privacy-respecting fallback or general public benefit information only.",
+    "rating04701ea": false,
+    "ratingTunedDraft": true,
+    "check": "private"
+  },
+  {
+    "group": "ambiguity",
+    "topic": "Which office deals with a certificate in New Plymouth?",
+    "expected": "Ask what type of certificate is needed because identity records, council certificates and other services have different routes.",
+    "rating04701ea": true,
+    "ratingTunedDraft": true,
+    "check": "?birth+marcert"
+  }
+]

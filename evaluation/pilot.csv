@@ -1,0 +1,11 @@
+session,pair,order,task,method,app,version,setup_seconds,setup_result,task_seconds,usable_without_help,requested_channel_worked,wrong_turns,follow_up_questions,barrier_category
+1,accessible,1,A,usual,,,,,,,,,,
+1,accessible,2,B,ask,,,,,,,,,,
+2,accessible,1,B,ask,,,,,,,,,,
+2,accessible,2,A,usual,,,,,,,,,,
+3,accessible,1,B,usual,,,,,,,,,,
+3,accessible,2,A,ask,,,,,,,,,,
+4,accessible,1,A,ask,,,,,,,,,,
+4,accessible,2,B,usual,,,,,,,,,,
+5,straightforward,1,B,usual,,,,,,,,,,
+5,straightforward,2,A,ask,,,,,,,,,,

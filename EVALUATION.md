@@ -1,8 +1,8 @@
 # Can someone find the right service?
 
-On 15 December 2026 the hosted v0.2.4 server returned the intended first route or clarification in 34 of 40 selected examples. The proposed access changes pass all 40. These are regression checks. They do not measure how many New Zealanders can complete a task.
+On 15 December 2026 the hosted v0.2.4 server returned the intended first route or clarification in 34 of 40 selected examples. The v0.3.0 matcher passes all 40. These are regression checks. They do not measure how many New Zealanders can complete a task.
 
-| Group | Hosted v0.2.4 | Proposed changes |
+| Group | Hosted v0.2.4 | Local v0.3.0 |
 | --- | ---: | ---: |
 | Urgent support | 7 / 8 | 8 / 8 |
 | Māori services | 8 / 8 | 8 / 8 |
@@ -25,7 +25,7 @@ On 15 December 2026 the hosted v0.2.4 server returned the intended first route o
 
 The [40 synthetic questions](evaluation.test.js) were set before the first change. For each, the hosted response matched the local v0.2.4 result. The checks require the intended lead destination, a second destination where specified, and a question only where needed. An unsupported flight booking should fall back. Other possible answers are not graded by this score.
 
-Run `node --test evaluation.test.js` in the proposed checkout. To reproduce the baseline with Git and Node 24, run these commands at the repository root. The last command should report the six original misses.
+Run `node --test evaluation.test.js` on v0.3.0. To reproduce the baseline with Git and Node 24, run these commands at the repository root. The last command should report the six original misses.
 
 ```sh
 baseline=$(mktemp -d)
@@ -36,7 +36,32 @@ node --test "$baseline/evaluation.test.js"
 
 Run `npm test` for additional checks, including irrelevant alternatives, combined requests, privacy restrictions and both MCP transports. Run `npm run verify:hosted` after the matching release reaches the public Worker.
 
+## Another 100 questions
+
+An AI reviewer wrote [100 fictional questions and expected actions](evaluation/navigation.json) without seeing the code or existing examples. The first run used the [earlier access draft](https://github.com/liam724/ask-aotearoa/tree/04701ea). We used its mistakes to improve the matcher and add sources. The same reviewer then scored paired replies with version labels hidden and order varied. It saw the question, expected action, clarifying question, fallback guidance and route names and steps. It did not open the links, use a consumer chat app or time anyone.
+
+| Topic | Earlier draft | After tuning |
+| --- | ---: | ---: |
+| Urgent | 4/20 | 19/20 |
+| Māori services | 9/20 | 20/20 |
+| Everyday | 13/20 | 20/20 |
+| Access barriers | 6/20 | 20/20 |
+| Ambiguity and scope | 6/20 | 17/20 |
+| Total | 38/100 | 96/100 |
+
+These are development results on examples used for tuning. They cannot predict performance on new questions. Some acceptable routes still need a local check. For example, finding a driver mentoring programme does not confirm a kaupapa Māori provider is available in Hastings.
+
+The earlier draft missed urgent situations including a fire and a break-in. The tuned draft still omitted contacting the electricity supplier about disconnection and suggested a government search for a private mortgage comparison, essay writing and a restaurant booking. We fixed those four cases and added regression checks. We did not rescore the revised answers as fresh evidence. Emergency keyword matching can still miss or misunderstand a situation. Never wait for this tool in an emergency.
+
+Run `node --test navigation.test.js` to check current behaviour. The fixture keeps the original two ratings alongside the new expected routes. A question mark requires clarification and a plus sign requires an additional route. Tests check destinations, scope and selected warnings. Read the actual pages and use new questions before reporting further progress.
+
+## Does the optional skill help?
+
+Two AI runs answered the same six fictional requests with the earlier local tool results and browsing disabled. Both found suitable services for an employer check, a Whānau Ora navigator, food assistance with NZSL, a used car, a review without a PDF and emergency housing plus food. Only the run with the skill explicitly disclosed the lack of live page checks on all six. We kept the skill as an optional guide. This small comparison does not establish a time saving or measure the skill in Claude.
+
 ## What still needs a person
+
+Use the [pilot instructions and score sheet](USABILITY.md) to compare the usual method with Ask Aotearoa. Count installation failures and cases where a person reached a page but could not use it.
 
 Use new examples before further tuning. Try the ordinary free chat app on a small screen, with VoiceOver or TalkBack, and with browsing off. Ask for a food grant in NZSL, then ask how to contact the agency without a voice call. Check that both the food page and the accessible contact route survive. Look for descriptive link names, one useful action at a time and an honest statement when a page could not be checked.
 

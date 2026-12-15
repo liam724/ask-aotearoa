@@ -4,7 +4,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-The [downloadable builds](https://github.com/liam724/ask-aotearoa/releases/latest) run independently of the hosted connector. The Worker reports v0.2.4, the same as the downloads. On 15 December 2026 `npm run verify:hosted` passed six times in a row with 73 curated routes, 367 destinations and 11 matching searches. The review cases below target v0.2.4.
+The [downloadable builds](https://github.com/liam724/ask-aotearoa/releases/latest) run independently of the hosted connector. The v0.3.0 files include 128 curated routes and 294 guides. The ZIP also includes the navigation skill. The Worker and public registry were last verified at v0.2.4. Keep the current Claude plugin installed. Its MCP connection uses the existing URL and will pick up hosted changes. The skill needs a separate plugin update. On 15 December 2026 `npm run verify:hosted` passed six times in a row with 73 curated routes, 367 destinations and 11 matching searches. The review cases below target v0.3.0. Do not publish its registry entry until the public Worker passes verification.
 
 | Route | Status | Next action |
 | --- | --- | --- |
@@ -23,6 +23,9 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 
 | Public topic | Expected result |
 | --- | --- |
+| WINZ food grant in NZSL | Food assistance and Deaf Services together |
+| Māori Land Court trust | Set up a trust or incorporation |
+| power disconnection notice | Contact your supplier using Electricity Authority guidance, then check Work and Income support |
 | urgent food assistance | Work and Income food support |
 | nowhere to stay tonight | Work and Income emergency housing |
 | Whānau Ora Ōtautahi | Te Tauraki |
@@ -32,11 +35,13 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
+For v0.3.0, expect 422 destinations and 24 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
+
 ## Deploy the endpoint
 
 The public copy was deployed with `npx wrangler deploy` to an account with no other Workers. The token used could not read billing, so the plan was not confirmed by API. Redeploy the same way after merging changes to the server or directory.
 
-The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 260 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
+The Worker is stateless and needs no bindings, secrets, database or paid feature. The bundle is about 270 KB gzipped. `wrangler.jsonc` turns off Workers Logs, preview URLs and Wrangler telemetry.
 
 Use a Cloudflare account on the Workers Free plan with no payment card. On Free, requests over the daily limit fail. They are never billed. For an update, confirm the existing Worker is `ask-aotearoa` on the `ask-aotearoa-nz.workers.dev` subdomain. Check the account and current deployment before replacing it. For a separate installation, choose an unused name.
 
@@ -53,7 +58,7 @@ Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
 2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 73 routes and 15 sections.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 128 routes and 15 sections.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -108,7 +113,7 @@ The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-serv
 
 Where there is no free native route, use the text guide. It is an attachment, not a plugin.
 
-## Listing text
+## Listing text for v0.3.0 after hosted verification
 
 **Name** Ask Aotearoa
 
@@ -116,7 +121,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 73 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 128 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 
@@ -134,7 +139,7 @@ Each expected result is the tool's actual output at commit `1fb4f64`.
 | IRD number for my child | `find_nz_service` | Govt.nz guide for a child's IRD number |
 | How do I get my rental bond back? | `find_nz_service` | Tenancy Services bond refund page. The step says to ask tenant or landlord |
 | Register my dog in Wellington | `find_nz_service` | Clarify new registration or renewal, then open the matching Wellington City Council page |
-| What can you help with? | `list_nz_services` | 73 routes and 15 Govt.nz sections |
+| What can you help with? | `list_nz_services` | 128 routes and 15 Govt.nz sections |
 
 | Prompt | Expected |
 | --- | --- |
