@@ -55,12 +55,13 @@ export async function readMap(key, request, maintenance = false) {
   if (!map) throw Error("Unknown directory");
   const limit = maintenance ? 4_000_000 : 1_000_000;
   const response = await request(map.url, {
-    redirect: "error",
+    // Workers rejects "error" on our compatibility date. Never follow a 3xx.
+    redirect: "manual",
     signal: AbortSignal.timeout(maintenance ? 45000 : 5500),
     headers: { accept: "application/xml, text/xml" },
   });
   if (
-    !response.ok ||
+    response.status !== 200 ||
     response.redirected ||
     !response.body ||
     Number(response.headers.get("content-length")) > limit

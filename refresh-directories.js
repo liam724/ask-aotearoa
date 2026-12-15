@@ -8,7 +8,11 @@ import index from "./data/agency-index.json" with { type: "json" };
 import forms from "./data/forms.json" with { type: "json" };
 import applications from "./data/applications.json" with { type: "json" };
 
-export async function refreshDirectories(request = fetch, previous = index) {
+export async function refreshDirectories(
+  request = fetch,
+  previous = index,
+  report = console.warn,
+) {
   const result = { ...previous };
   // One outstanding request per publisher and at most four publishers at a time.
   const queue = [
@@ -42,7 +46,7 @@ export async function refreshDirectories(request = fetch, previous = index) {
         )
           throw Error("Review sitemap coverage");
         if (removed || added)
-          console.warn(
+          report(
             "::warning::Review " +
               agency +
               " (" +
@@ -53,7 +57,7 @@ export async function refreshDirectories(request = fetch, previous = index) {
           );
         Object.assign(result, batch);
       } catch {
-        console.warn(
+        report(
           "::warning::Keeping previous " +
             agency +
             " directory. Check sitemap structure and access.",

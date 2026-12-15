@@ -68,6 +68,11 @@ test("Reject unknown sources, redirects, errors and oversized streams", async ()
   assert.equal(calls, 0);
   for (const r of [
     new Response(null, { status: 301 }),
+    new Response(null, {
+      status: 302,
+      headers: { location: "https://example.org" },
+    }),
+    new Response(null, { status: 206 }),
     new Response(null, { status: 403 }),
     new Response("a".repeat(1000001)),
     new Response("x", { headers: { "content-length": "1000001" } }),
@@ -79,6 +84,7 @@ test("Updates are atomic per publisher and a broken directory keeps its old date
     employment: { indexedOn: "2024-01-01", paths: ["pay-and-hours/pay"] },
     consumer: index.consumer,
   };
+  const notices = [];
   const r = await refreshDirectories(
     async (url) =>
       new Response(
@@ -87,6 +93,11 @@ test("Updates are atomic per publisher and a broken directory keeps its old date
           : "<html>challenge</html>",
       ),
     before,
+    (message) => notices.push(message),
+  );
+  assert.equal(notices.length, 2);
+  assert.ok(
+    notices.some((message) => message.includes("Keeping previous consumer")),
   );
   assert.deepEqual(r.consumer, before.consumer);
   assert.equal(r.employment.paths.length, 2);

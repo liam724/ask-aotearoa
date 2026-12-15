@@ -83,7 +83,7 @@ test("Only recheck matching publisher indexes, never send caller data, reuse onl
           url,
           "https://www.employment.govt.nz/sitemap.xml/sitemap/SilverStripe-CMS-Model-SiteTree/1",
         );
-        assert.equal(options.redirect, "error");
+        assert.equal(options.redirect, "manual");
         assert.deepEqual(options.headers, {
           accept: "application/xml, text/xml",
         });
