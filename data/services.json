@@ -1,5 +1,115 @@
 [
   {
+    "id": "redundancy-support",
+    "title": "Support after redundancy · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/lost-job/made-redundant",
+    "aliases": "made redundant employment support",
+    "step": "Check the steps for getting help after redundancy. Use Work and Income’s checker to explore support before you apply.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "redundancy support"
+  },
+  {
+    "id": "redundancy-process",
+    "title": "Redundancy · Employment New Zealand",
+    "url": "https://www.employment.govt.nz/ending-employment/redundancy",
+    "aliases": "redundancy process",
+    "step": "Check Employment New Zealand’s guide to the redundancy process and what to do if you have concerns.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "redundancy"
+  },
+  {
+    "id": "warmer-homes",
+    "title": "Warmer Kiwi Homes · EECA",
+    "url": "https://www.eeca.govt.nz/co-funding-and-support/products/warmer-kiwi-homes-programme/information/",
+    "aliases": "home insulation heating grant",
+    "step": "Use the Warmer Kiwi Homes guide to check which insulation or heating options apply. Enter address details only on the official site.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "warmer kiwi homes"
+  },
+  {
+    "id": "fair-trading",
+    "title": "Fair Trading Act · Consumer Protection",
+    "url": "https://www.consumerprotection.govt.nz/general-help/consumer-laws/fair-trading-act",
+    "aliases": "fair trading act",
+    "step": "Check the examples and complaint options for your situation on Consumer Protection’s guide.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "fair trading act"
+  },
+  {
+    "id": "care-health",
+    "title": "Caring for someone with a health condition · Govt.nz",
+    "url": "https://www.govt.nz/browse/health/caring-for-someone-with-a-health-condition/",
+    "aliases": "family carer support",
+    "step": "Check the guide to support for carers and the person you care for. Keep medical information out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "caring for someone"
+  },
+  {
+    "id": "compare-power",
+    "title": "Compare and switch electricity providers · Electricity Authority",
+    "url": "https://www.ea.govt.nz/your-power/compare-and-switch/",
+    "aliases": "power companies change supplier electricity retailers",
+    "step": "Start with the Electricity Authority’s comparison guide. Check plan prices and contract terms on the provider’s site before switching.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "compare and switch"
+  },
+  {
+    "id": "nzqa-record",
+    "title": "New Zealand Record of Achievement · NZQA",
+    "url": "https://www2.nzqa.govt.nz/qualifications-and-standards/access-your-results/new-zealand-record-of-achievement/",
+    "aliases": "NZRoA MyNZQA results transcript",
+    "step": "Follow NZQA’s link to the MyNZQA learner portal to download your record or order a paper copy. Sign in on the official site only.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "record of achievement"
+  },
+  {
+    "id": "accessibility-charter",
+    "title": "Accessibility Charter · Ministry of Social Development",
+    "url": "https://www.msd.govt.nz/about-msd-and-our-work/work-programmes/accessibility/accessibility-charter/index.html",
+    "aliases": "accessible information charter",
+    "step": "Read MSD’s Accessibility Charter and follow the links for training or help making public information accessible.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "accessibility charter"
+  },
+  {
+    "id": "get-nzbn",
+    "title": "Get a New Zealand Business Number · NZBN",
+    "url": "https://www.nzbn.govt.nz/get-an-nzbn/",
+    "aliases": "NZBN application",
+    "step": "Choose your business type and check whether you already have an NZBN before applying.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "get an nzbn"
+  },
+  {
+    "id": "become-caregiver",
+    "title": "Become a caregiver · Oranga Tamariki",
+    "url": "https://www.orangatamariki.govt.nz/caregiving/becoming-a-caregiver/",
+    "aliases": "foster parent becoming caregiver",
+    "step": "Read about how to become a caregiver and how to contact Oranga Tamariki. Keep details about children out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "caregiver"
+  },
+  {
+    "id": "business-plan",
+    "title": "Create a business plan · Business.govt.nz",
+    "url": "https://www.business.govt.nz/strategy-and-performance/creating-a-business-plan",
+    "aliases": "write business planning template",
+    "step": "Start with the guide to writing a business plan and choose a template if you need one.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "business plan"
+  },
+  {
     "id": "at-journey",
     "title": "Journey Planner · Auckland Transport",
     "url": "https://at.govt.nz/bus-train-ferry/how-to-use-the-journey-planner/",
@@ -1392,7 +1502,9 @@
   {
     "id": "childcare",
     "title": "Childcare Subsidy · Work and Income",
-    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy",
+    "reviewedOn": "2026-12-15",
+    "check": "childcare subsidy",
     "aliases": "child care childcare subsidy preschool fees",
     "step": "Under How to apply, distinguish a subsidy alone from a combined application. For the subsidy alone check the existing or new client route. For school-age care look for OSCAR."
   },

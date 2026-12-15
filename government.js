@@ -20,7 +20,12 @@ const normalize = (s) =>
     .toLowerCase()
     .replace(/[’']/g, "")
     .replace(/\bfamily boost\b/g, "familyboost")
-    .replace(/\bverification\b/g, "verified");
+    .replace(/\bverification\b/g, "verified")
+    .replace(/\bbecome\b/g, "becoming")
+    .replace(
+      /\b(?:switch|switching|compare|comparing|change|changing) (?:my |our )?(?:power|electricity) (?:compan(?:y|ies)|providers?|suppliers?|retailers?)\b/g,
+      "compare switch",
+    );
 const words = (s) => [
   ...new Set(
     (normalize(s).match(/[a-z]{2,}/g) ?? []).filter((w) => !ignored.has(w)),
@@ -48,7 +53,7 @@ const root = (w) => (w.length > 4 ? w.replace(/([^s])s$/, "$1") : w);
 
 // Filter on the longest useful term before splitting URLs.
 // Publisher names disambiguate e.g. "Disputes Tribunal apply online".
-export function rank(keywords, sources = byMap) {
+export function rank(keywords, sources = byMap, preferredUrl) {
   const query = words(keywords);
   if (!query.length) return [];
   // A secondary mention can look like an authoritative service. Defer
@@ -119,8 +124,16 @@ export function rank(keywords, sources = byMap) {
       if (!core.length && !brandHits) continue;
       const hits = topic.filter((w) => leaf.includes(root(w))).length;
       const exactTitle = leaf.join(" ") === terms.join(" ");
+      // Agency names can also be part of the task. Prefer "business plan"
+      // over a financial plan, and NZBN itself over a passing mention.
+      const brandInTitle = query.filter(
+        (w) => brand.has(w) && leaf.includes(root(w)),
+      ).length;
+      const url = "https://" + (map.destination ?? map.host) + "/" + path;
       const score =
+        (preferredUrl === url ? 12 : 0) +
         brandHits * 3 +
+        brandInTitle * 6 +
         hits * 6 +
         titleHits * 2 +
         (exactTitle ? 4 : 0) -
@@ -128,7 +141,6 @@ export function rank(keywords, sources = byMap) {
         clean.length * 0.008 +
         (path.startsWith("products/a-z-benefits/") && exactTitle ? 3 : 0) -
         (path.includes("re-apply/") && !query.includes("again") ? 5 : 0);
-      const url = "https://" + (map.destination ?? map.host) + "/" + path;
       if ((best.length === 5 && score <= best[4].score) || chosen.has(url))
         continue;
       chosen.add(url);
@@ -191,8 +203,15 @@ export async function government(
     " " +
     sourceGuidance +
     " Prefer exact task matches. If no leads match, check the suggested routes or use find_nz_service. Never infer iwi membership.";
-  const routeHint = !result.fallback ? result.routes : undefined;
-  const leads = rank(keywords);
+
+  // A reviewed route can boost a URL only among matches actually present
+  // in this directory. A missing path must stay missing on a live check.
+  const preferred = first.sourceReviewed ? first.url : undefined;
+  const lookup = (sources) => rank(keywords, sources, preferred);
+  const leads = lookup();
+  const hints = result.fallback
+    ? {}
+    : { routes: result.routes, question: result.question };
   if (
     !request ||
     !liveIndex ||
@@ -204,7 +223,7 @@ export async function government(
         (liveIndex
           ? " No live check was made. Use only an index returned for these words."
           : ""),
-      routes: routeHint,
+      ...hints,
       mode: "snapshot",
       leads,
     };
@@ -212,14 +231,14 @@ export async function government(
   const source = map.url;
   try {
     const { paths, checkedAt } = await current(liveIndex, request, cache);
-    const leads = rank(keywords, [
+    const leads = lookup([
       { key: liveIndex, paths, indexedOn: checkedAt.slice(0, 10) },
     ]);
     return {
       mode: "live-sitemap",
       source,
       checkedAt,
-      routes: routeHint,
+      ...hints,
       leads,
       guidance:
         guidance +
@@ -229,11 +248,11 @@ export async function government(
     return {
       mode: "unavailable",
       source,
-      routes: routeHint,
+      ...hints,
       guidance:
         guidance +
         " Live check unavailable. These are older snapshot results only.",
-      leads: rank(keywords, [{ key: liveIndex, ...index[liveIndex] }]),
+      leads: lookup([{ key: liveIndex, ...index[liveIndex] }]),
     };
   }
 }

@@ -29,6 +29,70 @@ export function resolveTask(topic, has, direct, msd, urgent) {
   if (urgent.length) return;
   const existing = followUp(t, has, direct);
   if (existing) return existing;
+  if (/\bwarmer kiwi homes?\b/.test(t)) return direct("warmer-homes");
+  if (/\bfair trading act\b/.test(t)) return direct("fair-trading");
+  if (/\baccessibility charter\b/.test(t))
+    return direct("accessibility-charter");
+  if (
+    has("power", "electricity") &&
+    has(
+      "compare",
+      "compared",
+      "comparing",
+      "switch",
+      "switching",
+      "change",
+      "changing",
+    ) &&
+    /\b(providers?|suppliers?|companies|company|retailers?|plans?|prices?|rates?)\b/.test(
+      t,
+    ) &&
+    !has("attorney", "disconnected", "disconnection", "outage", "cut", "off")
+  )
+    return direct("compare-power");
+  if (
+    /\b(nzbn|new zealand business number)\b/.test(t) &&
+    !/\b(manage|update|change|search|lookup|look up|find|check|lost|cancel)\b/.test(
+      t,
+    )
+  )
+    return direct("get-nzbn");
+  if (
+    /\b(become|becoming|apply to be|register as) (?:an? )?(?:oranga tamariki )?(?:caregiver|foster parent)\b/.test(
+      t,
+    ) &&
+    !has("allowance", "benefit", "subsidy", "payment")
+  ) {
+    if (
+      has(
+        "adult",
+        "elderly",
+        "partner",
+        "mum",
+        "dad",
+        "parent",
+        "mother",
+        "father",
+        "disabled",
+        "sick",
+        "ill",
+        "grandparent",
+      ) &&
+      !has("foster", "tamariki")
+    )
+      return direct("care-health");
+    if (has("foster", "tamariki", "child")) return direct("become-caregiver");
+    return {
+      ...direct("become-caregiver", "care-health"),
+      question:
+        "Do you mean fostering a child or caring for someone with a health condition?",
+    };
+  }
+  if (
+    /\bbusiness (?:plan|planning)\b/.test(t) &&
+    !has("visa", "disaster", "emergency", "continuity")
+  )
+    return direct("business-plan");
   if (
     has("tax") &&
     has("code", "codes") &&

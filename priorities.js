@@ -16,6 +16,25 @@ export function powerDisconnection(has) {
   );
 }
 
+export function rentSupport(topic, has) {
+  return (
+    has("rent", "rental") &&
+    !has(
+      "bond",
+      "increase",
+      "refund",
+      "repairs",
+      "landlord",
+      "review",
+      "dispute",
+    ) &&
+    (has("arrears", "overdue") ||
+      /\b(?:struggling to|cannot|cant|can.t|unable to|need to|help to|help) (?:(?:pay(?:ing)?|afford) (?:for )?|with )(?:my |our |the )?rent\b/i.test(
+        topic,
+      ))
+  );
+}
+
 export function priorityRoute(topic, has, direct, ask) {
   const text = topic
     .toLowerCase()
@@ -511,6 +530,8 @@ export function priorityRoute(topic, has, direct, ask) {
       return direct("tenancy-repairs", ...tenancyContact);
     if (
       tenancyContact.length &&
+      !/\b(child ?care|day ?care|preschool)\b/i.test(topic) &&
+      !rentSupport(topic, has) &&
       !has(
         "msd",
         "winz",

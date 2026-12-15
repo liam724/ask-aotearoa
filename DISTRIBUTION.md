@@ -38,7 +38,7 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
-For v0.6.0, expect 582 directory entries and 86 matching searches, plus four keyword lookups including an emergency check. The deployment check compares the version, every URL and title, and all example results. The release and registry workflows also require the revision header on every response.
+Expect 592 directory entries, 97 service searches and one publisher search for each of 27 sites. The compiled Worker also runs all support topics, checklists and numbered questions offline. To repeat the full support check and request one live sitemap segment per supported site, run `VERIFY_ALL_SUPPORT=1 VERIFY_LIVE_INDEXES=1 npm run verify:hosted`. Check the separate live and fallback counts. A fallback verifies that a dated result remains available when the live check fails. The deployment check compares the version, every URL and title, and all example results. The release and registry workflows also require the revision header on every response.
 
 Historical check for v0.3.1 follows.  The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
 
@@ -55,7 +55,7 @@ Use the existing `ask-aotearoa` Worker in the dedicated Workers Free account. Gi
 
 The build runs tests and checks the bundled Worker locally. Pull requests stop there. For main, a separate job checks the latest commit and updates the existing Worker at `ask-aotearoa.ask-aotearoa-nz.workers.dev`. Only the upload step receives Cloudflare credentials. It checks the target, bindings and logging first. No new Worker, database or domain is created.
 
-A successful run means the public endpoint reported the merged revision, expected version, both read-only tools, matching directory and example results. Verification retries during rollout. A failed check after upload does **not** undo the deployment. Inspect the run, restore the previous known good Worker in Cloudflare if needed, and revert or fix the change on main before the next deployment.
+A successful run means the public endpoint reported the merged revision, expected version, all five read-only tools, matching directory and example results. Verification retries during rollout. A failed check after upload does **not** undo the deployment. Inspect the run, restore the previous known good Worker in Cloudflare if needed, and revert or fix the change on main before the next deployment.
 
 If secrets were added after the first run or deployment needs retrying, choose **Actions → Deploy and verify MCP → Run workflow → main**. For an emergency manual deployment from a clean checkout of main with an authorised Cloudflare session, run `npm ci --ignore-scripts` and `npm run deploy:hosted`. Record the previous deployment privately first.
 
@@ -66,8 +66,8 @@ Registry entries, marketplace submissions and optional downloads remain separate
 Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
-2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 212 routes and 16 sections including `councils`.
+2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service`, `list_nz_services`, `search_nz_government`, `explore_nz_support` and `prepare_nz_application`, each with a title and `readOnlyHint: true`.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 223 routes and 16 sections including `councils`.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -102,7 +102,7 @@ Source: [plugin submission](https://developers.openai.com/plugins/deploy/submiss
 * Requires a verified individual or business identity on the OpenAI Platform organisation. Only the account owner can complete that.
 * Domain verification reportedly serves a plain-text token at `/.well-known/openai-apps-challenge` on the endpoint's host. The Worker returns 404 for that path today. Add the route once the form shows the exact path and token. The token is public, not a secret.
 * Listing needs website, support, privacy policy and terms URLs. The repository has a privacy notice and an issue tracker. It has no terms page. Write one only if the form requires it.
-* Every tool must set `readOnlyHint`, `destructiveHint` and `openWorldHint`. Both tools already do.
+* Every tool must set `readOnlyHint`, `destructiveHint` and `openWorldHint`. Check all five at release.
 * Reportedly five positive and three negative review cases. Use the tables below.
 * Availability of published plugins on ChatGPT Free in New Zealand is unconfirmed. Test with a free account before promising it.
 
@@ -130,7 +130,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 212 curated service routes, 292 additional Govt.nz guides and 78 council sites. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 223 curated service routes, 291 additional Govt.nz guides and 78 council sites. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 

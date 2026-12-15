@@ -6,6 +6,7 @@ import { councils } from "./councils.js";
 import { services, guides } from "./services.js";
 import { sourceCounts, sourceSearch } from "./source-search.js";
 import { find } from "./search.js";
+import publishers from "./evaluation/publishers.json" with { type: "json" };
 
 // Use only public examples. Fail if the endpoint is healthy but behind the release.
 const client = new Client({
@@ -51,17 +52,48 @@ try {
   const search = tools.find((t) => t.name === "search_nz_government");
   assert.equal(search.annotations.openWorldHint, true);
   assert.ok(search.inputSchema.properties.liveIndex);
-  for (const [keywords, expected] of [
-    ["sick leave", "www.employment.govt.nz/leave-and-holidays/sick-leave"],
-    ["Ngāi Tahu", "www.tkm.govt.nz/iwi/ngai-tahu/"],
-    [
-      "Disputes Tribunal apply online",
-      "disputestribunal.govt.nz/how-to-make-a-claim/apply-online/",
-    ],
-  ]) {
-    const r = await call("search_nz_government", { keywords });
-    assert.equal(r.mode, "snapshot");
-    assert.equal(r.leads[0].url, "https://" + expected);
+  const live = process.env.VERIFY_LIVE_INDEXES === "1";
+  const modes = { "live-sitemap": 0, unavailable: 0, snapshot: 0 };
+  for (const [agency, keywords, expected] of publishers) {
+    const result = await call("search_nz_government", { keywords });
+    assert.equal(result.mode, "snapshot");
+    const first = result.leads[0];
+    assert.equal(first?.url, expected, keywords);
+    if (agency === "conservation") {
+      assert.equal(first.liveIndex, undefined);
+      modes.snapshot++;
+      continue;
+    }
+    assert.equal(first.liveIndex.split("-")[0], agency);
+    if (!live) continue;
+    // Opt in explicitly. Ordinary deploys do not need publisher availability.
+    const checked = await call("search_nz_government", {
+      keywords,
+      liveIndex: first.liveIndex,
+    });
+    console.log(agency, checked.mode);
+    if (checked.mode === "unavailable") {
+      assert.equal(checked.checkedAt, undefined);
+      assert.match(checked.guidance, /older snapshot/);
+      assert.equal(checked.leads[0]?.indexedOn, first.indexedOn);
+    } else {
+      assert.equal(checked.mode, "live-sitemap");
+      assert.ok(Number.isFinite(Date.parse(checked.checkedAt)));
+    }
+    assert.ok(
+      checked.leads.some((l) => l.url === expected),
+      keywords,
+    );
+    modes[checked.mode]++;
+  }
+  console.log(publishers.length, "publisher searches passed.");
+  if (live) {
+    console.log("Hosted rechecks", modes);
+    assert.ok(modes["live-sitemap"] > 0, "All live checks unavailable");
+  }
+  if (process.env.VERIFY_ALL_SUPPORT === "1") {
+    const { checkSupport } = await import("./evaluation/support-check.js");
+    await checkSupport(call);
   }
   const shortlist = await call("explore_nz_support", {
     needs: ["rent", "early-childcare", "sole-parent"],
@@ -219,6 +251,17 @@ try {
     "Treaty claim",
     "Leaving hospital and need help at home",
     "My benefit application was declined",
+    "switch power companies",
+    "get an NZBN",
+    "NZQA record of achievement",
+    "how do I become a caregiver",
+    "help paying for daycare and rent in NZSL",
+    "my partner was made redundant",
+    "ako i te reo Māori",
+    "Warmer Kiwi Homes",
+    "Fair Trading Act",
+    "accessibility charter",
+    "business plan",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });
