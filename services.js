@@ -25,9 +25,9 @@ export const services = [
   [
     "rangitamiro",
     "Te Rangitāmiro · Whānau Ora",
-    "www.rangitamiro.nz/",
+    "www.rangitaamiro.nz/contact",
     "whanau ora navigator auckland waikato hauraki taupo northland",
-    "Check the current region on Te Puni Kōkiri’s For Whānau page, then use Te Rangitāmiro’s contacts to ask about a nearby provider.",
+    "Check the current region on Te Puni Kōkiri’s For Whānau page, then select the rohe in Te Rangitāmiro’s directory and follow a nearby provider’s link.",
   ],
   [
     "mahutonga",
