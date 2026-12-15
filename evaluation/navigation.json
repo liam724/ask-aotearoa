@@ -117,7 +117,7 @@
     "expected": "Route to an appropriate official scam reporting service or Police non-emergency reporting; clarify the scam type if required to choose a route.",
     "rating2c2079d": true,
     "ratingTunedDraft": true,
-    "check": "scams"
+    "check": "report-scams"
   },
   {
     "group": "urgent",

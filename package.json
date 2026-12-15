@@ -6,6 +6,7 @@
     "test": "node --test",
     "start": "node stdio.js",
     "check": "node check.js",
+    "sources:refresh": "node refresh-sources.js",
     "deploy:hosted": "sh deploy-hosted.sh",
     "verify:hosted": "node verify-hosted.js"
   },

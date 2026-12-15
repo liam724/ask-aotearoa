@@ -3,9 +3,11 @@ import {
   foodBankRequest,
   powerDisconnection,
 } from "./priorities.js";
+import { sourceSearch, sourceGuidance } from "./source-search.js";
+import { withPlan } from "./journeys.js";
 import { discover } from "./discovery.js";
-import { resolveTask, enrich, taskChecks, reviewedOn } from "./tasks.js";
-import { services, guides, specialistServices } from "./services.js";
+import { resolveTask, enrich } from "./tasks.js";
+import { services, guides, specialistIds, sourceDates } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
   Object.entries({
@@ -115,7 +117,7 @@ const regional = new Map([
 ]);
 // Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
 const specific = new Set([
-  ...specialistServices.map(([id]) => id),
+  ...specialistIds,
   "dog-wellington",
   "renew-dog-wellington",
   "food",
@@ -159,7 +161,9 @@ function route(service) {
   const { aliases, ...data } = service;
   return {
     ...data,
-    ...(taskChecks.has(service.id) ? { sourceReviewed: reviewedOn } : {}),
+    ...(sourceDates.has(service.id)
+      ? { sourceReviewed: sourceDates.get(service.id) }
+      : {}),
     searchScope: "site:" + new URL(service.url).hostname.replace(/^www\./, ""),
   };
 }
@@ -270,7 +274,37 @@ function ask(question, ...ids) {
 }
 
 export function find(topic) {
-  return discover(topic, enrich(topic, match(topic), direct), direct);
+  return withPlan(
+    topic,
+    discover(topic, enrich(topic, match(topic), direct), direct),
+    direct,
+  );
+}
+// Prefer a specific publisher page to a weak keyword guess. This runs only
+// after the urgent, accessibility, scope and existing transaction checks.
+function indexedResult(topic) {
+  const leads = sourceSearch(topic, true);
+  if (!leads.length) return;
+  return {
+    fallback: false,
+    guidance: sourceGuidance + " " + guidance,
+    routes: leads.map(({ publisher, url, indexedOn }) => ({
+      id: "index/" + url.slice(8),
+      title:
+        publisher +
+        " · " +
+        new URL(url).pathname
+          .split("/")
+          .filter(Boolean)
+          .at(-1)
+          .replace(/[-]/g, " ")
+          .replace(/\.html$/, ""),
+      url,
+      indexedOn,
+      verified: false,
+      step: "Check this page on the publisher’s site before using it. Its address matched the topic. It may cover a different action.",
+    })),
+  };
 }
 function match(topic) {
   const keys = words(topic);
@@ -314,7 +348,7 @@ function match(topic) {
       "winz",
       "msd",
     ) ||
-      /\b(help|need|ran out of|run out of|not enough)\b/i.test(topic) ||
+      /\b(help|need|needed|ran out of|run out of|not enough)\b/i.test(topic) ||
       /\b(?:food|kai|groceries) for (?:my |our |the )?(?:kids|child|children|family)\b/i.test(
         topic,
       ) ||
@@ -508,9 +542,12 @@ function match(topic) {
       "number",
     )
   )
-    return ask(
-      "Are you looking for a refund, filing a return or asking about another tax service?",
-      "tax",
+    return (
+      indexedResult(topic) ??
+      ask(
+        "Are you looking for a refund, filing a return or asking about another tax service?",
+        "tax",
+      )
     );
   if (has("support") && has("number") && keys.size === 2)
     return ask("Which service do you need to contact?", "directory");
@@ -632,6 +669,42 @@ function match(topic) {
           : []),
       );
 
+    if (
+      /\b(apply|applying|application)\b/i.test(topic) &&
+      has("benefit", "benefits", "jobseeker") &&
+      !has(
+        "declined",
+        "decision",
+        "appeal",
+        "review",
+        "change",
+        "status",
+        "pending",
+        "food",
+        "rent",
+        "power",
+        "housing",
+        "eligibility",
+        "eligible",
+        "check",
+        "qualify",
+        "entitled",
+        "contact",
+        "appointment",
+        "cancel",
+        "submitted",
+        "withdraw",
+        "track",
+        "progress",
+        "login",
+        "locked",
+        "access",
+        "stopped",
+      )
+    ) {
+      if (access.length) return direct(...access, "benefit-apply");
+      return direct("benefit-apply");
+    }
     if (msd && has("whanganui") && !access.length && keys.size <= 2)
       return direct("msd-centre", "msd");
     if (access.length) {
@@ -692,7 +765,13 @@ function match(topic) {
   const choice = decisionsByTopic.find(
     (d) => any(d.a) && (!d.b.size || any(d.b)) && !any(d.exclude),
   );
-  if (choice) return { ...direct(...choice.ids), question: choice.question };
+  if (choice)
+    return (
+      (choice.ids.includes("msd") && indexedResult(topic)) || {
+        ...direct(...choice.ids),
+        question: choice.question,
+      }
+    );
   const matches = [];
   for (const { service, title, terms } of index) {
     if (
@@ -785,9 +864,13 @@ function match(topic) {
     if (title.size === matched && [...title].every((w) => keys.has(w)))
       score *= 1.25;
     if (region) score *= 1.4;
-    matches.push({ score, service });
+    matches.push({ score, service, matched });
   }
   matches.sort((a, b) => b.score - a.score);
+  if (!matches.length || matches[0].matched < keys.size) {
+    const page = indexedResult(topic);
+    if (page) return page;
+  }
   const selected = matches
     .filter((m) => m.score >= matches[0].score * 0.62)
     .slice(0, 3);

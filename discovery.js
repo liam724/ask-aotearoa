@@ -2,7 +2,17 @@
 // selected from the checked-in directory can reach a suggested web search.
 import { matchCouncils } from "./councils.js";
 
+const waterOutage =
+  /\b(no (running |tap )?water|water (supply )?((has |is )?(stopped|off|out|outage|interrupted|cut off))|taps? (are )?dry|water not running)\b/;
+const skipPermit =
+  /\b(skip|skip bin|skip bins)\b.*\b(road|footpath|street|berm)\b/;
 const localTasks = [
+  [waterOutage, "water supply outage report water fault"],
+  [skipPermit, "skip bin road occupation permit"],
+  [
+    /\b(resident|residents|residential) parking (permit|permits|zone)\b/,
+    "resident parking permit",
+  ],
   [
     /\b(sprinklers?|water restrictions|water alert|watering ban)\b/,
     "current water restrictions garden watering",
@@ -67,7 +77,7 @@ const localTasks = [
     "parking infringement pay or dispute",
   ],
   [
-    /\b(noise control|noise complaints?|excessive noise|report noise)\b/,
+    /\b(noise control|noise complaints?|excessive noise|report noise|loud music|noisy neighbours?)\b/,
     "report excessive noise",
   ],
   [
@@ -162,7 +172,8 @@ function local(t, result, direct) {
   )
     return;
   const lead = result.routes[0]?.id;
-  if (firstIsSpecific(lead)) return;
+  if (firstIsSpecific(lead) && !(lead === "toll" && task[0] === skipPermit))
+    return;
   if (
     task[1] === "contact council" &&
     !result.fallback &&
@@ -176,7 +187,7 @@ function local(t, result, direct) {
   const [, terms, regional] = task;
   const area = Boolean(
     regional ||
-      /\b(regional council|regional rates|greater wellington)\b/.test(t),
+    /\b(regional council|regional rates|greater wellington)\b/.test(t),
   );
   const matches = matchCouncils(t, area);
   if (matches.length !== 1) {
@@ -209,6 +220,11 @@ function local(t, result, direct) {
   base.discovery = plan;
   return base;
 }
+export function protectRoute(id) {
+  return /^(emergency|gas-leak|child-safety|safe-housing|civil-defence|health-advice|food|power-disconnection|urgent-costs|tenancy-ending-notice|hb-tsunami|police-|stolen-|passport-urgent)/.test(
+    id,
+  );
+}
 export function discover(topic, result, direct) {
   const first = result.routes[0];
   if (result.fallback && result.routes.some((r) => r.id === "govt")) {
@@ -221,18 +237,26 @@ export function discover(topic, result, direct) {
     (result.fallback && !result.routes.some((r) => r.id === "govt"))
   )
     return result;
-  if (
-    /^(emergency|gas-leak|child-safety|safe-housing|civil-defence|health-advice|food|power|urgent-costs|tenancy-ending-notice|hb-tsunami|police-|stolen-|passport-urgent)/.test(
-      first.id,
-    )
-  )
-    return result;
+  if (protectRoute(first.id)) return result;
   const t = topic
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/-/g, " ");
+  if (
+    waterOutage.test(t) &&
+    !/\b(bill|afford|cost|payment|rent|hot water)\b/.test(t) &&
+    ["power", "council", "govt", "directory", "watercare"].includes(first.id)
+  ) {
+    const r = local(t, direct("council"), direct) ?? direct("council");
+    r.routes[0].step =
+      "Report a loss of supply to the local water supplier and check current outages. If unsure who supplies the area, ask the council. Tell the supplier if anyone urgently needs drinking water and ask about an alternative supply.";
+    r.guidance =
+      "If anyone is in immediate danger, call 111 now. " + r.guidance;
+    return r;
+  }
+  if (first.id === "power") return result;
   const council = local(t, result, direct);
   if (council) return council;
   if (

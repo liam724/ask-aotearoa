@@ -203,7 +203,10 @@ export function priorityRoute(topic, has, direct, ask) {
       " Use this written reporting option only for non-emergencies.";
     return r;
   }
-  if (has("court", "courts") && (has("loop", "amplifier") || (has("hearing") && has("aid","aids"))))
+  if (
+    has("court", "courts") &&
+    (has("loop", "amplifier") || (has("hearing") && has("aid", "aids")))
+  )
     return direct("court-hearing");
   if (
     has("jury", "juror", "summons") &&
@@ -381,7 +384,7 @@ export function priorityRoute(topic, has, direct, ask) {
   )
     return direct("tangihanga-funeral-grant");
   if (
-    has("tiriti", "waitangi") &&
+    has("tiriti", "waitangi", "treaty") &&
     has(
       "claim",
       "claims",
@@ -427,6 +430,23 @@ export function priorityRoute(topic, has, direct, ask) {
     !has("renew", "lost", "stolen")
   )
     return direct("community-driver-support");
+  if (
+    has("driving", "driver", "restricted", "licence") &&
+    has("test") &&
+    has(
+      "disability",
+      "wheelchair",
+      "adjustments",
+      "accommodations",
+      "disabled",
+      "accessibility",
+    )
+  ) {
+    const r = direct("driving-test");
+    r.routes[0].step =
+      "Before booking, ask NZTA or the testing agent which arrangements are available for your test and location. Check the support person section. Confirm any adjustments with the testing agent.";
+    return r;
+  }
   if (
     has("restricted") &&
     !has("cancel", "change", "reschedule", "move", "rebook", "postpone") &&
@@ -512,6 +532,22 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("bond", ...tenancyContact);
   if (has("school") && has("uniform", "uniforms", "stationery"))
     return direct("msd-school-uniforms");
+  if (
+    has("parental") &&
+    has("leave") &&
+    has("paid", "payment", "payments") &&
+    has(
+      "challenge",
+      "dispute",
+      "review",
+      "appeal",
+      "declined",
+      "denied",
+      "refused",
+      "wrong",
+    )
+  )
+    return direct("parental-payment-contact", "ird-message");
   if (has("parental") && has("leave") && has("paid", "payment"))
     return direct(
       "ird-parental-leave-apply",

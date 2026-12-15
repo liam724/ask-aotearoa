@@ -14,12 +14,17 @@ An AI reviewer prepared fictional questions before seeing the candidate replies.
 | --- | ---: | ---: |
 | First draft, 60 questions | 17 | 25 |
 | Revised draft, 48 different questions | 8 | 15 |
+| [013b29e](https://github.com/liam724/ask-aotearoa/commit/013b29e004dc0183a63c49eec7d455f56b9f8f2c), 36 further questions | 9 | 14 |
+
+The [third set and original judgements](evaluation/independent.json) include six examples per category. The draft passed two troubleshooting, two access, three Māori, three local, two ambiguous and two urgent requests. Both versions missed a shared water outage, hospital discharge arrangements and a towed car with a child waiting at school. We added regression checks and corrected routes after seeing these results. A new pass on those questions is not independent evidence.
 
 The sets have different difficulty. Never compare percentages across rows as a trend. One first-round question also appeared in the historical 100. These reviews exposed serious misses, including application changes, Māori language requests, hearing access and food stall permits. We used the misses to improve subsequent drafts. Those examples are now development material. This exercise did not involve real users, verify all linked pages, run inside consumer apps or measure elapsed time.
 
 ### Source checks
 
-The last local run sampled 308 links including the 78 council sites. It recorded 154 reachable pages, 127 blocked or rate limited, 27 needing review and no confirmed failures. The result is specific to that connection and time. Checks on 65 task destinations look for a phrase on the page. Page availability does not guarantee that the service is currently offered or that the form works. Read the [latest run](https://github.com/liam724/ask-aotearoa/actions/workflows/check.yml) for unresolved items.
+Two local checks covered 327 links including the 78 council sites. They recorded 170 reachable pages, 128 blocked or rate limited, 29 needing review and no confirmed failures. The last six included a timeout at Te Kōhanga Reo National Trust and an unconfirmed action phrase on Metlink’s homepage. The results are specific to that connection and time. Checks on 84 task destinations look for a phrase on the page. Page availability does not guarantee that the service is currently offered or that the form works. Read the [latest run](https://github.com/liam724/ask-aotearoa/actions/workflows/check.yml) for unresolved items.
+
+The agency index is a separate set of possible leads. On 15 December 2026 two imports agreed on 546 paths from Work and Income and 1,189 from Inland Revenue. This checks public indexes, not the contents of those pages. They can overlap with reviewed services. The release test compares sample keyword results and checks that immediate danger takes priority.
 
 ## Earlier versions
 

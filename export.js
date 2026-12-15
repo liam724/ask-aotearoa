@@ -21,6 +21,28 @@ const shortcuts = new Map([
       "court-interpreter",
     ],
   ],
+  [
+    "Check support and apply",
+    [
+      "support",
+      "benefit-apply",
+      "mymsd-application",
+      "wff-estimate",
+      "msd-letters",
+    ],
+  ],
+  ["Order a certificate", ["birth", "marcert", "death", "bdm-contact"]],
+  [
+    "Travel by train",
+    [
+      "rail-book",
+      "rail-access",
+      "te-huia",
+      "capital-connection",
+      "at-journey",
+      "metlink-journey",
+    ],
+  ],
   ["Find a Māori service", ["whanau-ora", "iwi", "hauora", "whenua"]],
 ]);
 const listed = new Set([...shortcuts.values()].flat());

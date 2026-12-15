@@ -1,0 +1,22 @@
+{
+  "places": {
+    "auckland": ["auckland", "tamaki makaurau", "akl"],
+    "wellington": ["wellington", "poneke", "te whanganui a tara", "wlg"],
+    "hamilton": ["hamilton", "kirikiriroa", "rotokauri"],
+    "christchurch": ["christchurch", "otautahi"],
+    "greymouth": ["greymouth"],
+    "picton": ["picton"],
+    "palmerston": ["palmerston north"]
+  },
+  "intercity": [
+    {"name":"Northern Explorer", "names":["northern explorer"], "ends":["auckland","wellington"], "route":"rail-book", "access":"rail-access"},
+    {"name":"Coastal Pacific", "names":["coastal pacific"], "ends":["picton","christchurch"], "route":"rail-book", "access":"rail-access"},
+    {"name":"TranzAlpine", "names":["tranzalpine","tranz alpine"], "ends":["christchurch","greymouth"], "route":"rail-book", "access":"rail-access"},
+    {"name":"Te Huia", "names":["te huia"], "ends":["hamilton","auckland"], "route":"te-huia"},
+    {"name":"Capital Connection", "names":["capital connection"], "ends":["palmerston","wellington"], "route":"capital-connection"}
+  ],
+  "local": [
+    {"city":"wellington","terms":["metlink","wairarapa","masterton","upper hutt","lower hutt","johnsonville","porirua","petone","waikanae"],"route":"metlink-journey","alerts":"metlink-travel"},
+    {"city":"auckland","terms":["at mobile","britomart","waitemata","newmarket","swanson","papakura","manukau","pukekohe"],"route":"at-journey","alerts":"at-travel"}
+  ]
+}

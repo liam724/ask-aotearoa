@@ -6,7 +6,7 @@ mkdir -p dist
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
-cp -R manifest.json stdio.js server.js search.js priorities.js tasks.js additional.js followup.js councils.js discovery.js services.js navigation.js guides.js package.json node_modules LICENSE PRIVACY.md "$stage/"
+cp -R data source-search.js manifest.json stdio.js server.js search.js priorities.js tasks.js journeys.js followup.js councils.js discovery.js services.js navigation.js guides.js package.json node_modules LICENSE PRIVACY.md "$stage/"
 out="$PWD/dist/ask-aotearoa.mcpb"
 (cd "$stage" && zip -q -r "$stage/ask-aotearoa-build.mcpb" . -x 'node_modules/.bin/*' 'node_modules/.package-lock.json' 'ask-aotearoa-build.mcpb')
 mv "$stage/ask-aotearoa-build.mcpb" "$out"

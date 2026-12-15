@@ -1,0 +1,1786 @@
+[
+  {
+    "id": "at-journey",
+    "title": "Journey Planner · Auckland Transport",
+    "url": "https://at.govt.nz/bus-train-ferry/how-to-use-the-journey-planner/",
+    "aliases": "Auckland local rail train times",
+    "step": "Open Journey Planner and choose your stops and travel time on the transport site. Check for service changes before travelling.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "journey planner"
+  },
+  {
+    "id": "metlink-journey",
+    "title": "Plan a journey · Metlink",
+    "url": "https://www.metlink.org.nz/",
+    "aliases": "Wellington Wairarapa local rail train times",
+    "step": "Use Metlink’s journey planner for the travel date, including any replacement buses. Check fares, payment options and service alerts before travelling.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "journey"
+  },
+  {
+    "id": "wff-estimate",
+    "title": "Estimate Working for Families · Inland Revenue",
+    "url": "https://www.ird.govt.nz/working-for-families/estimate-your-entitlement",
+    "aliases": "working for families estimate calculator",
+    "step": "Use Inland Revenue’s calculator or chart for an estimate. Enter family and income details only on the official site. Inland Revenue confirms entitlement separately.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "estimate"
+  },
+  {
+    "id": "parental-payment-contact",
+    "title": "Paid parental leave payments · Inland Revenue",
+    "url": "https://www.ird.govt.nz/contact-us/topic/families-individuals/paid-parental-leave",
+    "aliases": "declined paid parental leave payment",
+    "step": "Check the decision notice for review instructions and deadlines. Ask Inland Revenue which process applies to this payment decision. Do not send the notice to chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "parental leave"
+  },
+  {
+    "id": "kohanga-trust",
+    "title": "Whakapā Mai · Te Kōhanga Reo National Trust",
+    "url": "https://www.kohanga.ac.nz/whakapa-mai",
+    "aliases": "kohanga reo funding contact",
+    "step": "Contact the Trust’s Tari Matua or relevant regional office for guidance on the funding process. Confirm whether a programme is open before preparing an application.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "tari matua"
+  },
+  {
+    "id": "capital-connection",
+    "title": "Capital Connection · Palmerston North and Wellington",
+    "url": "https://www.greatjourneysnz.com/capital-connection/",
+    "aliases": "capital connection train fares",
+    "step": "Check the current commuter timetable and fare guide. Read the ticket options including buying on board. This is a separate service from the Northern Explorer.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "ticket"
+  },
+  {
+    "id": "benefit-apply",
+    "title": "Apply online · Work and Income",
+    "url": "https://www.workandincome.govt.nz/online-services/apply/index.html",
+    "aliases": "benefit application MyMSD save form",
+    "step": "Read the client number instructions, then open MyMSD and select Apply. You can save an unfinished form. After submitting, check your next steps in MyMSD. If you cannot use it, use the contact options on the page.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "next steps"
+  },
+  {
+    "id": "msd-letters",
+    "title": "Letters and email notifications · Work and Income",
+    "url": "https://www.workandincome.govt.nz/online-services/mymsd/view-letters.html",
+    "aliases": "MyMSD alerts notifications letters",
+    "step": "Open My Letters in MyMSD. Read the delivery options before changing anything. Email notifications about new letters replace postal delivery. These are not alerts about every benefit you might qualify for.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "letters"
+  },
+  {
+    "id": "rail-book",
+    "title": "Book a scenic train · Great Journeys New Zealand",
+    "url": "https://www.greatjourneysnz.com/scenic-trains/",
+    "aliases": "scenic train intercity booking",
+    "step": "Choose your train, check its operating dates and open Book a train. Confirm availability, price and any changes with the operator. For an existing booking use the contact option before paying again.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "train"
+  },
+  {
+    "id": "rail-access",
+    "title": "Accessible train bookings · Great Journeys New Zealand",
+    "url": "https://www.greatjourneysnz.com/travel-experience/accessibility/",
+    "aliases": "accessible train travel",
+    "step": "Check the train’s access information before booking. Enter access needs on the operator’s contact details page, or use its phone booking option. Confirm arrangements directly with the operator.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "booking"
+  },
+  {
+    "id": "te-huia",
+    "title": "Te Huia fares · Hamilton and Auckland",
+    "url": "https://www.tehuiatrain.co.nz/fares/",
+    "aliases": "te huia ticket rail",
+    "step": "Te Huia does not reserve seats in advance. Check the timetable, current fares and accepted payment methods before travelling.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "fare"
+  },
+  {
+    "id": "at-travel",
+    "title": "Auckland travel and service alerts · Auckland Transport",
+    "url": "https://at.govt.nz/bus-train-ferry/more-services/at-mobile-app",
+    "aliases": "Auckland trains buses AT alerts",
+    "step": "For local trips, use AT Mobile to plan a journey. To receive disruption notices, register for service alerts for the routes or stops you use.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "alerts"
+  },
+  {
+    "id": "metlink-travel",
+    "title": "Wellington travel and service alerts · Metlink",
+    "url": "https://www.metlink.org.nz/getting-started/apps-maps-and-guides",
+    "aliases": "Wellington trains buses Metlink alerts",
+    "step": "Use Metlink to plan a local trip or check service alerts. For notifications, sign up for MyMetlink and add the services you use to your favourites.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "alerts"
+  },
+  {
+    "id": "metlink-mobility",
+    "title": "Te Hunga Whaikaha Total Mobility · Metlink",
+    "url": "https://www.metlink.org.nz/accessible-travel/total-mobility",
+    "aliases": "total mobility taxi card Wellington region",
+    "step": "Check how to apply in the Wellington region and contact a listed assessment provider. Ask about assessment arrangements before attending.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "assessment"
+  },
+  {
+    "id": "leaving-hospital",
+    "title": "Leaving hospital · Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/hospitals-services/services-support/public-hospitals/leaving-hospital-hospital-discharge",
+    "aliases": "discharge home support",
+    "step": "Before discharge, tell your care team if you need help at home or cannot arrange transport. Ask what support can be organised and who to contact afterwards. Confirm arrangements with the team.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "home"
+  },
+  {
+    "id": "self-employed",
+    "title": "Self-employment · Inland Revenue",
+    "url": "https://www.ird.govt.nz/roles/self-employed",
+    "aliases": "working for myself sole trader",
+    "step": "Check the guidance for starting self-employment. If you need to tell Inland Revenue about a change, ask through myIR which details to update.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "self-employed"
+  },
+  {
+    "id": "place-name",
+    "title": "New Zealand Gazetteer · Toitū Te Whenua",
+    "url": "https://www.linz.govt.nz/guidance/place-naming/how-use-new-zealand-gazetteer",
+    "aliases": "official Māori place names",
+    "step": "Search the Gazetteer for the place and check the location and status of the entry. The Gazetteer includes unofficial names too. Preserve the published spelling and macrons.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "gazetteer"
+  },
+  {
+    "id": "private-towing",
+    "title": "Towing from private property · Consumer Protection",
+    "url": "https://www.consumerprotection.govt.nz/help-product-service/cars/parking-clamping-towing",
+    "aliases": "private parking towed car",
+    "step": "For a private car park, check the signs for the operator’s contact details. For a public street, check with the local council or transport authority instead.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "towing"
+  },
+  {
+    "id": "report-scams",
+    "title": "Report a scam · Consumer Protection",
+    "url": "https://www.consumerprotection.govt.nz/general-help/scamwatch/scammed-take-action",
+    "aliases": "report scam",
+    "step": "If money or banking details are involved, contact your bank or payment provider immediately using a trusted channel. Use the reporting section for the type of scam. Keep messages and account details out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "report"
+  },
+  {
+    "id": "child-support-change",
+    "title": "Changes to child support · Inland Revenue",
+    "url": "https://www.ird.govt.nz/child-support/changes-to-family-job-income/common-changes",
+    "aliases": "child support change assessment income",
+    "step": "Choose the income or family change that applies. If an assessment looks wrong, ask Inland Revenue about correcting it before estimating new income.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "income"
+  },
+  {
+    "id": "student-earnings",
+    "title": "Income and Student Allowance · StudyLink",
+    "url": "https://www.studylink.govt.nz/in-study/income/how-income-affects-student-allowance.html",
+    "aliases": "student allowance work income wages",
+    "step": "Check how to tell StudyLink about earnings. If payments have stopped, ask StudyLink what information it used and how to correct it.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "income"
+  },
+  {
+    "id": "enrol-update",
+    "title": "Enrolment troubleshooting · Electoral Commission",
+    "url": "https://vote.nz/enrolling/enrol-or-update/troubleshooting-your-enrolment",
+    "aliases": "electoral enrolment wrong details update",
+    "step": "Use the enrolment help to check or correct the electoral record. Contact the Electoral Commission if the online details cannot be corrected.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "enrolment"
+  },
+  {
+    "id": "benefit-travel",
+    "title": "Going overseas · Work and Income",
+    "url": "https://www.workandincome.govt.nz/on-a-benefit/overseas-travel",
+    "aliases": "benefit travel move overseas super pension dates",
+    "step": "Choose your payment type, including NZ Super if relevant, and temporary travel or moving. Tell Work and Income about changed plans before leaving. For dates already supplied, ask them to confirm the correction.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "overseas"
+  },
+  {
+    "id": "tax-leaving",
+    "title": "Leaving New Zealand · Inland Revenue",
+    "url": "https://www.ird.govt.nz/international-tax/individuals/leaving-new-zealand",
+    "aliases": "move overseas tax resident leaving",
+    "step": "Use the leaving NZ guidance and check what to update with Inland Revenue before going. Confirm your tax position with them.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "leaving"
+  },
+  {
+    "id": "justice-enquiry",
+    "title": "Enquiries including fines balances · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/about/question-feedback-or-complaint/",
+    "aliases": "court fine already paid reminder balance",
+    "step": "Choose the fines balance contact and ask the team to trace the payment before paying again. Keep the receipt for the Ministry and check any deadline on the reminder.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "fines"
+  },
+  {
+    "id": "jury",
+    "title": "Respond to a jury summons · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/courts/jury-service/respond-to-a-jury-summons/",
+    "aliases": "jury summons deferral change attendance",
+    "step": "Use the court contact on your summons promptly. To change dates, check how to apply for a deferral even if you already replied. Only the court can confirm the outcome.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "deferral"
+  },
+  {
+    "id": "court-hearing",
+    "title": "Hearing and vision access at court · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/accessibility-support/court-accessibility-services/support-for-the-blind-or-low-vision-and-hard-of-hearing/",
+    "aliases": "hearing loop hearing aids court support",
+    "step": "Contact the court before your visit. Ask what hearing equipment or other access support is available in your courtroom.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "hearing"
+  },
+  {
+    "id": "certify",
+    "title": "Get documents certified or witnessed · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/courts/going-to-court/pre/get-a-document-witnessed-certified-or-authenticated/",
+    "aliases": "certify documents witness copies JP",
+    "step": "Check who the receiving organisation accepts and whether it needs a certified copy, a witness or authentication. Follow the matching instructions before visiting.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "certified"
+  },
+  {
+    "id": "education-complaint",
+    "title": "Make a complaint about education · Ministry of Education",
+    "url": "https://www.education.govt.nz/node/187",
+    "aliases": "school concerns complaints teacher board",
+    "step": "Choose the school section and check how to raise concerns with the school or board. If that has already happened, follow the escalation contacts on the page.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "complaint"
+  },
+  {
+    "id": "learning-support",
+    "title": "Learning support at school · Ministry of Education",
+    "url": "https://www.education.govt.nz/parents-and-caregivers/schools-year-0-13/learning-support/supporting-your-child-if-they-need-extra-help-their-learning",
+    "aliases": "learning support coordinator school",
+    "step": "Contact the school and ask for the teacher or learning support coordinator to discuss what is needed. If starting soon, ask for a meeting before the start date.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "learning support"
+  },
+  {
+    "id": "food-trading",
+    "title": "Food business rules · Ministry for Primary Industries",
+    "url": "https://www.mpi.govt.nz/food-business/food-safety-rules",
+    "aliases": "food stall market seller trading permit rules",
+    "step": "Use the food rules tool for the activity. Check any additional stall, trading or event requirements with the local council before selling.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "food"
+  },
+  {
+    "id": "heritage",
+    "title": "Contact Heritage New Zealand Pouhere Taonga",
+    "url": "https://www.heritage.org.nz/about/contact-us",
+    "aliases": "wāhi tapu damage heritage site archaeology",
+    "step": "Ask the regional team how to report damage and involve mana whenua. Avoid disturbing the site. Keep sensitive site locations and cultural information out of the chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "contact"
+  },
+  {
+    "id": "lost-cards",
+    "title": "Lost or stolen cards and identity documents · Govt.nz",
+    "url": "https://www.govt.nz/browse/law-crime-and-justice/identity-theft/if-your-personal-information-has-been-stolen/",
+    "aliases": "stolen wallet lost bank card",
+    "step": "Contact the card issuer now through its official app or trusted contact number to block missing cards. Check the separate guidance for each identity document. Never send numbers or PINs in chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "card issuer"
+  },
+  {
+    "id": "legal-help",
+    "title": "Free community legal help · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/courts/going-to-court/legal-aid/legal-help/free-community-legal-help/",
+    "aliases": "community law family legal help",
+    "step": "Find a community law service and check whether it handles your question. Ask about appointment options. Discuss personal circumstances only with the adviser.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "community law"
+  },
+  {
+    "id": "child-name",
+    "title": "Change a child’s name · Govt.nz",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/changing-your-name/changing-your-childs-name/",
+    "aliases": "child baby change surname",
+    "step": "Use the instructions for the child’s age and check the consent and document checklist before using the form. Keep family records private.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "child"
+  },
+  {
+    "id": "open-account",
+    "title": "Banking in New Zealand · Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/live/setting-up-your-life-in-new-zealand/managing-your-money-banking-and-taxes-in-new-zealand/banking-in-new-zealand/",
+    "aliases": "open new bank account identification",
+    "step": "Check the account opening guidance, then confirm which documents your chosen bank accepts. Only give ID and bank details through the bank’s own channels.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "bank account"
+  },
+  {
+    "id": "inz-help",
+    "title": "Help with an application · Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/contact-us/",
+    "aliases": "visa correction technical issue interpreter Immigration contact",
+    "step": "Use the contact options for an existing application. Ask Immigration New Zealand how to correct or supply information securely. For language help, request an interpreter. Keep references, documents and letters out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "application"
+  },
+  {
+    "id": "visa-expiry",
+    "title": "Visa expiry · Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/process-to-apply/once-you-have-a-visa/if-you-stay-in-new-zealand-after-your-visa-expires/",
+    "aliases": "visa ends expiry expires expired",
+    "step": "If expiry is close or has passed, contact Immigration New Zealand now. Check the official expiry guidance for your situation. Do not assume an application or technical problem extends a visa.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "visa expires"
+  },
+  {
+    "id": "study-contact",
+    "title": "Contact StudyLink online · StudyLink",
+    "url": "https://studylink.govt.nz/online_forms/studylink_contact_us_form/new",
+    "aliases": "write StudyLink email contact support mobile",
+    "step": "Use the online enquiry form for a reply by email. For a course change, ask how it affects your existing application before applying again. Check the current response time for urgent requests.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "contact studylink"
+  },
+  {
+    "id": "study-dates",
+    "title": "Changed study dates · StudyLink",
+    "url": "https://www.studylink.govt.nz/in-study/study-details/change-study-dates.html",
+    "aliases": "change course dates study dates loan",
+    "step": "Check the section for your new start date. Tell StudyLink about the changed dates and check whether you need a returning application.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "study dates"
+  },
+  {
+    "id": "public-housing-update",
+    "title": "Changes while waiting for public housing · Work and Income",
+    "url": "https://www.workandincome.govt.nz/housing/find-a-house/waiting-for-public-housing.html",
+    "aliases": "update housing application household change",
+    "step": "Use the change of circumstances instructions. Tell Work and Income if someone joins or leaves the household and ask them to confirm the application was updated.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "situation changes"
+  },
+  {
+    "id": "citizenship-contact",
+    "title": "Current application enquiries · Citizenship Office",
+    "url": "https://www.govt.nz/organisations/department-of-internal-affairs/citizenship-contact-information/contact-the-citizenship-office/",
+    "aliases": "citizenship application documents correction",
+    "step": "Use the contact option for an existing application. Ask how to correct the submitted information or send replacement evidence securely. Do not include documents in chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "current application"
+  },
+  {
+    "id": "citizenship-ceremony",
+    "title": "Citizenship ceremonies · Govt.nz",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/how-to-apply-for-nz-citizenship/citizenship-ceremonies/",
+    "aliases": "citizenship ceremony oath affirmation te reo",
+    "step": "Check the section on the oath or affirmation in te reo Māori. Ask the ceremony organiser about language arrangements for the rest of the event.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "affirmation"
+  },
+  {
+    "id": "bdm-contact",
+    "title": "Contact Births, Deaths and Marriages · Govt.nz",
+    "url": "https://www.govt.nz/organisations/births-deaths-and-marriages/births-deaths-marriages-offices/in-new-zealand/",
+    "aliases": "certificate order missing tracking delay BDM",
+    "step": "For a missing certificate, check with the BDM contact centre before ordering again. Have the order confirmation ready for BDM. Use the overseas contact options if needed.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "contact centre"
+  },
+  {
+    "id": "ird-bank",
+    "title": "Update bank account details · Inland Revenue",
+    "url": "https://www.ird.govt.nz/managing-my-tax/updating-my-details/update-my-bank-account-details",
+    "aliases": "myIR working for families bank account",
+    "step": "In myIR choose the relevant account or payment type. Read the specific requirements for Working for Families if applicable. Enter bank details only in myIR.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "bank account"
+  },
+  {
+    "id": "acc-contact",
+    "title": "Get help with a claim · ACC",
+    "url": "https://www.acc.co.nz/contact",
+    "aliases": "ACC claim documents trouble upload contact",
+    "step": "Choose claim enquiries. For an upload problem, ask ACC to confirm what arrived and which secure alternative to use. Keep documents and claim details out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "claim enquiries"
+  },
+  {
+    "id": "hospital-support",
+    "title": "Support during a hospital stay · Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/hospitals-services/services-support/public-hospitals/your-stay-in-hospital",
+    "aliases": "hospital Maori support cultural liaison patient whānau",
+    "step": "Ask the ward team for Māori health or whānau support, or an interpreter if needed. Services vary. Ask which hospital only to find the local team, never for medical details.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "support"
+  },
+  {
+    "id": "te-reo-course",
+    "title": "Learn te reo Māori online · Te Wānanga o Raukawa",
+    "url": "https://www.wananga.com/courses/poupou-huia-te-reo-1",
+    "aliases": "learn te reo Māori beginner study adult",
+    "step": "For an online option check Poupou Huia Te Reo, the level, next intake and enrolment requirements. For in-person classes ask for a town or region.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "language"
+  },
+  {
+    "id": "medicine-cost",
+    "title": "Help with prescription costs · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/health-and-disability/prescriptions-and-gp-costs",
+    "aliases": "prescription pharmacy costs medication",
+    "step": "Check the prescription cost options and how to apply. If medicine is needed today, ask a pharmacist or an after-hours health service for help now. Do not wait for a funding decision for urgent care.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "prescription"
+  },
+  {
+    "id": "consent-check",
+    "title": "Check if building consent is needed · Building Performance",
+    "url": "https://buildit.codehub.building.govt.nz/",
+    "aliases": "shed exemption building consent check",
+    "step": "Use the official tool for the type of work and read its exclusions. Confirm local planning requirements and anything the tool does not cover with the council before starting.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "building consent"
+  },
+  {
+    "id": "test-id",
+    "title": "Identification at a driving test · NZTA",
+    "url": "https://www.nzta.govt.nz/driver-licences/apply-for-a-car-licence/identification",
+    "aliases": "driving test identity lost licence ID",
+    "step": "Read the practical test ID rules, including the section for a temporary licence. If your licence is missing and the test is soon, contact the testing agent now about ID or rebooking.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "practical driving test"
+  },
+  {
+    "id": "vehicle-privacy",
+    "title": "Registered person and ownership · NZTA",
+    "url": "https://www.nzta.govt.nz/vehicles/the-motor-vehicle-register/your-responsibilities-as-the-registered-person",
+    "aliases": "owner vehicle privacy registered person",
+    "step": "A registration record does not prove ownership. Do not identify a private individual or request a plate in chat. For a parking or safety problem, use the appropriate reporting service.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "registered person"
+  },
+  {
+    "id": "lost-pet",
+    "title": "LostPet · Companion Animal Register, independent service",
+    "url": "https://www.animalregister.co.nz/lostpet-info/",
+    "aliases": "report lost pet cat dog missing",
+    "step": "Use LostPet to check listings or report a lost animal. Ask the local council or a nearby shelter as well. This directory cannot locate a pet in real time.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "lostpet"
+  },
+  {
+    "id": "passport-nz",
+    "title": "Contact NZ Passports in New Zealand",
+    "url": "https://www.passports.govt.nz/contactus/in-new-zealand",
+    "aliases": "passport application support in NZ",
+    "step": "In New Zealand, call NZ Passports on 0800 22 50 50 to ask about a paper form or a stalled application. If calling is difficult, check the email and appointment options.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "0800 22 50 50"
+  },
+  {
+    "id": "winz-complaint",
+    "title": "Make a complaint about service · Work and Income",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/making-a-complaint.html",
+    "aliases": "WINZ complaint staff service feedback",
+    "step": "For a problem with service, open How to make a complaint. Choose a contact method or the online form. To challenge a decision about support, check the separate review process.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "how to make a complaint"
+  },
+  {
+    "id": "winz-appointment",
+    "title": "Book, change or cancel an appointment · Work and Income",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/our-services/appointments.html",
+    "aliases": "WINZ appointment change reschedule",
+    "step": "Open Appointments and check the contact options for booking, changing or cancelling a time. If you cannot attend, ask about alternatives and check what to bring.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "appointment"
+  },
+  {
+    "id": "visa-declined",
+    "title": "Options after a visa decision · Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/process-to-apply/if-your-visa-is-declined/",
+    "aliases": "declined visa challenge appeal review",
+    "step": "Choose temporary or residence visa. Check the current conditions and time limits for that decision on the agency page. Do not assume you qualify for review.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "declined"
+  },
+  {
+    "id": "tax-code",
+    "title": "Choose a tax code · Inland Revenue",
+    "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/what-tax-code-should-i-use",
+    "aliases": "IRD tax code check tool",
+    "step": "Use Inland Revenue’s tax code tool. Enter income details only on the official site. Check with Inland Revenue if you are unsure which situation fits.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "tax code"
+  },
+  {
+    "id": "study-address",
+    "title": "Update your address or contact details · StudyLink",
+    "url": "https://studylink.govt.nz/in-study/change-in-circumstances/address-and-contact-details.html",
+    "aliases": "update MyStudyLink address phone",
+    "step": "Choose the section for the support you get. For online updates open Personal details in MyStudyLink. Check separately how to report housing costs.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "personal details"
+  },
+  {
+    "id": "ird-relay",
+    "title": "Contact Inland Revenue through NZ Relay",
+    "url": "https://www.ird.govt.nz/contact-us/general/language-and-accessibility/deaf-and-hearing-impaired",
+    "aliases": "hearing speech Deaf NZ Relay",
+    "step": "Open Contact us through NZ Relay for accessible contact options. Keep tax and identity information out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "nz relay"
+  },
+  {
+    "id": "foodbank-directory",
+    "title": "Find a foodbank · Foodbank New Zealand, independent directory",
+    "url": "https://www.foodbank.co.nz/foodbanks",
+    "aliases": "local food bank directory food parcel",
+    "step": "Use the directory for the area already supplied. Contact the provider to confirm availability, referrals and what to bring before travelling. Do not assume it covers every town.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "foodbank"
+  },
+  {
+    "id": "passport-contact",
+    "title": "Get help with a passport application · NZ Passports",
+    "url": "https://www.passports.govt.nz/contactus",
+    "aliases": "passport problems contact office",
+    "step": "Choose your country or location to get the right passport office. For New Zealand check email or an in-person appointment if a phone call is difficult.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "contact"
+  },
+  {
+    "id": "ird-sites",
+    "title": "Find an Inland Revenue office · Inland Revenue",
+    "url": "https://www.ird.govt.nz/locations",
+    "aliases": "IRD walk in office customer sites",
+    "step": "Select your island and town. Check the local opening hours and walk-in or appointment options before travelling.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "walk in"
+  },
+  {
+    "id": "te-arawa",
+    "title": "Te Arawa Whānau Ora · Rotorua",
+    "url": "https://tearawawhanauora.org.nz/self-referral/",
+    "aliases": "whānau ora kaiārahi navigator Rotorua Te Arawa",
+    "step": "Check the provider’s contact details to ask about navigation in your area. For self-referral, check consent first. Give personal details only to the provider, never in chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "self referral"
+  },
+  {
+    "id": "tatou",
+    "title": "Tātou Collective · Pacific Whānau Ora providers",
+    "url": "https://tatoucollective.nz/for-whanau/find-a-service/",
+    "aliases": "Pasifika Pacific Whānau Ora services",
+    "step": "Find a provider by region and check coverage. Ask the provider about access and languages. No need to give a family history to the chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "service provider"
+  },
+  {
+    "id": "ngapuhi",
+    "title": "Iwi registration · Ngāpuhi",
+    "url": "https://ngapuhi.iwi.nz/iwi-registration-2025/registration/",
+    "aliases": "Ngāpuhi registration enrolment rēhita",
+    "step": "Read the preparation section and choose online or the downloadable form. Share whakapapa only with the iwi through its own process.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "register online"
+  },
+  {
+    "id": "waikato-tainui",
+    "title": "Tribal register · Waikato-Tainui",
+    "url": "https://waikatotainui.com/register/",
+    "aliases": "Waikato Tainui tribal registration membership",
+    "step": "Choose a new registration or an update to an existing record. Check the iwi’s own requirements and provide whakapapa only to the iwi.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "tribal register"
+  },
+  {
+    "id": "mymsd-login",
+    "title": "Trouble signing in to MyMSD · Work and Income",
+    "url": "https://www.workandincome.govt.nz/online-services/help/problems-logging-in.html",
+    "aliases": "MyMSD sign in login password code",
+    "step": "Choose the issue that matches your sign-in method. If the code goes to an old phone, use the contact option for that method. Never share codes or answers in chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "log in"
+  },
+  {
+    "id": "mymsd-application",
+    "title": "Find a saved or submitted form · Work and Income",
+    "url": "https://www.workandincome.govt.nz/online-services/help/cant-find-your-application",
+    "aliases": "MyMSD application saved submitted continue change",
+    "step": "For a submitted form, open Current applications in MyMSD. For a saved form, open Apply and choose the option to continue. If you need to correct a submitted form, follow the contact instructions instead of starting another one.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "submitted"
+  },
+  {
+    "id": "ird-message",
+    "title": "Send a secure message · Inland Revenue",
+    "url": "https://www.ird.govt.nz/myir-help/what-you-can-do/send-a-web-message",
+    "aliases": "myIR write message without calling",
+    "step": "If you can sign in to myIR, open Messages and select Send a message. Choose the relevant topic. Put private details only in myIR.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "send a message"
+  },
+  {
+    "id": "ird-address",
+    "title": "Update your main address · Inland Revenue",
+    "url": "https://www.ird.govt.nz/managing-my-tax/updating-my-details/update-my-main-address",
+    "aliases": "change IRD address",
+    "step": "Follow the main address steps in myIR. Check the instructions for other address types before making a change.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "main address"
+  },
+  {
+    "id": "ird-contact-update",
+    "title": "Update a phone number or email · Inland Revenue",
+    "url": "https://www.ird.govt.nz/managing-my-tax/updating-my-details/update-my-phone-number-or-email-address",
+    "aliases": "IRD change contact details phone email",
+    "step": "Choose phone or email on the update page. Check the separate instructions for two-step verification if you use that contact for sign-in codes.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "phone number"
+  },
+  {
+    "id": "passport-progress",
+    "title": "Continue or track a passport application · NZ Passports",
+    "url": "https://www.passports.govt.nz/continue-or-check-your-application",
+    "aliases": "passport tracking status saved application",
+    "step": "For an online application, open the application dashboard and check the status or continue a saved application. Keep application details on the official site.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "dashboard"
+  },
+  {
+    "id": "passport-missing",
+    "title": "Lost, stolen or damaged passport · NZ Passports",
+    "url": "https://www.passports.govt.nz/lost-stolen-passport",
+    "aliases": "passport lost stolen damaged",
+    "step": "Choose the section for what happened and follow the reporting instructions before applying for a replacement. Check the separate steps for urgent travel.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "lost"
+  },
+  {
+    "id": "rego-missing",
+    "title": "Rego or RUC label has not arrived · NZTA",
+    "url": "https://nzta.govt.nz/contact-us/email-us/i-havent-received-my-ruc-or-rego-label",
+    "aliases": "missing rego sticker RUC label",
+    "step": "Check the delivery time and address guidance first. If it is overdue, follow Order replacement motor vehicle and RUC labels. Do not pay for another renewal just to get a label.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "order replacement"
+  },
+  {
+    "id": "phone",
+    "title": "Update the address for a vehicle · NZTA",
+    "url": "https://www.nzta.govt.nz/do-it-online/change-your-vehicle-address",
+    "aliases": "change vehicle address",
+    "step": "Choose the option for someone with or without a New Zealand driver licence, or for an organisation. Enter the new address only on the NZTA site.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "address"
+  },
+  {
+    "id": "driving-test",
+    "title": "Book, change or cancel a practical driving test · NZTA",
+    "url": "https://www.nzta.govt.nz/driver-licences/sit-a-driving-test/practical-tests",
+    "aliases": "practical driving test booking reschedule cancel",
+    "step": "For an existing test, open Changing or cancelling your test and choose online or a driver licensing agent. For a new test use the booking section. Check current conditions before confirming.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "changing or cancelling"
+  },
+  {
+    "id": "visa-status",
+    "title": "Check a visa application · Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/check-your-application-progress/",
+    "aliases": "immigration visa application status tracking",
+    "step": "Choose how you applied and follow the instructions for that system. For Immigration Online check the status of submitted applications. Keep reference numbers out of chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "application status"
+  },
+  {
+    "id": "acc-status",
+    "title": "Check a claim or payment · ACC",
+    "url": "https://www.acc.co.nz/im-injured/myacc/get-tips-for-using-myacc",
+    "aliases": "myACC status claim payments",
+    "step": "Open the MyACC guide and choose claims or payments. Sign in only through ACC and keep claim information private.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "claim"
+  },
+  {
+    "id": "acc-review",
+    "title": "Request a review · ACC",
+    "url": "https://www.acc.co.nz/im-injured/resolve-an-issue/apply-for-a-review-acc33",
+    "aliases": "ACC decision challenge review",
+    "step": "Check the review instructions and time limit on the ACC page. Have the decision handy and enter information only with ACC.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "review"
+  },
+  {
+    "id": "tenancy-tribunal",
+    "title": "How to apply to the Tenancy Tribunal · Tenancy Services",
+    "url": "https://www.tenancy.govt.nz/disputes/tribunal/making-an-application/",
+    "aliases": "tenancy tribunal application dispute",
+    "step": "Check which tribunal handles the issue. Use the checklist for the application, evidence and current fee before opening the application tool.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "tribunal"
+  },
+  {
+    "id": "hutt-missed",
+    "title": "Report a missed bin or crate · Hutt City Council",
+    "url": "https://my.huttcity.govt.nz/rubbish-recycling/not-emptied",
+    "aliases": "Lower Hutt missed bin recycling collection",
+    "step": "If the bin was out for collection and was skipped, select the bin or crate in the council form. Enter the collection address only there.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "emptied"
+  },
+  {
+    "id": "renew-dog-dunedin",
+    "title": "Renew dog registration · Dunedin City Council",
+    "url": "https://www.dunedin.govt.nz/do-it-online/pay-online/dog-reregistration",
+    "aliases": "Dunedin dog registration renewal",
+    "step": "If you already have a dog registration account for this renewal, use the council payment option. Enter account details only with the council.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "renewal"
+  },
+  {
+    "id": "realme-help",
+    "title": "Help signing in · RealMe",
+    "url": "https://www.realme.govt.nz/en-nz/help/",
+    "aliases": "RealMe forgot password username code",
+    "step": "Choose the sign-in issue in Help. For a forgotten username or password, follow the recovery link on the RealMe login page. Never share codes in chat.",
+    "explicitOnly": true,
+    "reviewedOn": "2026-12-15",
+    "check": "password"
+  },
+  {
+    "id": "wellington-food",
+    "title": "Social Supermarket · Wellington City Mission",
+    "url": "https://wellingtoncitymission.org.nz/what-we-do/social-supermarket/",
+    "aliases": "food parcels Wellington region foodbank community food assistance",
+    "step": "Check how to arrange a visit before travelling. Shopping is by appointment or referral. If you already have a support worker, ask about a referral. The agency referral form is for organisations.",
+    "explicitOnly": true
+  },
+  {
+    "id": "power-disconnection",
+    "title": "Help before disconnection · Electricity Authority",
+    "url": "https://www.ea.govt.nz/your-power/consumer-care-obligations/if-youre-finding-it-hard-to-pay-your-bill/",
+    "aliases": "electricity disconnection power cut off payment support",
+    "step": "Contact your power company as soon as possible about the notice. Ask about payment support. Check the Electricity Authority’s guide if you need more help.",
+    "explicitOnly": true
+  },
+  {
+    "id": "community-help",
+    "title": "Find a Citizens Advice Bureau · independent community service",
+    "url": "https://www.cab.org.nz/find-a-cab",
+    "aliases": "CAB Citizens Advice Bureau in person community help fill in forms",
+    "step": "Look for your town and check the local bureau’s hours and contact options. Ask whether someone can help with your form before you travel. Keep documents out of chat.",
+    "explicitOnly": true
+  },
+  {
+    "id": "passport-paper",
+    "title": "Paper application forms · New Zealand Passports",
+    "url": "https://www.passports.govt.nz/paper-application-forms",
+    "aliases": "paper passport offline no login no RealMe",
+    "step": "Check which form fits the application before printing. If you cannot use a PDF, use the contact link to ask for help getting a paper copy.",
+    "explicitOnly": true
+  },
+  {
+    "id": "emergency-text",
+    "title": "Who can use 111 TXT · New Zealand Police",
+    "url": "https://www.police.govt.nz/faq/can-i-text-111",
+    "aliases": "emergency texting police deaf speech hearing register 111 TXT",
+    "step": "Only people already registered for 111 TXT can use it in an emergency. Texts from unregistered phones will not go through. For future use, follow the Police registration link for people who are Deaf, hard of hearing or speech impaired.",
+    "explicitOnly": true
+  },
+  {
+    "id": "ngai-tahu-registration",
+    "title": "Whakapapa registration · Te Rūnanga o Ngāi Tahu",
+    "url": "https://ngaitahu.iwi.nz/ngai-tahu/whakapapa/whakapapa-registration/",
+    "aliases": "Ngāi Tahu registration Kāi Tahu register whakapapa registration",
+    "step": "Read the registration instructions and choose the online or paper route. Enter whakapapa and documents only with Ngāi Tahu.",
+    "explicitOnly": true
+  },
+  {
+    "id": "mlc-rotorua",
+    "title": "Find an office · Māori Land Court",
+    "url": "https://www.xn--morilandcourt-wqb.govt.nz/en/contact-us/our-offices",
+    "aliases": "Rotorua Māori Land Court Waiariki office Maori land court contact",
+    "step": "Choose the district that covers the requested area. Open the office listing for phone and email details.",
+    "explicitOnly": true
+  },
+  {
+    "id": "maori-land-trust",
+    "title": "Set up a trust or incorporation · Māori Land Court",
+    "url": "https://www.xn--morilandcourt-wqb.govt.nz/en/maori-land/manage-your-land/set-up-a-trust-or-incorporation",
+    "aliases": "Māori land trust whānau trust ahu whenua trust set up land trust",
+    "step": "Use the court’s guide to check the steps for owners and the application process. Contact the court if you need help choosing a form.",
+    "explicitOnly": true
+  },
+  {
+    "id": "waitangi-lodge",
+    "title": "Claims process · Waitangi Tribunal",
+    "url": "https://waitangitribunal.govt.nz/en/claims-process/about-the-claims-process/the-claims-process",
+    "aliases": "Waitangi Tribunal claim lodge Treaty claim file Waitangi claim",
+    "step": "Open How you can file a claim for the sample claim form and filing routes. The Tribunal checks registration requirements.",
+    "explicitOnly": true
+  },
+  {
+    "id": "waitangi-enquiry",
+    "title": "Contact us · Waitangi Tribunal",
+    "url": "https://waitangitribunal.govt.nz/en/contact-us",
+    "aliases": "Waitangi Tribunal enquiry Tribunal contact Treaty claim question",
+    "step": "Choose the general enquiry contact for questions about the claims process. Use the document request contact for copies.",
+    "explicitOnly": true
+  },
+  {
+    "id": "marae-preparedness",
+    "title": "Get your marae ready for an emergency · Get Ready",
+    "url": "https://getready.govt.nz/prepared/marae",
+    "aliases": "marae emergency plan marae preparedness marae civil defence",
+    "step": "Follow the Marae Emergency Preparedness Plan link and work through the plan with your marae.",
+    "explicitOnly": true
+  },
+  {
+    "id": "tangihanga-funeral-grant",
+    "title": "Funeral Grant · Work and Income",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/funeral-grant.html",
+    "aliases": "tangihanga costs tangi kai costs funeral grant burial costs",
+    "step": "Read How to apply for the form, supporting documents and delivery options. Ask Work and Income to assess your request.",
+    "explicitOnly": true
+  },
+  {
+    "id": "rongoa-entry",
+    "title": "Using rongoā Māori to support your rehabilitation · ACC",
+    "url": "https://www.acc.co.nz/im-injured/what-we-cover/using-rongoaa-maaori-services",
+    "aliases": "rongoā Māori rongoa practitioner kairongoā Māori healing",
+    "step": "For ACC rehabilitation, follow the practitioner directory link. Ask ACC about access before booking. This page only covers the ACC pathway.",
+    "explicitOnly": true
+  },
+  {
+    "id": "community-driver-support",
+    "title": "Driver licensing support programmes · NZ Transport Agency Waka Kotahi",
+    "url": "https://www.nzta.govt.nz/driving-skills/learn-to-drive/driver-licensing-support-programmes",
+    "aliases": "driver licence support community driving programme community driver mentor Māori driver licence help",
+    "step": "Check the community driver mentor options. Ask about local providers and availability. This NZTA list covers a range of providers.",
+    "explicitOnly": true
+  },
+  {
+    "id": "kaupapa-maori-wellbeing",
+    "title": "Kaupapa Māori wellbeing services · Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/health-topics/mental-health/where-to-get-help/wellbeing-support/kaupapa-maori-wellbeing-services",
+    "aliases": "kaupapa Māori mental health Māori wellbeing support Māori mental health provider",
+    "step": "Find the kaupapa Māori support section. Check availability with the provider in your area.",
+    "explicitOnly": true
+  },
+  {
+    "id": "court-interpreter",
+    "title": "Court interpreters and accessible documents · Ministry of Justice",
+    "url": "https://www.justice.govt.nz/courts/going-to-court/pre/interpreters-language-and-disability-access/",
+    "aliases": "court interpreter court NZSL court language support",
+    "step": "Contact the court promptly to ask for an interpreter or an accessible document. Check the advance notice for your request. If the form is inaccessible, use the court contact option.",
+    "explicitOnly": true
+  },
+  {
+    "id": "ird-other-languages",
+    "title": "Services in other languages · Inland Revenue",
+    "url": "https://www.ird.govt.nz/contact-us/general/language-and-accessibility/other-languages",
+    "aliases": "IRD interpreter tax other languages Inland Revenue language support",
+    "step": "Use the number for your query, answer the prompts you can, and ask the customer service officer for your preferred language.",
+    "explicitOnly": true
+  },
+  {
+    "id": "ird-accessibility",
+    "title": "Language and accessibility options · Inland Revenue",
+    "url": "https://www.ird.govt.nz/contact-us/general/language-and-accessibility",
+    "aliases": "IRD website accessibility tax accessible website",
+    "step": "Check the available contact options. If you cannot use myIR, follow Contact us and ask Inland Revenue for help in a format you can use.",
+    "explicitOnly": true
+  },
+  {
+    "id": "police-non-emergency-online",
+    "title": "Non-emergency online reporting · New Zealand Police",
+    "url": "https://www.police.govt.nz/use-105",
+    "aliases": "Deaf Police non emergency Police without voice call Police online report 105 online",
+    "step": "Choose the online report option that matches the non-emergency matter.",
+    "explicitOnly": true
+  },
+  {
+    "id": "work-income-meeting-agent",
+    "title": "Someone to act on your behalf · Work and Income",
+    "url": "https://www.workandincome.govt.nz/on-a-benefit/your-rights-and-responsibilities/having-someone-act-on-your-behalf.html",
+    "aliases": "WINZ advocate MSD meeting help Work and Income support person meeting agent",
+    "step": "Ask Work and Income about bringing someone for support. If they will speak for you, check the one-meeting option under How to appoint an agent. Support and authorising an agent are different.",
+    "explicitOnly": true
+  },
+  {
+    "id": "nelson-accessible-buses",
+    "title": "Wheelchair access · eBus Nelson Tasman",
+    "url": "https://ebus.nz/using-ebus/ebus-faqs/",
+    "aliases": "Nelson accessible buses Nelson wheelchair bus Tasman accessible buses",
+    "step": "Open Accessibility for wheelchair access information, then check Conditions of Carriage for mobility aid restrictions.",
+    "explicitOnly": true
+  },
+  {
+    "id": "tenancy-language-support",
+    "title": "Contact and language support · Tenancy Services",
+    "url": "https://www.tenancy.govt.nz/about-tenancy-services/contact-us/",
+    "aliases": "tenancy interpreter rent language support Tenancy Services other languages",
+    "step": "For a tenancy question, ask Tenancy Services for an interpreter using the contact details on this page. Check the language support hours. Keep private letters out of chat.",
+    "explicitOnly": true
+  },
+  {
+    "id": "nzta-practical-test-booking",
+    "title": "Book a restricted licence test · Drive",
+    "url": "https://drive.govt.nz/restricted-licence/preparing-for-and-booking-the-test",
+    "aliases": "restricted test restricted licence booking driving test NZTA Waka Kotahi",
+    "step": "Follow the practical test booking link, then choose a location. Enter your details only on the official booking site.",
+    "explicitOnly": true
+  },
+  {
+    "id": "tenancy-repairs",
+    "title": "Tenancy Services damage and repairs",
+    "url": "https://www.tenancy.govt.nz/maintenance-and-inspections/damage-and-repairs/",
+    "aliases": "rental repairs landlord will not fix broken rental maintenance tenant",
+    "step": "Open the repairs page for the steps to raise a repair issue and find Tribunal help.",
+    "explicitOnly": true
+  },
+  {
+    "id": "tenancy-damp-mould",
+    "title": "Tenancy Services mould and dampness",
+    "url": "https://www.tenancy.govt.nz/maintenance-and-inspections/mould-and-dampness/",
+    "aliases": "damp flat mouldy rental mold healthy homes landlord damp",
+    "step": "Follow the dampness and mould steps. If the problem continues, check how to raise it with the landlord or Tenancy Services.",
+    "explicitOnly": true
+  },
+  {
+    "id": "tenancy-ending-notice",
+    "title": "Tenancy Services notice to end a tenancy",
+    "url": "https://www.tenancy.govt.nz/ending-a-tenancy/giving-notice-to-end-tenancy/",
+    "aliases": "eviction notice termination notice end tenancy landlord notice moving out",
+    "step": "Select the type of tenancy to check the notice process. Contact Tenancy Services promptly if you are unsure about a notice you received.",
+    "explicitOnly": true
+  },
+  {
+    "id": "msd-school-uniforms",
+    "title": "Work and Income school uniforms and stationery",
+    "url": "https://www.workandincome.govt.nz/eligibility/children/school-uniforms-and-stationery",
+    "aliases": "school uniform costs school clothes stationery costs WINZ school help school supplies",
+    "step": "Check the application section for MyMSD or phone contact options.",
+    "explicitOnly": true
+  },
+  {
+    "id": "ird-parental-leave-apply",
+    "title": "Apply for paid parental leave",
+    "url": "https://www.ird.govt.nz/paid-parental-leave/applications/apply",
+    "aliases": "paid parental leave PPL parental leave payment application IRD maternity pay",
+    "step": "Follow Inland Revenue's steps and apply through myIR.",
+    "explicitOnly": true
+  },
+  {
+    "id": "npdc-pothole-report",
+    "title": "Report a New Plymouth council issue with Antenno",
+    "url": "https://www.npdc.govt.nz/services/antenno/",
+    "aliases": "New Plymouth pothole pot hole NPDC road damage damaged footpath report road fault Waitara Inglewood",
+    "step": "Use Antenno's Report it option for a council road fault, or use the listed phone route for an urgent matter.",
+    "explicitOnly": true
+  },
+  {
+    "id": "family-start-providers",
+    "title": "Family Start programme and provider contacts",
+    "url": "https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/",
+    "aliases": "Family Start early parenting support home visiting new parents whanau support whānau support",
+    "step": "Check whether this programme for families with young children fits your needs. The provider list is a PDF. If you cannot open it, ask Oranga Tamariki for a local contact.",
+    "explicitOnly": true
+  },
+  {
+    "id": "passport-urgent",
+    "title": "New Zealand urgent passport service",
+    "url": "https://www.passports.govt.nz/urgent-travel",
+    "aliases": "urgent passport replacement lost passport urgent passport tomorrow urgent travel DIA passport",
+    "step": "Check the steps for your travel date, including when to phone. If the passport is lost or stolen, check the reporting instructions before applying.",
+    "explicitOnly": true
+  },
+  {
+    "id": "emergency",
+    "title": "Emergency help · NZ Police, Fire or Ambulance",
+    "url": "https://www.police.govt.nz/call-111",
+    "aliases": "immediate danger emergency fire ambulance police",
+    "step": "In New Zealand, call 111 now for immediate danger or an emergency. Ask for Police, Fire or Ambulance. Do not wait for a web search or a reply in chat.",
+    "explicitOnly": true
+  },
+  {
+    "id": "child-safety",
+    "title": "Report a concern about a child · Oranga Tamariki",
+    "url": "https://www.orangatamariki.govt.nz/worried-about-a-child-tell-us/",
+    "aliases": "child safety abuse report concern",
+    "step": "If a child is in immediate danger, call 111 now. Otherwise use the contact options on the Oranga Tamariki page. Share details directly with the agency.",
+    "explicitOnly": true
+  },
+  {
+    "id": "safe-housing",
+    "title": "Safe housing when escaping family violence · Work and Income",
+    "url": "https://www.workandincome.govt.nz/housing/nowhere-to-stay/family-violence.html",
+    "aliases": "unsafe partner family violence threats safe place",
+    "step": "If you are in immediate danger, call 111 and ask for Police. When safe, use this page for specialist support and somewhere safe to stay.",
+    "explicitOnly": true
+  },
+  {
+    "id": "gas-leak",
+    "title": "Gas leaks · WorkSafe",
+    "url": "https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/",
+    "aliases": "gas leak smell emergency",
+    "step": "For an emergency, call 111 from a safe location. Follow WorkSafe’s guidance for an indoor or outdoor leak and the local emergency gas contact.",
+    "explicitOnly": true
+  },
+  {
+    "id": "civil-defence",
+    "title": "Local Civil Defence contacts · National Emergency Management Agency",
+    "url": "https://www.civildefence.govt.nz/about/contact-us/find-your-emergency-management-committee",
+    "aliases": "flood river rising tsunami evacuation warning civil defence local updates",
+    "step": "If life is at risk call 111 now. Choose your region for local Civil Defence updates and follow official instructions. This directory does not carry live alerts.",
+    "explicitOnly": true
+  },
+  {
+    "id": "hb-tsunami",
+    "title": "Tsunami maps · Hawke’s Bay Emergency Management",
+    "url": "https://www.hbemergency.govt.nz/hazards/tsunami/",
+    "aliases": "tsunami evacuation map napier hastings hawkes bay",
+    "step": "Use the official evacuation zone information for Hawke’s Bay. Check current warnings directly with Civil Defence.",
+    "explicitOnly": true
+  },
+  {
+    "id": "urgent-costs",
+    "title": "Urgent or unexpected costs · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/urgent-costs",
+    "aliases": "benefit stopped immediate costs hardship",
+    "step": "Choose the cost you need help with. Open the relevant application or contact steps. Contact Work and Income directly about a stopped payment.",
+    "explicitOnly": true
+  },
+  {
+    "id": "housing-costs",
+    "title": "Help with housing costs · Work and Income",
+    "url": "https://www.workandincome.govt.nz/housing/live-in-home/housing-costs",
+    "aliases": "rent arrears hardship payments",
+    "step": "Choose the situation that matches your rent or housing costs and check the contact steps for that support.",
+    "explicitOnly": true
+  },
+  {
+    "id": "dental-costs",
+    "title": "Help with dental treatment costs · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/health-and-disability/dental-treatment",
+    "aliases": "urgent dental bill costs",
+    "step": "Check the dental cost and application steps. Ask the dental provider about urgent appointments directly. Work and Income can confirm what help is available.",
+    "explicitOnly": true
+  },
+  {
+    "id": "health-advice",
+    "title": "Find after-hours care or Healthline · Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/hospitals-services/which-health-service-should-i-use",
+    "aliases": "health advice after hours urgent medical dental care",
+    "step": "For a life-threatening emergency call 111 now. For other needs use the Healthline or after-hours options on this page. Do not share medical details here.",
+    "explicitOnly": true
+  },
+  {
+    "id": "pharmacy",
+    "title": "Find a pharmacy · Healthpoint (independent directory)",
+    "url": "https://www.healthpoint.co.nz/pharmacy/",
+    "aliases": "pharmacy prescription after hours",
+    "step": "Search by town or region and check opening hours. Contact the pharmacy directly to confirm availability.",
+    "explicitOnly": true
+  },
+  {
+    "id": "dunedin-fault",
+    "title": "Report a local fault · Dunedin City Council",
+    "url": "https://www.dunedin.govt.nz/home/contact-us",
+    "aliases": "Dunedin pipe water main street fault pothole",
+    "step": "Use the council contact page to report a local fault. For urgent faults use the phone option. Give the location directly to the council.",
+    "explicitOnly": true
+  },
+  {
+    "id": "nzsl-info",
+    "title": "Information in NZSL · Deaf Aotearoa (community organisation)",
+    "url": "https://www.deaf.org.nz/info-in-nzsl/",
+    "aliases": "sign language videos government NZSL translations",
+    "step": "Choose Government or a topic to find NZSL videos. Check the date and the agency’s own information for updates.",
+    "explicitOnly": true
+  },
+  {
+    "id": "oamaru-foodbank",
+    "title": "Ōamaru foodbanks · Foodbank New Zealand (independent directory)",
+    "url": "https://www.foodbank.co.nz/oamaru",
+    "aliases": "Oamaru Waitaki foodbank food parcel",
+    "step": "Contact the foodbank to confirm availability and collection arrangements before travelling.",
+    "explicitOnly": true
+  },
+  {
+    "id": "watercare",
+    "title": "Water bill hardship support · Watercare",
+    "url": "https://www.watercare.co.nz/residents/help-and-support/financial-hardship",
+    "aliases": "auckland water hardship overdue bills",
+    "step": "If Watercare is your supplier, check the payment support options and contact Watercare directly to discuss an overdue bill.",
+    "explicitOnly": true
+  },
+  {
+    "id": "hutt-city",
+    "title": "Contact Hutt City Council",
+    "url": "https://www.huttcity.govt.nz/council/contact-us",
+    "aliases": "lower hutt council office access",
+    "step": "Use the council contact details to confirm the best entrance and access arrangements for the office you intend to visit.",
+    "explicitOnly": true
+  },
+  {
+    "id": "dunedin-hospital",
+    "title": "Dunedin Hospital · Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/hospitals-services/hospitals/otago-southland/dunedin-hospital",
+    "aliases": "Dunedin hospital language support interpreter appointment",
+    "step": "Contact the hospital before your appointment. Ask the team to arrange language support, using the contact on your appointment letter if you have one.",
+    "explicitOnly": true
+  },
+  {
+    "id": "council",
+    "title": "Find the right council · Local Government New Zealand (council directory)",
+    "url": "https://www.lgnz.co.nz/local-government-in-nz/councils-in-aotearoa/council-websites-and-maps/",
+    "aliases": "local council dog registration rubbish recycling bins noise collection parking permits district city",
+    "step": "Ask which town or district. Follow the council directory to its own website. Search that domain for the task, confirm its service area and link the exact form. For an address lookup have the person enter their address on the council site."
+  },
+  {
+    "id": "dog-wellington",
+    "title": "Register a dog for the first time · Wellington City Council",
+    "url": "https://services.wellington.govt.nz/register-your-dog/",
+    "aliases": "wellington dog registration new first",
+    "step": "Confirm Wellington City and a first registration or move to Wellington. Open What you will need before beginning. Ask whether this is a renewal before recommending this form. For renewals choose Re-register a dog."
+  },
+  {
+    "id": "renew-dog-wellington",
+    "title": "Re-register a dog · Wellington City Council",
+    "url": "https://wellington.govt.nz/dogs-and-other-animals/dogs/register-your-dog/re-register-your-dog-online",
+    "aliases": "wellington city dog renewal re-registration annual dog rego",
+    "step": "For an existing Wellington City registration, choose Re-register my dog(s). Use the Web Reference on the council notice only on the council site. If the notice is missing, use the contact link on this page."
+  },
+  {
+    "id": "build-hamilton",
+    "title": "Building consent applications · Hamilton City Council",
+    "url": "https://hamilton.govt.nz/property-rates-and-building/building-consents/building-consent-checklist",
+    "aliases": "hamilton building consent application",
+    "step": "Confirm Hamilton City, review the council checklist and follow its application portal instructions."
+  },
+  {
+    "id": "rangitamiro",
+    "title": "Te Rangitāmiro · Whānau Ora",
+    "url": "https://www.rangitaamiro.nz/contact",
+    "aliases": "whanau ora navigator auckland Tāmaki Makaurau waikato hauraki taupo northland",
+    "step": "Check the current region on Te Puni Kōkiri’s For Whānau page, then select the rohe in Te Rangitāmiro’s directory and follow a nearby provider’s link."
+  },
+  {
+    "id": "mahutonga",
+    "title": "Māhutonga · Whānau Ora provider network",
+    "url": "https://www.mahutonga.co.nz/our-providers",
+    "aliases": "whanau ora navigator wellington waiariki taranaki manawatu whanganui tairawhiti",
+    "step": "Check the region on the provider network page. Follow the appropriate provider or contact Māhutonga to locate a navigator."
+  },
+  {
+    "id": "tauraki",
+    "title": "Te Tauraki · Whānau Ora in the South Island",
+    "url": "https://www.tetauraki.co.nz/commissioning",
+    "aliases": "whanau ora navigator kaitūwhana south island christchurch Ōtautahi dunedin Ōtepoti nelson Te Waipounamu",
+    "step": "Use the provider list beside the map to check which area each provider covers. Contact a local team to ask about a navigator."
+  },
+  {
+    "id": "death",
+    "title": "Order a death certificate",
+    "url": "https://www.govt.nz/browse/family-and-whanau/death-and-bereavement/get-a-death-certificate/",
+    "aliases": "death certificate copy BDM",
+    "step": "For an existing death record check the document, fee and delivery options. Use the official online or offline ordering method. For reporting a death follow the registration process instead."
+  },
+  {
+    "id": "marcert",
+    "title": "Order a marriage certificate",
+    "url": "https://www.govt.nz/browse/family-and-whanau/getting-married/get-a-marriage-certificate/",
+    "aliases": "marriage certificate copy married wedding BDM",
+    "step": "For proof of an existing marriage, check the ordering methods, fee and delivery options. For a future ceremony look for a marriage licence."
+  },
+  {
+    "id": "name",
+    "title": "Change your own name",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/changing-your-name/change-your-own-name/",
+    "aliases": "name change legal changing surname adult",
+    "step": "Choose the route for your circumstances and open the current form. Ask whether the change is for an adult or child if unclear."
+  },
+  {
+    "id": "building",
+    "title": "Apply for building consent · MBIE",
+    "url": "https://www.building.govt.nz/projects-and-consents/apply-for-building-consent",
+    "aliases": "building consent council permit construction build local renovation",
+    "step": "Check the application requirements here. Ask which town or district the building is in and locate the building consent portal on that council’s site."
+  },
+  {
+    "id": "road",
+    "title": "Register a vehicle · NZTA",
+    "url": "https://www.nzta.govt.nz/vehicles/vehicle-registration/registering-your-vehicle",
+    "aliases": "register car vehicle first imported plates registration",
+    "step": "For first registration, follow NZTA’s registration and plates process. For an existing vehicle check whether the user means renewing rego or changing the registered person."
+  },
+  {
+    "id": "rego",
+    "title": "Renew rego and manage a vehicle · NZTA",
+    "url": "https://www.nzta.govt.nz/do-it-online/motor-vehicles",
+    "aliases": "car licence license rego renew registration renewal motor vehicle licensing",
+    "step": "Choose the vehicle licensing transaction to renew rego. For a recently bought car use the change of registered person route."
+  },
+  {
+    "id": "stolen-property",
+    "title": "Report stolen property · New Zealand Police",
+    "url": "https://www.police.govt.nz/use-105/stolen-property",
+    "aliases": "stolen property theft items taken from vehicle",
+    "step": "For a non-emergency theft report, open the stolen property reporting link on the Police page. Enter item details only in the Police form."
+  },
+  {
+    "id": "stolen-vehicle",
+    "title": "Report a stolen vehicle · New Zealand Police",
+    "url": "https://www.police.govt.nz/faq/how-can-i-report-that-my-car-has-been-stolen",
+    "aliases": "car van truck vehicle theft stolen",
+    "step": "Follow the Police instructions for reporting a stolen vehicle. Use the reporting link or phone option on that page. Keep registration details out of chat."
+  },
+  {
+    "id": "lost",
+    "title": "Replace a driver licence · NZTA",
+    "url": "https://www.nzta.govt.nz/driver-licences/renew-or-replace-a-licence/replace-your-licence",
+    "aliases": "driver drivers driving licence license lost stolen missing damaged replacement",
+    "step": "Follow the replacement route and check identification requirements with NZTA. For an expiring licence use renewal."
+  },
+  {
+    "id": "toll",
+    "title": "Pay a road toll · NZTA",
+    "url": "https://www.nzta.govt.nz/do-it-online/tolling",
+    "aliases": "toll tolls tolling road Waka Kotahi payment",
+    "step": "Choose the payment option for your trip, toll account or notice on NZTA’s site."
+  },
+  {
+    "id": "car",
+    "title": "Change the registered person · NZTA",
+    "url": "https://www.nzta.govt.nz/vehicles/buying-or-selling-a-vehicle/vehicle-ownership",
+    "aliases": "bought sold buy sell car vehicle change ownership transfer buying selling",
+    "step": "Choose the buyer or seller instructions. Check each party’s notification steps separately."
+  },
+  {
+    "id": "police",
+    "title": "Get your own criminal record · Justice",
+    "url": "https://www.justice.govt.nz/criminal-records/get-your-own/",
+    "aliases": "police check conviction history personal background criminal record",
+    "step": "For a copy of your own record follow Justice’s request process. If an organisation requires police vetting, ask it to initiate that instead."
+  },
+  {
+    "id": "vet",
+    "title": "Police vetting · NZ Police",
+    "url": "https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service/vetting-faqs",
+    "aliases": "police vetting agency organisation employer volunteering",
+    "step": "Ask the requesting organisation about its vetting process. For a personal conviction history use Justice’s criminal record service."
+  },
+  {
+    "id": "oia",
+    "title": "Request official information · Ombudsman",
+    "url": "https://www.ombudsman.parliament.nz/what-ombudsman-can-help/requests-official-information/make-request-official-information",
+    "aliases": "official information act oia lgoima documents request",
+    "step": "Identify the public body holding the information and send your request there. Use the Ombudsman’s guide to frame it. For personal records ask the agency about its privacy process."
+  },
+  {
+    "id": "complaint",
+    "title": "Complain about a public organisation · Ombudsman",
+    "url": "https://www.ombudsman.parliament.nz/make-complaint",
+    "aliases": "complain complaint government department agency council ombudsman",
+    "step": "Check whether the organisation has considered your complaint first. Use the Ombudsman’s screening questions for the next route."
+  },
+  {
+    "id": "park",
+    "title": "Mobility parking permits · CCS Disability Action (independent provider)",
+    "url": "https://www.ccsdisabilityaction.org.nz/mobility-parking/",
+    "aliases": "disability disabled mobility parking permit application renewal",
+    "step": "Choose the permit type and check the application or renewal steps with the provider."
+  },
+  {
+    "id": "childcare",
+    "title": "Childcare Subsidy · Work and Income",
+    "url": "https://www.workandincome.govt.nz/products/a-z-benefits/childcare-subsidy.html",
+    "aliases": "child care childcare subsidy preschool fees",
+    "step": "Under How to apply, distinguish a subsidy alone from a combined application. For the subsidy alone check the existing or new client route. For school-age care look for OSCAR."
+  },
+  {
+    "id": "food",
+    "title": "Help paying for food · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/urgent-costs/food",
+    "aliases": "urgent food assistance grant kai groceries WINZ",
+    "step": "Open How to apply. Current clients can check the MyMSD option. If you are new or cannot use MyMSD, check the call instructions or the Work and Income contact options in this guide."
+  },
+  {
+    "id": "emergency-housing",
+    "title": "Emergency housing · Work and Income",
+    "url": "https://www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html",
+    "aliases": "nowhere to stay tonight homeless emergency shelter urgent accommodation",
+    "step": "Choose Apply for emergency housing and follow the contact steps for someone who needs a place to stay. The public housing waiting list is a separate process."
+  },
+  {
+    "id": "social",
+    "title": "Apply for public housing · Work and Income",
+    "url": "https://www.workandincome.govt.nz/housing/find-a-house/apply-for-public-housing.html",
+    "aliases": "public state social housing application waiting list",
+    "step": "Start with the Work and Income call instructions, then check the assessment steps. Existing tenants should contact their housing provider about repairs."
+  },
+  {
+    "id": "power",
+    "title": "Help with power, gas or water bills · Work and Income",
+    "url": "https://www.workandincome.govt.nz/eligibility/living-expenses/heating-and-power-bills",
+    "aliases": "power electricity gas water bills paying heating",
+    "step": "Open How to apply and call Work and Income using the number on that page. Check the alternate formats if needed. Keep account numbers out of chat."
+  },
+  {
+    "id": "public-interpreters",
+    "title": "Request a spoken language interpreter · Ministry for Ethnic Communities",
+    "url": "https://www.ethniccommunities.govt.nz/resources/language-services-support-and-information/about-government-interpreting-services/accessing-interpreting-services",
+    "aliases": "interpreter languages translation government agency speaking phone meeting",
+    "step": "Call the agency and say ‘Interpreter’ and the name of the language. Stay on the line. For a meeting, contact the agency in advance to arrange language support."
+  },
+  {
+    "id": "nzsl-interpreters",
+    "title": "Find out about NZSL interpreters · NZSL Board",
+    "url": "https://www.nzsl.govt.nz/interpreters",
+    "aliases": "NZSL New Zealand Sign Language interpreter booking",
+    "step": "Ask the organisation arranging your appointment about an NZSL interpreter. The NZSL Board guide explains booking and working with an interpreter."
+  },
+  {
+    "id": "access-msd-nzsl",
+    "title": "Contact Work and Income without a voice call",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment",
+    "aliases": "Work and Income WINZ deaf NZSL sign language NZ Relay hard of hearing speech Deaf Services",
+    "step": "Open Contact our Deaf Services team for text and email options, or use the NZ Relay link. You can ask the team about an interpreter for an appointment. Keep personal details out of chat."
+  },
+  {
+    "id": "access-msd-interpreter",
+    "title": "Speak to Work and Income in another language",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/contact-us/language-lines/index.html",
+    "aliases": "WINZ MSD interpreter language lines te reo Māori translation",
+    "step": "Look for your language and its phone number. If it is missing, use the number for your enquiry and ask for an interpreter. The NZ Sign Language section also has a video and transcript."
+  },
+  {
+    "id": "msd-formats",
+    "title": "Work and Income information in accessible formats",
+    "url": "https://www.workandincome.govt.nz/about-this-site/alternate-formats.html",
+    "aliases": "MSD WINZ large print Easy Read EasyRead plain language alternate formats",
+    "step": "Find your topic, then choose an available format such as large print or Easy Read. If the format you need is missing, ask Work and Income for help."
+  },
+  {
+    "id": "msd-centre",
+    "title": "Find a Work and Income service centre",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/contact-us/find-a-service-centre.html",
+    "aliases": "MSD WINZ visit office in person local service centre address",
+    "step": "Choose your region to find the nearest centre. Check closures and appointment arrangements before travelling. You do not need to share your street address here."
+  },
+  {
+    "id": "msd-review",
+    "title": "Ask Work and Income to review a decision",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/review-of-decisions.html",
+    "aliases": "WINZ MSD review decision challenge benefit declined reconsideration appeal",
+    "step": "Check the time limit under How to apply. Start with the contact step. If unresolved, the page explains how to use the form or write a letter. For a decision on medical grounds, follow the separate medical review link."
+  },
+  {
+    "id": "msd-review-medical",
+    "title": "Ask Work and Income to review a medical decision",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/feedback-and-complaints/review-of-a-medical-decision",
+    "aliases": "WINZ MSD medical grounds decision challenge medical review",
+    "step": "Open How to apply for a medical review. Check the time limit and contact options there. Keep medical and case details out of chat."
+  },
+  {
+    "id": "msd",
+    "title": "Phone Work and Income",
+    "url": "https://www.workandincome.govt.nz/about-work-and-income/contact-us/phone-numbers",
+    "aliases": "winz msd contact work income callback phone number call helpline",
+    "step": "Choose the topic or accessibility option on the contact page for the right number."
+  },
+  {
+    "id": "pataka",
+    "title": "Search Māori Land Court records · Pātaka Whenua",
+    "url": "https://www.xn--morilandcourt-wqb.govt.nz/the-court-record/our-record",
+    "aliases": "maori land whenua records owner shares block map search pātaka",
+    "step": "Follow Pātaka Whenua from the court guide. Look for guest access to search court records before creating a login. Enter names and block details only on the official portal."
+  },
+  {
+    "id": "succession",
+    "title": "Succession to Māori land · Māori Land Court",
+    "url": "https://www.xn--morilandcourt-wqb.govt.nz/en/maori-land/becoming-a-landowner/succession",
+    "aliases": "whenua succession inheritance inherited shares form Māori land",
+    "step": "Read the court’s succession steps and use the linked application and document checklist. Avoid sharing family details in chat."
+  },
+  {
+    "id": "kura",
+    "title": "Find a school · Education Counts",
+    "url": "https://www.educationcounts.govt.nz/find-school",
+    "aliases": "find school Māori education language kura kaupapa medium nearby schools",
+    "step": "Search by region or school name. Confirm language provision and enrolment directly with the kura."
+  },
+  {
+    "id": "kohanga",
+    "title": "Find a kōhanga reo · Te Kōhanga Reo National Trust",
+    "url": "https://www.kohanga.ac.nz/tuwahi-o-nga-kohanga-reo",
+    "aliases": "kohanga reo Māori early childhood preschool language",
+    "step": "Use the Trust’s directory to find a kōhanga in the relevant rohe and ask it about enrolment."
+  },
+  {
+    "id": "whakapapa",
+    "title": "Research whakapapa · National Library",
+    "url": "https://natlib.govt.nz/researchers/guides/whakapapa",
+    "aliases": "whakapapa genealogy Māori ancestry history whānau research",
+    "step": "Choose a collection from the research guide. For iwi registration speak directly to the relevant iwi. Keep personal family details out of chat."
+  },
+  {
+    "id": "rates",
+    "title": "Rates rebate application forms · Govt.nz",
+    "url": "https://www.govt.nz/browse/housing-and-property/getting-help-with-housing/getting-a-rates-rebate/rates-rebate-application-form/",
+    "aliases": "council rates rebate discount",
+    "step": "Use the calculator and document checklist, then print the current form or get it from the council. Check extra declarations for retirement villages and company-share apartments. Follow the council submission instructions."
+  },
+  {
+    "id": "register-birth",
+    "title": "Register a birth · SmartStart",
+    "url": "https://smartstart.services.govt.nz/register-my-baby",
+    "aliases": "register baby birth newborn registration",
+    "step": "Use the birth registration service. For a copy of an existing record choose Order a birth certificate."
+  },
+  {
+    "id": "citizenship",
+    "title": "Apply for NZ citizenship · Govt.nz",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/how-to-apply-for-nz-citizenship/apply-for-nz-citizenship/",
+    "aliases": "citizen citizenship naturalisation",
+    "step": "Check the application route and document checklist before starting."
+  },
+  {
+    "id": "marriage",
+    "title": "Get a marriage licence · Govt.nz",
+    "url": "https://www.govt.nz/browse/family-and-whanau/getting-married/get-a-marriage-licence/",
+    "aliases": "marriage license wedding married",
+    "step": "Check the ceremony type and application timing on the official page."
+  },
+  {
+    "id": "roll",
+    "title": "Māori electoral option · Govt.nz",
+    "url": "https://www.govt.nz/browse/engaging-with-government/enrol-and-vote-in-an-election/choose-between-the-maori-roll-or-general-roll/",
+    "aliases": "Māori roll general roll switching voter registration",
+    "step": "Review the roll options and current dates before changing enrolment."
+  },
+  {
+    "id": "whanau-ora",
+    "title": "Whānau Ora · Te Puni Kōkiri",
+    "url": "https://www.tpk.govt.nz/en/a-matou-whakaarotau/whanau-ora/for-whanau",
+    "aliases": "kaiārahi navigator kaiarahi whānau support Māori services kaiwhina kaiwhakatere",
+    "step": "Use the town or region already given. Ask for a region only if it is missing. Open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation."
+  },
+  {
+    "id": "iwi",
+    "title": "Te Kāhui Māngai · iwi and Māori organisations",
+    "url": "https://tkm.govt.nz/",
+    "aliases": "hapū rohe local marae affiliation registration iwi contacts directory whakapapa",
+    "step": "Look up the relevant iwi or rohe, then contact the organisation directly for registration or whakapapa enquiries."
+  },
+  {
+    "id": "whenua",
+    "title": "Te Kooti Whenua Māori · Māori Land Court",
+    "url": "https://www.māorilandcourt.govt.nz/",
+    "aliases": "pātaka whenua succession land shares owners ownership block records trust māori land",
+    "step": "Choose Pātaka Whenua for records or the court’s succession guidance for inherited interests. Keep names and whakapapa off this tool."
+  },
+  {
+    "id": "papakainga",
+    "title": "Māori housing · Te Puni Kōkiri",
+    "url": "https://www.tpk.govt.nz/en/nga-putea-me-nga-ratonga/maori-housing",
+    "aliases": "papakāinga housing building homes whenua kāinga repairs",
+    "step": "Look for papakāinga support and regional Te Puni Kōkiri contacts. Check local planning requirements with the relevant council."
+  },
+  {
+    "id": "hauora",
+    "title": "Kaupapa Māori providers · Healthpoint (independent directory)",
+    "url": "https://www.healthpoint.co.nz/community-health-and-social-services/whanau-ora-2/kaupapa-maori-whanau-ora/",
+    "aliases": "hauora whānau ora health Māori providers kaupapa services",
+    "step": "Filter by region and check the provider’s own intake and contact details."
+  },
+  {
+    "id": "tpk",
+    "title": "Te Puni Kōkiri",
+    "url": "https://www.tpk.govt.nz/en",
+    "aliases": "Māori development services funding regional offices grants marae",
+    "step": "Choose a service or a regional office for local assistance."
+  },
+  {
+    "id": "passport",
+    "title": "New Zealand Passports",
+    "url": "https://www.passports.govt.nz/home",
+    "aliases": "passport baby uruwhenua renew renewal whakahou lost child replacement",
+    "step": "Choose the relevant application, renewal or lost passport route. Check the live processing time before booking travel."
+  },
+  {
+    "id": "birth",
+    "title": "Order a birth certificate · Govt.nz",
+    "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/proving-and-protecting-your-identity/order-a-birth-certificate/",
+    "aliases": "tiwhikete whānau birth certificate copy replacement BDM",
+    "step": "For an existing registration check the certificate type, fee, delivery and ordering options including post or phone. Place the order with Births, Deaths and Marriages. For a new baby use Register your baby. For family history check the historical records option first."
+  },
+  {
+    "id": "identity",
+    "title": "RealMe",
+    "url": "https://www.realme.govt.nz/en-nz/",
+    "aliases": "realme login identity verification password reset",
+    "step": "Choose login help or verified identity depending on what the agency requests."
+  },
+  {
+    "id": "immigration",
+    "title": "Immigration New Zealand",
+    "url": "https://www.immigration.govt.nz/",
+    "aliases": "visa nzeta residence immigrant immigration work permit",
+    "step": "Find the visa by purpose, then use its official apply or status link."
+  },
+  {
+    "id": "licence",
+    "title": "Renew your driver licence · NZTA",
+    "url": "https://www.nzta.govt.nz/driver-licences/renew-or-replace-a-licence/renew-your-licence",
+    "aliases": "raihana taraiwa driver drivers driving licence license renew renewal waka kotahi",
+    "step": "Check the renewal instructions and agent locator before visiting."
+  },
+  {
+    "id": "vehicle",
+    "title": "Vehicles · NZTA Waka Kotahi",
+    "url": "https://www.nzta.govt.nz/vehicles/",
+    "aliases": "car vehicle rego registration ownership wof ruc road user charges renew",
+    "step": "Choose the vehicle transaction, such as renewing rego or changing the registered person."
+  },
+  {
+    "id": "bond",
+    "title": "Apply for a bond refund · Tenancy Services",
+    "url": "https://www.tenancy.govt.nz/rent-bond-and-bills/bond/refunding-a-bond/how-to-apply-for-a-bond-refund/",
+    "aliases": "rental bond money back refund tenant landlord",
+    "step": "Ask if the person is a tenant or landlord. Tenants can ask their landlord to start the refund and check email for the notice. Landlords use Bond Hub or supported property software. If stuck, use the Tenancy Services contact on this page."
+  },
+  {
+    "id": "tenancy",
+    "title": "Tenancy Services",
+    "url": "https://www.tenancy.govt.nz/",
+    "aliases": "rent renting landlord tenant flat tenancy tribunal notice mould repairs",
+    "step": "Choose the tenancy topic, then use the linked forms or dispute process."
+  },
+  {
+    "id": "housing",
+    "title": "Kāinga Ora",
+    "url": "https://kaingaora.govt.nz/",
+    "aliases": "state housing public homes existing maintenance tenant repairs",
+    "step": "For an existing tenancy choose tenant services. For a new public housing request check Work and Income."
+  },
+  {
+    "id": "support",
+    "title": "Check what you might get · Work and Income",
+    "url": "https://www.workandincome.govt.nz/online-services/eligibility/index.html",
+    "aliases": "winz msd benefits financial support assistance eligibility accommodation supplement jobseeker disability allowance superannuation",
+    "step": "Use the official checker privately as an estimate. Exit the checker and open Apply online separately through Work and Income to start an application."
+  },
+  {
+    "id": "mymsd",
+    "title": "Work and Income online services · MyMSD",
+    "url": "https://www.workandincome.govt.nz/online-services/index.html",
+    "aliases": "msd winz mymsd apply benefit upload documents appointment income declare public housing",
+    "step": "Choose Apply online for a new application or MyMSD to manage existing details."
+  },
+  {
+    "id": "ird",
+    "title": "IRD numbers for individuals · Inland Revenue",
+    "url": "https://www.ird.govt.nz/irdnum-individuals",
+    "aliases": "ird number tax identification apply",
+    "step": "Select the route that matches where you live and whether you recently arrived."
+  },
+  {
+    "id": "gst-return",
+    "title": "File a GST return · Inland Revenue",
+    "url": "https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst/file-your-gst-return",
+    "aliases": "file GST return",
+    "step": "Open the GST filing instructions. In myIR, look for Returns and transactions beside the GST account. The page also explains paper filing."
+  },
+  {
+    "id": "tax-return",
+    "title": "File an individual income tax return · Inland Revenue",
+    "url": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/what-happens-at-the-end-of-the-tax-year/individual-income-tax-return---ir3/complete-my-individual-income-tax-return---ir3",
+    "aliases": "personal income tax return IR3",
+    "step": "Check whether you need an individual return first. If so, follow the IR3 instructions for myIR or the paper form. Enter financial details only with Inland Revenue."
+  },
+  {
+    "id": "myir-login",
+    "title": "Help logging into myIR · Inland Revenue",
+    "url": "https://www.ird.govt.nz/myir-help/logging-into-myir/issues-with-logging-into-myir",
+    "aliases": "IRD myIR login password username locked out",
+    "step": "Select the sign-in issue on Inland Revenue’s page. Use the recovery link there. Never share passwords or codes in chat."
+  },
+  {
+    "id": "tax",
+    "title": "Inland Revenue · myIR",
+    "url": "https://www.ird.govt.nz/",
+    "aliases": "myir tax refund gst kiwisaver child support paid parental leave",
+    "step": "Choose the tax topic for guidance or open myIR directly to manage your account."
+  },
+  {
+    "id": "employment",
+    "title": "Employment New Zealand",
+    "url": "https://www.employment.govt.nz/",
+    "aliases": "pay holiday leave wage dismissal redundancy mediation employment agreement",
+    "step": "Select the employment issue and look for the relevant resolution service or calculator."
+  },
+  {
+    "id": "acc",
+    "title": "ACC",
+    "url": "https://www.acc.co.nz/",
+    "aliases": "injury accident claim compensation rehabilitation myacc",
+    "step": "Use the claims guidance or open MyACC to manage a claim."
+  },
+  {
+    "id": "health",
+    "title": "Health New Zealand",
+    "url": "https://www.healthnz.govt.nz/",
+    "aliases": "hospital doctor GP enrolment vaccination health services",
+    "step": "Find the service by region or use the hospital directory."
+  },
+  {
+    "id": "study",
+    "title": "StudyLink",
+    "url": "https://www.studylink.govt.nz/",
+    "aliases": "student loan allowance wānanga study costs mystudylink",
+    "step": "Choose the student support type and check the application steps."
+  },
+  {
+    "id": "education",
+    "title": "Ministry of Education",
+    "url": "https://www.education.govt.nz/",
+    "aliases": "school enrolment education learning early childhood kura kōhanga reo",
+    "step": "Find the relevant school or early learning guidance and check local enrolment information."
+  },
+  {
+    "id": "justice",
+    "title": "Ministry of Justice",
+    "url": "https://www.justice.govt.nz/",
+    "aliases": "court fines legal aid family disputes tribunal criminal record",
+    "step": "Choose the court or service and use the relevant form or contact route."
+  },
+  {
+    "id": "business",
+    "title": "Companies Register",
+    "url": "https://companies-register.companiesoffice.govt.nz/",
+    "aliases": "company search register director incorporate annual return",
+    "step": "Search the register or select a company maintenance task."
+  },
+  {
+    "id": "vote",
+    "title": "Electoral Commission",
+    "url": "https://vote.nz/",
+    "aliases": "voting election enrol electoral roll Māori roll",
+    "step": "Choose enrolment or update details and check the current electoral options."
+  },
+  {
+    "id": "conservation",
+    "title": "Department of Conservation",
+    "url": "https://www.doc.govt.nz/",
+    "aliases": "doc hut camping campsite great walks booking permits",
+    "step": "Find the place or activity and use its official booking or permit link."
+  },
+  {
+    "id": "directory",
+    "title": "Government A–Z · Govt.nz",
+    "url": "https://www.govt.nz/organisations/",
+    "aliases": "agency agencies government contacts",
+    "step": "Look up the agency or council by name. For local services ask for the town or district, then search the council’s own site."
+  },
+  {
+    "id": "govt",
+    "title": "New Zealand Government",
+    "url": "https://www.govt.nz/",
+    "aliases": "government services",
+    "step": "Browse by topic or search for the exact service and follow the link to its agency."
+  }
+]

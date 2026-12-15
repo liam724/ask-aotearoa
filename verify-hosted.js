@@ -4,6 +4,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import config from "./server.json" with { type: "json" };
 import { councils } from "./councils.js";
 import { services, guides } from "./services.js";
+import { sourceCounts, sourceSearch } from "./source-search.js";
 import { find } from "./search.js";
 
 // Use only public examples. Fail if the endpoint is healthy but behind the release.
@@ -72,6 +73,21 @@ try {
     }),
   );
   assert.deepEqual(entries.sort(byId), expected.sort(byId));
+  for (const keywords of [
+    "FamilyBoost claim",
+    "temporary additional support",
+    "Inland Revenue donation tax credits",
+  ]) {
+    const result = await call("list_nz_services", { keywords });
+    assert.deepEqual(result.sources, sourceCounts);
+    assert.ok(result.leads.length);
+    assert.deepEqual(result.leads, sourceSearch(keywords));
+  }
+  const urgent = await call("list_nz_services", {
+    keywords: "child support cannot breathe",
+  });
+  assert.deepEqual(urgent.leads, []);
+  assert.equal(urgent.routes[0].id, "emergency");
   const examples = [
     "WINZ food grant in NZSL",
     "Work and Income interpreter",
@@ -140,7 +156,21 @@ try {
     "wallet stolen with bank cards and driver licence",
     "a permit for Saturday",
     "learning support at school",
+    "claim FamilyBoost",
+    "temporary additional support",
     "I already paid my court fine",
+    "What financial help can my whānau get",
+    "Save my benefit form",
+    "MyMSD email notifications",
+    "Order a birth certificate by post",
+    "Book an accessible train from Auckland to Wellington",
+    "Hamilton to Auckland train tickets",
+    "Wellington train alerts",
+    "Kōhanga reo funding",
+    "Water supply has stopped in Napier",
+    "Treaty claim",
+    "Leaving hospital and need help at home",
+    "My benefit application was declined",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });

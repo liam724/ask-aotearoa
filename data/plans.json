@@ -1,0 +1,6 @@
+[
+  {"start":["support"],"skip":["notified","alerts","notifications","alert","notification"],"steps":["support","?wff-estimate","benefit-apply","mymsd-application"]},
+  {"start":["benefit-apply"],"steps":["benefit-apply","mymsd-application"]},
+  {"start":["birth","death","marcert"],"skip":["historical","history","genealogy","register","registration","newborn","baby","correct","change","overseas","abroad"],"steps":["current","bdm-contact"]},
+  {"start":["rail-book","rail-access"],"steps":["?rail-access","rail-book"]}
+]

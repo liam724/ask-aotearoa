@@ -1,10 +1,229 @@
+import { travel } from "./journeys.js";
 // Existing applications and contact problems need a route back to the right
 // organisation. Never imply an application, payment or change has been made.
 export function followUp(t, has, direct) {
   const mentions = (re) => re.test(t);
   if (
+    has("hospital") &&
+    (has("discharge", "discharged", "leaving", "leave", "discharging") ||
+      mentions(/\b(going home|transport home|home help)\b/))
+  )
+    return direct("leaving-hospital");
+  if (has("towed", "towing") && has("car", "van", "vehicle")) {
+    const pickup =
+      has("school", "daycare", "kindergarten") &&
+      has("child", "daughter", "son", "tamariki");
+    const r = direct("council", "private-towing");
+    if (pickup)
+      r.guidance =
+        "First contact the school or caregiver and arrange safe collection. " +
+        r.guidance;
+    r.question =
+      "Was the vehicle on a public road or private property, and in which town?";
+    r.routes[0].step =
+      "For a public road, check the local council or transport authority for towed vehicles.";
+    return r;
+  }
+  if (
+    has("birth") &&
+    has("registration", "register", "registered") &&
+    has("already", "sent", "submitted", "registered") &&
+    has("add", "parent", "correct", "amend", "change", "wrong")
+  ) {
+    const r = direct("bdm-contact");
+    r.routes[0].step =
+      "Ask Births, Deaths and Marriages how to amend a submitted registration or add a parent and what evidence is required. Do not register the same birth again.";
+    return r;
+  }
+  if (
+    has("visa") &&
+    has("number") &&
+    has("tax", "ird") &&
+    !has("expiry", "expires", "declined", "expired", "status")
+  ) {
+    const r = direct("immigration", "ird");
+    if (has("work", "job", "employment"))
+      r.routes[0].step =
+        "Check the work visa options for your job offer. Confirm the requirements directly with Immigration New Zealand.";
+    return r;
+  }
+  if (
+    has("place", "places", "geographic", "town") &&
+    has("name", "names") &&
+    has("maori", "official", "gazetteer")
+  )
+    return direct("place-name");
+  if (has("gazetteer")) return direct("place-name");
+  if (
+    has("citizenship") &&
+    mentions(/\b(easy read|easyread|braille|large print|accessible format)\b/)
+  ) {
+    const r = direct("citizenship-contact");
+    r.routes[0].step =
+      "Ask the Citizenship Office for Easy Read or your preferred format. Ask how they can explain the information if that format is unavailable.";
+    return r;
+  }
+  if (
+    has("bond", "tenancy") &&
+    mentions(/\b(hear|hearing|deaf|speech|relay)\b/) &&
+    !has("tribunal", "court", "eviction")
+  ) {
+    const r = direct("tenancy-language-support");
+    r.routes[0].step =
+      "Open the Deaf or hearing-impaired contact section for Video Relay, or use the written enquiry option. Select the bond topic for a lodgement or refund.";
+    return r;
+  }
+  if (
+    has("ird", "tax", "myir") &&
+    mentions(
+      /\b(self employed|self employment|working for myself|sole trader)\b/,
+    ) &&
+    !has("return", "gst", "loan", "payment")
+  )
+    return direct("self-employed", "ird-message");
+  if (
+    has("kohanga") &&
+    has("funding", "fund", "grants", "grant", "finance", "putea")
+  )
+    return {
+      ...direct("kohanga-trust"),
+      question:
+        "What is the funding for, such as running costs, property or a new kōhanga reo?",
+    };
+  if (
+    (has("wff") &&
+      !has(
+        "complaint",
+        "review",
+        "declined",
+        "change",
+        "cancel",
+        "update",
+        "debt",
+        "payments",
+        "payment",
+        "contact",
+      )) ||
+    (mentions(/\bworking for families\b/) &&
+      has(
+        "estimate",
+        "calculator",
+        "amount",
+        "calculate",
+        "eligible",
+        "qualify",
+      ))
+  )
+    return direct("wff-estimate");
+  if (
+    has("family", "families", "whanau", "parents") &&
+    !has(
+      "ora",
+      "court",
+      "leave",
+      "violence",
+      "emergency",
+      "staying",
+      "home",
+      "adoption",
+      "school",
+      "immigration",
+    ) &&
+    (has("financial", "benefits") ||
+      mentions(/\bfamily assistance\b/) ||
+      (has("claim") &&
+        !has("injury", "injured", "accident", "insurance", "compensation"))) &&
+    !has(
+      "childcare",
+      "supporting",
+      "leave",
+      "visa",
+      "tax",
+      "immigration",
+      "acc",
+      "decision",
+      "appeal",
+      "stopped",
+      "contact",
+      "review",
+      "working",
+      "deaf",
+      "interpreter",
+      "nzsl",
+      "speech",
+    )
+  )
+    return direct("support", "wff-estimate");
+  if (
+    has("benefits", "benefit") &&
+    has("notified", "notifications", "alerts", "alert") &&
+    !has("letter", "letters", "mymsd", "winz", "msd")
+  ) {
+    const r = direct("support");
+    r.guidance =
+      "I cannot monitor entitlements or send reminders. Check possible support on the official site. MyMSD letter notifications are separate. " +
+      r.guidance;
+    return r;
+  }
+  const trip = travel(t, direct);
+  if (trip) return trip;
+  if (has("scams") && has("report", "reporting", "reported"))
+    return direct("report-scams");
+  if (
+    has("record") &&
+    !has(
+      "police",
+      "medical",
+      "criminal",
+      "court",
+      "health",
+      "land",
+      "education",
+      "school",
+      "tax",
+      "birth",
+      "military",
+      "war",
+      "service",
+    ) &&
+    mentions(/\b(my|own|copy of) records?\b/)
+  )
+    return {
+      ...direct("directory"),
+      question:
+        "What kind of record do you need, or which organisation holds it? A general topic is enough.",
+    };
+  if (
+    mentions(/\b(owe money|owe them money|debt letter)\b/) &&
+    !has("ird", "tax", "winz", "msd", "fine", "studylink", "acc")
+  )
+    return {
+      ...direct("directory"),
+      question:
+        "Which organisation does the letter name? Check its contact details independently before paying. Do not share the letter or a reference number.",
+    };
+  if (
+    has("claim", "compensation") &&
+    mentions(/\bclaim compensation\b/) &&
+    !has("injury", "acc", "flight", "damage", "insurance", "work")
+  )
+    return {
+      ...direct("directory"),
+      question:
+        "What is the claim about, such as an injury, a purchase or a service? No personal details needed.",
+    };
+  if (
     has("food") &&
-    has("stall", "market", "permit", "licence","vendor", "selling", "sell", "trading")
+    has(
+      "stall",
+      "market",
+      "permit",
+      "licence",
+      "vendor",
+      "selling",
+      "sell",
+      "trading",
+    )
   )
     return direct("food-trading", "council");
   if (
