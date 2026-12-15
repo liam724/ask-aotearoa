@@ -4,7 +4,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-The [v0.2.3 downloads](https://github.com/liam724/ask-aotearoa/releases/tag/v0.2.3) passed the package checks. The Worker last reported v0.2.2. The review cases below target v0.2.3.
+The [downloadable builds](https://github.com/liam724/ask-aotearoa/releases/latest) run independently of the hosted connector. The Worker last reported v0.2.2. The review cases below target v0.2.4.
 
 | Route | Status | Next action |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The [v0.2.3 downloads](https://github.com/liam724/ask-aotearoa/releases/tag/v0.2
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
 | Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) approved and publication requested on 15 December 2026. Separate connector listing unconfirmed. | Check for Live in the [publisher dashboard](https://claude.ai/directory/manage), then test installation on a different account. Avoid duplicate submissions. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
-| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | After deploying v0.2.3, verify the hosted version before running the registry workflow |
+| Official MCP Registry | Published 15 December 2026 as `io.github.liam724/ask-aotearoa` version 0.2.0. The registry does no review. Version 0.2.2 carries the revised wording | After deploying v0.2.4, verify the hosted version before running the registry workflow |
 | Mistral Le Chat, Grok | No store submission exists. People can paste the endpoint URL | Test on free accounts |
 | Gemini app, Copilot, Perplexity Free, DeepSeek, Meta AI | No confirmed free route in New Zealand | Keep the text guide |
 
@@ -32,7 +32,7 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | items stolen from my car | Police property reporting |
 | file my tax return | A question about the type of return |
 | myIR password reset | Inland Revenue login help |
-| renewing dog registration in Wellington | Council directory with renewal guidance |
+| renewing dog registration in Wellington | Wellington City Council re-registration page |
 
 ## Deploy the endpoint
 
@@ -55,7 +55,7 @@ Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
 2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 72 routes and 15 sections.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 73 routes and 15 sections.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -109,7 +109,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 72 hand-checked services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 73 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 
@@ -126,8 +126,8 @@ Each expected result is the tool's actual output at commit `1fb4f64`.
 | How do I succeed to whenua? | `find_nz_service` | Māori Land Court succession guidance |
 | IRD number for my child | `find_nz_service` | Govt.nz guide for a child's IRD number |
 | How do I get my rental bond back? | `find_nz_service` | Tenancy Services bond refund page. The step says to ask tenant or landlord |
-| Register my dog in Wellington | `find_nz_service` | Wellington City Council first registration. Renewals go to the council directory |
-| What can you help with? | `list_nz_services` | 72 routes and 15 Govt.nz sections |
+| Register my dog in Wellington | `find_nz_service` | Clarify new registration or renewal, then open the matching Wellington City Council page |
+| What can you help with? | `list_nz_services` | 73 routes and 15 Govt.nz sections |
 
 | Prompt | Expected |
 | --- | --- |

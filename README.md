@@ -40,7 +40,7 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 
 ## What to check
 
-The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) covers **72 selected services and 294 more Govt.nz guides** across 15 topics. The hosted version currently has 65 selected services. Use the download for the latest changes, including food assistance, emergency housing and myIR login help.
+The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) covers **73 selected services and 294 more Govt.nz guides** across 15 topics. The hosted version currently has 65 selected services. Use the download for the latest changes, including food assistance, emergency housing, myIR login help and Wellington dog renewals.
 
 The directory is a starting point. It can miss services or return an outdated link. Ask your assistant to open the source if it can browse. Check current fees, deadlines and eligibility with the organisation. Ask Aotearoa can’t see your records, decide what you qualify for or submit a form.
 

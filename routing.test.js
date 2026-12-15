@@ -48,7 +48,12 @@ for (const [id, topics] of Object.entries({
     "IRD login help",
     "forgot my IR password",
   ],
-  council: [
+  "renew-dog-wellington": [
+    "Wellington City dog re-registration",
+    "Wellington dog reregistration",
+    "Wellington annual dog registration",
+    "renew dog rego in Wellington",
+    "re-registering my dogs Wellington",
     "renewing dog registration in Wellington",
     "re-register my dog Wellington",
   ],
@@ -112,5 +117,19 @@ test("keep both immediate needs", () => {
 
 test("dog renewals give renewal instructions", () => {
   const route = find("renewing dog registration in Wellington").routes[0];
-  assert.match(route.step, /dog registration renewal/);
+  assert.equal(
+    route.url,
+    "https://wellington.govt.nz/dogs-and-other-animals/dogs/register-your-dog/re-register-your-dog-online",
+  );
+  assert.match(route.step, /Web Reference/);
+  assert.match(
+    find("renew Auckland dog registration").routes[0].step,
+    /dog registration renewal/,
+  );
+});
+
+test("clarify first registration or renewal for Wellington City", () => {
+  const topic = "Wellington dog registration";
+  assert.match(find(topic).question, /first.*renew/);
+  assert.deepEqual(ids(topic), ["dog-wellington", "renew-dog-wellington"]);
 });

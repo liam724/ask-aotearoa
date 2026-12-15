@@ -13,7 +13,14 @@ export const services = [
     "Register a dog for the first time · Wellington City Council",
     "services.wellington.govt.nz/register-your-dog/",
     "wellington dog registration new first",
-    "Confirm Wellington City and a first registration or move to Wellington. Open What you will need before beginning. For renewals use the council’s renewal process.",
+    "Confirm Wellington City and a first registration or move to Wellington. Open What you will need before beginning. Ask whether this is a renewal before recommending this form. For renewals choose Re-register a dog.",
+  ],
+  [
+    "renew-dog-wellington",
+    "Re-register a dog · Wellington City Council",
+    "wellington.govt.nz/dogs-and-other-animals/dogs/register-your-dog/re-register-your-dog-online",
+    "wellington city dog renewal re-registration annual dog rego",
+    "For an existing Wellington City registration, choose Re-register my dog(s). Use the Web Reference on the council notice only on the council site. If the notice is missing, use the contact link on this page.",
   ],
   [
     "build-hamilton",
