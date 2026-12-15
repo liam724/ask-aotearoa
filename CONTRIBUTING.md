@@ -16,6 +16,14 @@ The same registry supplies the MCP server and text guide. The matcher uses local
 
 The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Six overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
 
+## Review a weekly report
+
+Open the latest scheduled [Check service routes](https://github.com/liam724/ask-aotearoa/actions/workflows/check.yml) run and follow the page links in its summary. The checker flags dead pages, unexpected redirects and blocked requests separately. It also looks for the expected topic in the title or main heading of [selected service pages](link-review.js), including urgent assistance and Māori services.
+
+- Start with failed checks and changed topics. Follow the link from the agency’s own navigation before replacing a destination. Test the new address and first step.
+- Open blocked pages in a regular browser. A blocked request leaves the destination unverified. Keep it separate from confirmed broken pages.
+- If a heading changed but the route is still right, record the date and source in the pull request and update its expected phrase. Avoid copying policy text or changing the test just to make it pass.
+
 ## Run locally
 
 With Node 24 and zip installed, run the following from the repository root.
