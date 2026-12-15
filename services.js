@@ -682,7 +682,7 @@ export const services = [
     "Whānau Ora · Te Puni Kōkiri",
     "www.tpk.govt.nz/en/a-matou-whakaarotau/whanau-ora/for-whanau",
     "kaiārahi navigator kaiarahi whānau support Māori services kaiwhina kaiwhakatere",
-    "Ask for a broad region, then open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation.",
+    "Use the town or region already given. Ask for a region only if it is missing. Open the access section. Follow the current regional commissioning agency link for local providers. For Pacific services look for the national option. Do not infer eligibility or affiliation.",
   ],
   [
     "iwi",

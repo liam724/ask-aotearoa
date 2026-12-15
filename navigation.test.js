@@ -178,7 +178,13 @@ for (const topic of [
   "Whanau Ora Murihiku",
   "Whānau Ora Otago",
 ])
-  test(topic, () => assert.equal(find(topic).routes[0].id, "tauraki"));
+  test(topic, () => {
+    const { routes, question } = find(topic);
+    assert.equal(routes[0].id, "tauraki");
+    assert.equal(question, undefined);
+    for (const { step } of routes)
+      assert.doesNotMatch(step, /ask for a broad region/i);
+  });
 for (const family of ["newborn", "baby", "daughter", "son", "tamariki"])
   test("IRD for " + family, () =>
     assert.match(
