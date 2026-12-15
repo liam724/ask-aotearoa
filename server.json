@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liam724/ask-aotearoa",
+  "title": "Ask Aotearoa",
+  "description": "Find New Zealand government and Māori services, official links and next steps. Independent.",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/liam724/ask-aotearoa#readme",
+  "repository": {
+    "url": "https://github.com/liam724/ask-aotearoa",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp"
+    }
+  ]
+}
