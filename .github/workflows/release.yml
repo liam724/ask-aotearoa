@@ -1,0 +1,36 @@
+name: Publish release
+# Manual only. Builds the downloads from this commit and publishes them as v<version in package.json>.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What changed, in a sentence or two
+        required: true
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sh build.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          set -eu
+          version=$(node -p 'require("./package.json").version')
+          (cd dist && sha256sum Ask-Aotearoa.txt ask-aotearoa.mcpb ask-aotearoa-plugin.zip) | tee sums.txt
+          printf '%s\n\nSHA-256\n```\n%s\n```\n' "$NOTES" "$(cat sums.txt)" > notes.md
+          gh release create "v$version" dist/Ask-Aotearoa.txt dist/ask-aotearoa.mcpb dist/ask-aotearoa-plugin.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ask Aotearoa $version" --notes-file notes.md
