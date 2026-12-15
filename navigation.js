@@ -1,6 +1,13 @@
 // Use the same decision points in the MCP and in the portable guide.
 export const decisions = [
   [
+    "tax",
+    "return",
+    "personal individual company business gst trust partnership",
+    "Is this an individual income tax return, a business return or another type of return?",
+    "tax-return tax",
+  ],
+  [
     "work",
     "income",
     "contact phone eligibility check call housing power support appointment online benefit winz childcare",

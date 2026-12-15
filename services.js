@@ -26,7 +26,7 @@ export const services = [
     "rangitamiro",
     "Te Rangitāmiro · Whānau Ora",
     "www.rangitaamiro.nz/contact",
-    "whanau ora navigator auckland waikato hauraki taupo northland",
+    "whanau ora navigator auckland Tāmaki Makaurau waikato hauraki taupo northland",
     "Check the current region on Te Puni Kōkiri’s For Whānau page, then select the rohe in Te Rangitāmiro’s directory and follow a nearby provider’s link.",
   ],
   [
@@ -40,7 +40,7 @@ export const services = [
     "tauraki",
     "Te Tauraki · Whānau Ora in the South Island",
     "www.tetauraki.co.nz/commissioning",
-    "whanau ora navigator kaitūwhana south island christchurch dunedin nelson",
+    "whanau ora navigator kaitūwhana south island christchurch Ōtautahi dunedin Ōtepoti nelson Te Waipounamu",
     "Open Kaitūwhana services and look up the nearest provider. Contact the provider directly to check access.",
   ],
   [
@@ -84,6 +84,20 @@ export const services = [
     "www.nzta.govt.nz/do-it-online/motor-vehicles",
     "car licence license rego renew registration renewal motor vehicle licensing",
     "Choose the vehicle licensing transaction to renew rego. For a recently bought car use the change of registered person route.",
+  ],
+  [
+    "stolen-property",
+    "Report stolen property · New Zealand Police",
+    "www.police.govt.nz/use-105/stolen-property",
+    "stolen property theft items taken from vehicle",
+    "For a non-emergency theft report, open the stolen property reporting link on the Police page. Enter item details only in the Police form.",
+  ],
+  [
+    "stolen-vehicle",
+    "Report a stolen vehicle · New Zealand Police",
+    "www.police.govt.nz/faq/how-can-i-report-that-my-car-has-been-stolen",
+    "car van truck vehicle theft stolen",
+    "Follow the Police instructions for reporting a stolen vehicle. Use the reporting link or phone option on that page. Keep registration details out of chat.",
   ],
   [
     "lost",
@@ -156,6 +170,20 @@ export const services = [
     "Under How to apply, distinguish a subsidy alone from a combined application. For the subsidy alone check the existing or new client route. For school-age care look for OSCAR.",
   ],
   [
+    "food",
+    "Help paying for food · Work and Income",
+    "www.workandincome.govt.nz/eligibility/urgent-costs/food",
+    "urgent food assistance grant kai groceries WINZ",
+    "Open How to apply. Current clients can check the MyMSD option. If you are new or cannot use MyMSD, use the call instructions on the page.",
+  ],
+  [
+    "emergency-housing",
+    "Emergency housing · Work and Income",
+    "www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html",
+    "nowhere to stay tonight homeless emergency shelter urgent accommodation",
+    "Choose Apply for emergency housing and follow the contact steps for someone who needs a place to stay. The public housing waiting list is a separate process.",
+  ],
+  [
     "social",
     "Apply for public housing · Work and Income",
     "www.workandincome.govt.nz/housing/find-a-house/apply-for-public-housing.html",
@@ -166,7 +194,7 @@ export const services = [
     "power",
     "Help with power, gas or water bills · Work and Income",
     "www.workandincome.govt.nz/eligibility/living-expenses/heating-and-power-bills",
-    "urgent power electricity gas water bills paying heating",
+    "power electricity gas water bills paying heating",
     "Open How to apply and call Work and Income using the number on that page. Check the alternate formats if needed. Keep account numbers out of chat.",
   ],
   [
@@ -371,6 +399,27 @@ export const services = [
     "www.ird.govt.nz/irdnum-individuals",
     "ird number tax identification apply",
     "Select the route that matches where you live and whether you recently arrived.",
+  ],
+  [
+    "gst-return",
+    "File a GST return · Inland Revenue",
+    "www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/filing-gst/file-your-gst-return",
+    "file GST return",
+    "Open the GST filing instructions. In myIR, look for Returns and transactions beside the GST account. The page also explains paper filing.",
+  ],
+  [
+    "tax-return",
+    "File an individual income tax return · Inland Revenue",
+    "www.ird.govt.nz/income-tax/income-tax-for-individuals/what-happens-at-the-end-of-the-tax-year/individual-income-tax-return---ir3/complete-my-individual-income-tax-return---ir3",
+    "personal income tax return IR3",
+    "Check whether you need an individual return first. If so, follow the IR3 instructions for myIR or the paper form. Enter financial details only with Inland Revenue.",
+  ],
+  [
+    "myir-login",
+    "Help logging into myIR · Inland Revenue",
+    "www.ird.govt.nz/myir-help/logging-into-myir/issues-with-logging-into-myir",
+    "IRD myIR login password username locked out",
+    "Select the sign-in issue on Inland Revenue’s page. Use the recovery link there. Never share passwords or codes in chat.",
   ],
   [
     "tax",
