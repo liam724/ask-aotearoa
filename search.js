@@ -2,6 +2,7 @@ import { services, guides } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
   Object.entries({
+    dogs: "dog",
     licences: "licence",
     license: "licence",
     drivers: "driver",
@@ -56,7 +57,7 @@ const words = (text) =>
         .replace(/\botautahi\b/g, "christchurch")
         .replace(/\botepoti\b/g, "dunedin")
         .replace(/\bte waipounamu\b/g, "south island")
-        .replace(/\bre-?register(?:ing)?\b/g, "renew")
+        .replace(/\bre-?regist(?:er(?:ing)?|ration)\b/g, "renew")
         .match(/[a-z0-9]+/g) ?? []
     )
       .filter((w) => !skip.has(w))
@@ -80,6 +81,7 @@ const regional = new Map([
 // Never suggest these on a loose match such as “urgent”, “stolen” or “password”.
 const specific = new Set([
   "dog-wellington",
+  "renew-dog-wellington",
   "food",
   "emergency-housing",
   "stolen-vehicle",
@@ -127,24 +129,44 @@ function direct(...ids) {
 export function find(topic) {
   const keys = words(topic);
   if (/\bnew driv(?:er|ers|ing) licen[cs]e\b/i.test(topic)) keys.add("first");
+  const has = (...terms) => terms.some((w) => keys.has(w));
   if (
     keys.has("dog") &&
-    ["register", "registered", "registration", "renew"].some((w) => keys.has(w))
+    has("register", "registered", "registration", "renew", "rego")
   ) {
     const local =
       keys.has("wellington") &&
-      !["renew", "hutt", "porirua", "kapiti", "wairarapa", "region"].some((w) =>
-        keys.has(w),
+      !has(
+        "hutt",
+        "porirua",
+        "kapiti",
+        "wairarapa",
+        "masterton",
+        "carterton",
+        "region",
+        "regional",
       );
-    if (local) return direct("dog-wellington");
+    const renewal = has("renew", "annual");
+    if (local) {
+      if (renewal) return direct("renew-dog-wellington");
+      if (
+        has("first", "puppy", "moving", "moved") ||
+        /\bnew dog\b/i.test(topic)
+      )
+        return direct("dog-wellington");
+      return {
+        ...direct("dog-wellington", "renew-dog-wellington"),
+        question:
+          "Is this a first registration in Wellington City or a renewal?",
+      };
+    }
     const result = direct("council");
-    if (keys.has("renew")) {
+    if (renewal) {
       result.routes[0].step =
         "Confirm the town or district and open its council website from the directory. Search the council site for dog registration renewal. Skip first-time registration forms.";
     }
     return result;
   }
-  const has = (...terms) => terms.some((w) => keys.has(w));
   const any = (set) => [...set].some((w) => keys.has(w));
   const exact = guides.find(
     (s) => s.title.toLowerCase() === topic.trim().toLowerCase(),
@@ -222,8 +244,7 @@ export function find(topic) {
   const choice = decisionsByTopic.find(
     (d) => any(d.a) && (!d.b.size || any(d.b)) && !any(d.exclude),
   );
-  if (choice)
-    return { ...direct(...choice.ids), question: choice.question };
+  if (choice) return { ...direct(...choice.ids), question: choice.question };
   const matches = [];
   for (const { service, title, terms } of index) {
     if (

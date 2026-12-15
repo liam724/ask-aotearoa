@@ -211,7 +211,7 @@ for (const topic of [
 }
 for (const [topic, id] of Object.entries({
   "Wellington dog registration": "dog-wellington",
-  "Wellington dog registration renewal": "council",
+  "Wellington dog registration renewal": "renew-dog-wellington",
   "dog registration in Auckland": "council",
   "Upper Hutt dog registration Wellington": "council",
   "Hamilton building consent": "build-hamilton",
@@ -231,7 +231,12 @@ for (const [topic, id] of Object.entries({
   );
 test("Keep location-specific and unrelated registration forms out of generic searches", () => {
   for (const topic of [
-    "Wellington dog registration renewal",
+    "dog registration renewal",
+    "Wellington region dog registration renewal",
+    "Wellington Porirua dog registration renewal",
+    "Lower Hutt Wellington dog renewal",
+    "dog registration renewal Wellington Kāpiti",
+    "dog registration renewal Wellington Masterton",
     "dog registration",
     "Wellington Porirua dog registration",
   ])

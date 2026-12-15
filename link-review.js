@@ -2,6 +2,7 @@
 // A change prompts a review. A match cannot confirm current policy.
 export const expectedTopics = new Map(
   Object.entries({
+    "renew-dog-wellington": "re-register your dog",
     food: "food",
     "emergency-housing": "emergency housing",
     social: "public housing",
