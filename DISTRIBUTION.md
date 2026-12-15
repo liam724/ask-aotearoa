@@ -6,7 +6,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 | Route | Status | Next action |
 | --- | --- | --- |
-| Text guide, MCPB and plugin ZIP on GitHub Releases | Working. The v0.2.0 files match a fresh build of commit `1fb4f64` | None |
+| Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Run it after any wording or directory change |
 | Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working. Deployed 15 December 2026 and verified from outside Cloudflare with an MCP SDK client | Confirm the Free plan in the dashboard |
 | Claude custom connector, any plan | Endpoint ready. Not yet tested inside Claude | Add it on a Free account and run the review cases |
 | Claude directory | Not submitted | Owner submits the connector, then the plugin |
