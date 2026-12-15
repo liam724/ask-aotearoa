@@ -4,7 +4,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-**The hosted MCP is the release people use.** The Worker and public registry were verified at v0.2.4 on 15 December 2026. GitHub published v0.3.0 downloads separately. The candidate on main is v0.3.1. Both publication workflows now check the public Worker before publishing. A merged pull request alone does not update Cloudflare.
+**The hosted MCP is the release people use.** The Worker and public registry were verified at v0.2.4 on 15 December 2026. GitHub published v0.3.0 downloads separately. The candidate on main is v0.3.1. Both publication workflows now check the public Worker before publishing. The [Deploy and verify MCP workflow](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml) runs on each push to main, including merged pull requests. Check the latest run for the live result.
 
 The existing Claude plugin uses the same hosted URL and picks up server updates automatically. The optional skill ships separately with the plugin. No new plugin submission is needed to fix hosted search.
 
@@ -38,15 +38,26 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
-For v0.3.1, expect 423 destinations and 30 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
+For v0.3.1, expect 423 destinations and 32 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
 
 ## Deploy the endpoint
 
-Use an authorised Cloudflare session with Node 24 and a clean checkout of current main. After a history rewrite, clone again to avoid reintroducing old commits. Confirm Workers Free, the existing Worker `ask-aotearoa` on `ask-aotearoa-nz.workers.dev`, logging off and no private bindings. Keep a private record of the previous deployment for rollback. Stop if a newer service is already live. Keep deployment credentials out of GitHub, chat and logs.
+### One-time setup
 
-Run `npm ci --ignore-scripts` and `npm run verify:hosted`. If the live checks already pass, skip the deploy. Otherwise review the mismatch. For an older live version, run `npm run deploy:hosted` in that authorised session. It runs tests, checks there is an existing deployment, builds a preview locally, deploys and verifies the public endpoint. A failed final check does not undo the deploy. Wait for propagation and check again. If the service remains unhealthy, roll back to the previous deployment and verify it.
+Use the existing `ask-aotearoa` Worker in the dedicated Workers Free account. GitHub and Cloudflare can use different logins. In the [production environment](https://github.com/liam724/ask-aotearoa/settings/environments/30870346574/edit), keep the deployment branch policy restricted to the **main branch**. Add two environment secrets. Do not use repository secrets, commit a token or paste it into chat.
 
-After success update the hosted status here and in the README. Publish the MCP Registry entry once for the verified version. Downloads are optional. A registry listing cannot deploy code. No links between the GitHub and Cloudflare accounts are required for this process.
+- `CLOUDFLARE_ACCOUNT_ID` is the account ID from Cloudflare’s Workers & Pages overview.
+- `CLOUDFLARE_API_TOKEN` is a [custom token](https://dash.cloudflare.com/profile/api-tokens) with **Account → Workers Scripts → Edit** only for that account. This permission covers other Workers in the account too. Keep unrelated services in a separate account. No DNS, billing or GitHub integration access is needed.
+
+### Every merge
+
+The build runs tests and checks the bundled Worker locally. Pull requests stop there. For main, a separate job checks the latest commit and updates the existing Worker at `ask-aotearoa.ask-aotearoa-nz.workers.dev`. Only the upload step receives Cloudflare credentials. It checks the target, bindings and logging first. No new Worker, database or domain is created.
+
+A successful run means the public endpoint reported the merged revision, expected version, both read-only tools, matching directory and example results. Verification retries during rollout. A failed check after upload does **not** undo the deployment. Inspect the run, restore the previous known good Worker in Cloudflare if needed, and revert or fix the change on main before the next deployment.
+
+If secrets were added after the first run or deployment needs retrying, choose **Actions → Deploy and verify MCP → Run workflow → main**. For an emergency manual deployment from a clean checkout of main with an authorised Cloudflare session, run `npm ci --ignore-scripts` and `npm run deploy:hosted`. Record the previous deployment privately first.
+
+Registry entries, marketplace submissions and optional downloads remain separate. An existing Claude installation automatically uses the hosted service at the same address. Submit a new plugin version only for changes to the plugin itself.
 
 ## Verify the endpoint
 

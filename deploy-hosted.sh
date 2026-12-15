@@ -1,6 +1,7 @@
 #!/bin/sh
 # From the authorised Workers Free session only. See DISTRIBUTION.md.
 set -eu
+git fetch origin refs/heads/main:refs/remotes/origin/main
 if [ -n "$(git status --porcelain)" ] || [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   echo "Use a clean checkout of current main." >&2
   exit 1
@@ -17,5 +18,6 @@ printf '%s' "$existing" | node -e '
 '
 unset existing
 wrangler deploy --dry-run
-wrangler deploy
-npm run verify:hosted
+revision=$(git rev-parse HEAD)
+wrangler deploy --define "ASK_REVISION:\"$revision\""
+EXPECTED_MCP_SHA="$revision" sh verify-rollout.sh

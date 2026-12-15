@@ -48,7 +48,7 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 
 ## What to check
 
-The hosted service was last verified on 15 December 2026 at v0.2.4 with 73 selected services and 294 Govt.nz guides. It can miss contact options, including NZSL, and some local services. [Check deployment status](DISTRIBUTION.md#status) for changes that are still waiting to go live.
+The Claude plugin and other connected apps use the same hosted directory. Updates appear automatically once deployed. [Check the latest deployment](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml). If an answer misses an accessible contact option, try the direct links above.
 
 We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save.
 
