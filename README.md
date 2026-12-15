@@ -8,7 +8,7 @@
 
 Ask Aotearoa is free, independent and [open source](LICENSE). Your chat app’s usual limits apply. This is a community project with no government or iwi endorsement.
 
-> **Need help with food or somewhere to stay tonight?** Go straight to Work and Income for [food assistance](https://www.workandincome.govt.nz/eligibility/urgent-costs/food) or [emergency housing](https://www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html). The hosted plugin can give the wrong page for these requests. The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) includes the corrected links.
+> **Need help with food or somewhere to stay tonight?** Go straight to Work and Income for [food assistance](https://www.workandincome.govt.nz/eligibility/urgent-costs/food) or [emergency housing](https://www.workandincome.govt.nz/housing/nowhere-to-stay/emergency-housing/index.html).
 
 ## Try it
 
@@ -42,7 +42,7 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 
 ## What to check
 
-The [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) covers **73 selected services and 294 more Govt.nz guides** across 15 topics. The hosted version currently has 65 selected services. Use the download for the latest changes, including food assistance, emergency housing, myIR login help and Wellington dog renewals.
+Ask Aotearoa covers **73 selected services and 294 more Govt.nz guides** across 15 topics. The hosted plugin and the [latest download](https://github.com/liam724/ask-aotearoa/releases/latest) have the same coverage, including food assistance, emergency housing, myIR login help and Wellington dog renewals. The hosted version was last checked against the download on 15 December 2026.
 
 The directory is a starting point. It can miss services or return an outdated link. Ask your assistant to open the source if it can browse. Check current fees, deadlines and eligibility with the organisation. Ask Aotearoa can’t see your records, decide what you qualify for or submit a form.
 
