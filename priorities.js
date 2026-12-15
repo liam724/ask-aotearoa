@@ -3,13 +3,30 @@
 export const emergencyGuidance =
   "If anyone in New Zealand is in immediate danger, say to call 111 now for Police, Fire or Ambulance. Do not delay that advice to browse, ask questions or collect details.";
 
+export function foodBankRequest(topic) {
+  return /\bfood[ -]?(?:bank|parcel)s?\b/i.test(topic);
+}
+
+export function powerDisconnection(has) {
+  return (
+    has("electricity", "power") &&
+    (has("disconnect", "disconnection", "disconnected") ||
+      (has("cut") && has("off", "company", "bill", "notice")))
+  );
+}
+
 export function priorityRoute(topic, has, direct, ask) {
   const text = topic
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .replace(/[’']/g, "")
-    .replace(/-/g, " ");
+    .replace(/-/g, " ")
+    // Remove only the negated clause. An independent emergency still wins.
+    .replace(
+      /\b(?:(?:nobody|no one) (?:is |was )?|not |isnt |arent )in (?:immediate )?danger\b/g,
+      "non emergency",
+    );
   const mentions = (expression) => expression.test(text);
   const nonEmergency = mentions(
     /\b(non emergency|not an emergency|not in (immediate )?danger|last week|yesterday|historical|already reported|drill|last year|last month|was on fire|fire report|after the fire|used to be)\b/,
@@ -58,6 +75,8 @@ export function priorityRoute(topic, has, direct, ask) {
         "unsafe",
         "abusive",
         "hurting",
+        "hit",
+        "assaulted",
       ));
   const gasLeak =
     has("gas") &&
@@ -190,7 +209,7 @@ export function priorityRoute(topic, has, direct, ask) {
     return direct("pharmacy", "health-advice");
   if (has("diagnose", "symptoms", "healthline")) return direct("health-advice");
   if (
-    has("police") &&
+    (has("police") || (nonEmergency && has("report") && has("assault"))) &&
     !has("check", "vetting", "record", "certificate") &&
     (nonEmergency ||
       has("deaf", "nzsl", "relay", "hearing") ||
@@ -227,7 +246,7 @@ export function priorityRoute(topic, has, direct, ask) {
     has("eviction", "evicted") ||
     (has("notice") && has("tenancy", "landlord", "evict", "vacate", "tenants"))
   ) {
-    if (has("tonight", "nowhere"))
+    if (has("tonight", "nowhere") || (has("evicted") && has("today")))
       return direct(
         "emergency-housing",
         "tenancy-ending-notice",
@@ -243,19 +262,14 @@ export function priorityRoute(topic, has, direct, ask) {
       "Which town or district is affected? Check the local electricity network for current outage information.",
       "directory",
     );
-  if (
-    has("electricity", "power") &&
-    (has("disconnect", "disconnection", "disconnected") ||
-      (has("cut") && has("off", "company", "bill", "notice")))
-  )
-    return direct("power-disconnection", "power");
+  if (powerDisconnection(has)) return direct("power-disconnection", "power");
   if (
     has("water", "watercare") &&
     has("bill", "overdue", "hardship") &&
     has("watercare", "auckland")
   )
     return direct("watercare", "power");
-  if (has("foodbank", "foodbanks") || mentions(/\bfood (bank|parcel)\b/)) {
+  if (foodBankRequest(topic)) {
     if (has("wellington", "porirua", "hutt", "kapiti"))
       return direct("wellington-food", "food");
     if (has("oamaru", "waitaki")) return direct("oamaru-foodbank", "food");

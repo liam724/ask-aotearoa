@@ -1,4 +1,8 @@
-import { priorityRoute } from "./priorities.js";
+import {
+  priorityRoute,
+  foodBankRequest,
+  powerDisconnection,
+} from "./priorities.js";
 import { services, guides, specialistServices } from "./services.js";
 import { decisions, guidance } from "./navigation.js";
 const equivalents = new Map(
@@ -302,9 +306,8 @@ export function find(topic) {
       "licence",
       "recall",
       "hygiene",
-      "bank",
-      "foodbank",
-    );
+    ) &&
+    !foodBankRequest(topic);
   const msd = has("winz", "msd", "mymsd") || (has("work") && has("income"));
   const urgent = [];
   if (urgentHousing) urgent.push("emergency-housing");
@@ -321,6 +324,7 @@ export function find(topic) {
           "dental-costs",
           "tangihanga-funeral-grant",
           "emergency-housing",
+          "tenancy-ending-notice",
         ].includes(id),
       )
     )
@@ -328,7 +332,11 @@ export function find(topic) {
     const options = workAndIncomeOptions(has, topic);
     // Preserve urgent costs alongside an eviction, disconnection or grant.
     // Never add unrelated help to emergency, safety or general results.
-    const extra = urgent.filter((id) => !ids.includes(id));
+    const needs =
+      powerDisconnection(has) && !ids.includes("power-disconnection")
+        ? [...urgent, "power-disconnection", "power"]
+        : urgent;
+    const extra = needs.filter((id) => !ids.includes(id));
     const ordered =
       ids[0] === "emergency-housing" || ids[0] === "power-disconnection"
         ? [ids[0], ...extra, ...ids.slice(1)]

@@ -197,3 +197,28 @@ test("Court office instructions do not assume Rotorua", () => {
   assert.match(r.url, /our-offices/);
   assert.doesNotMatch(r.step, /Rotorua/);
 });
+
+for (const [topic, lead] of Object.entries({
+  "I have no money in the bank and need food": "food",
+  "need food, my bank account is frozen": "food",
+  "food parcels Porirua": "wellington-food",
+  "food banks Wellington": "wellington-food",
+  "Nobody is in immediate danger but my partner hit me last week":
+    "safe-housing",
+  "No one is in immediate danger, where do I report a past assault":
+    "police-non-emergency-online",
+  "Nobody is in immediate danger there but my child cannot breathe":
+    "emergency",
+}))
+  test("Keep context · " + topic, () =>
+    assert.equal(find(topic).routes[0].id, lead),
+  );
+
+test("Concurrent eviction, food and power requests keep all three actions", () => {
+  const ids = find(
+    "evicted today, no food, power cut off, kids hungry",
+  ).routes.map((r) => r.id);
+  assert.equal(ids[0], "emergency-housing");
+  for (const id of ["food", "power-disconnection", "tenancy-ending-notice"])
+    assert.ok(ids.includes(id));
+});
