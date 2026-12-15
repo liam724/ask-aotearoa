@@ -6,6 +6,7 @@
     "name": "liam724"
   },
   "homepage": "https://github.com/liam724/ask-aotearoa",
+  "privacyPolicyUrl": "https://github.com/liam724/ask-aotearoa/blob/main/PRIVACY.md",
   "license": "MIT",
   "mcpServers": {
     "ask-aotearoa": {
