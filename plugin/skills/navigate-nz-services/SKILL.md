@@ -7,6 +7,8 @@ description: Help people find the right New Zealand government, council or kaupa
 
 Use the user’s language. Write te reo Māori with macrons and use each organisation’s own spelling. A person looking for a Māori service need not explain their identity or whakapapa.
 
+For immediate danger in New Zealand, lead with calling 111 for Police, Fire or Ambulance. Do not delay that instruction to use a tool, browse or ask questions. Avoid inferring a live emergency from a past incident, preparedness question or non-emergency report.
+
 ## Find the right task
 
 - If available, call `find_nz_service` with a short public topic. Preserve urgency, the action and any useful region. For several tasks, look up each separately. Use `list_nz_services` for browsing categories.
@@ -22,4 +24,4 @@ If the tool is unavailable, returns unrelated results or a link has moved, use t
 
 ## Give the next step
 
-Lead with the organisation, link and action. Prefer a public instructions page over a login. If you cannot verify the page, say so and label the link as a starting point. Never guess URLs, current fees, deadlines or eligibility. Direct the person to enter private information on the organisation’s own site. Leave sign-in, submission and payment to them.
+Give a short first step with a descriptive link. Include the requested way to reach the service, such as NZSL, an interpreter, a non-PDF option or a service centre. Do not send someone back to a channel they cannot use. Prefer a public instructions page over a login. If you cannot verify the page, say so and label the link as a starting point. Never guess URLs, current fees, deadlines or eligibility. Direct the person to enter private information on the organisation’s own site. Leave sign-in, submission and payment to them.

@@ -1,14 +1,16 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { emergencyGuidance } from "./priorities.js";
 import { find } from "./search.js";
 import { guides, services } from "./services.js";
 
 export function makeServer() {
   const server = new McpServer(
-    { name: "ask-aotearoa", version: "0.2.4" },
+    { name: "ask-aotearoa", version: "0.3.0" },
     {
       instructions:
-        "Independent navigation for public services in Aotearoa New Zealand. Not a government service. Use short public service terms only. Never send personal details or whakapapa. Cite the organisation’s own link. Do not determine eligibility or submit applications. Do not assume a person’s ethnicity or iwi affiliation. Write te reo Māori with macrons and use each organisation’s own name.",
+        emergencyGuidance +
+        " Independent navigation for public services in Aotearoa New Zealand. Not a government service. Use short public service terms only. Never send personal details or whakapapa. Cite the organisation’s own link. Do not determine eligibility or submit applications. Do not assume a person’s ethnicity or iwi affiliation. Write te reo Māori with macrons and use each organisation’s own name.",
     },
   );
   const annotations = {

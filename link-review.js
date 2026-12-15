@@ -2,6 +2,23 @@
 // A change prompts a review. A match cannot confirm current policy.
 export const expectedTopics = new Map(
   Object.entries({
+    emergency: "111 emergency services",
+    "child-safety": "worried about a child",
+    "safe-housing": "escaping family violence",
+    "hb-tsunami": "tsunami hazards",
+    "urgent-costs": "urgent or unexpected costs",
+    "housing-costs": "housing costs",
+    "dental-costs": "dental treatment",
+    "health-advice": "which health service",
+    "court-interpreter": "interpreters",
+    "police-non-emergency-online": "non-emergency online reporting",
+    "maori-land-trust": "set up a trust",
+    "kaupapa-maori-wellbeing": "kaupapa māori wellbeing",
+    "ird-other-languages": "services in other languages",
+    "ird-accessibility": "language and accessibility",
+    "msd-school-uniforms": "school uniforms",
+    "tangihanga-funeral-grant": "funeral grant",
+    "nzsl-info": "information in nzsl",
     "public-interpreters": "accessing interpreting services",
     "nzsl-interpreters": "nzsl interpreters",
     "access-msd-nzsl": "hard of hearing",

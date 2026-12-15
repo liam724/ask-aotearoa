@@ -88,7 +88,7 @@ export const decisions = [
     "housing",
     "",
     "public social private tenant repairs maori state emergency renting rental rent",
-    "Are you applying for public housing, asking about an existing tenancy or seeking another housing service?",
+    "Do you need somewhere to stay tonight, help applying for public housing, or help with an existing tenancy?",
     "social housing tenancy papakainga",
   ],
   [
