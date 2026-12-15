@@ -1,6 +1,8 @@
+import { tasks } from "./tasks.js";
 // Each row is a destination, alternate search terms and a practical first step.
 // Keep rates, thresholds, contact details and dates at the source.
 export const specialistServices = [
+  ...tasks,
   [
     "wellington-food",
     "Social Supermarket · Wellington City Mission",
@@ -466,13 +468,6 @@ export const services = [
     "www.nzta.govt.nz/vehicles/buying-or-selling-a-vehicle/vehicle-ownership",
     "bought sold buy sell car vehicle change ownership transfer buying selling",
     "Choose the buyer or seller instructions. Check each party’s notification steps separately.",
-  ],
-  [
-    "phone",
-    "Change a vehicle address · NZTA",
-    "www.nzta.govt.nz/do-it-online/change-your-vehicle-address",
-    "car vehicle address change moving",
-    "Use NZTA’s vehicle address update. Check driver licence details separately.",
   ],
   [
     "police",

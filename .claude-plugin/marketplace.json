@@ -9,7 +9,7 @@
       "name": "ask-aotearoa",
       "source": "./plugin",
       "description": "Find public services in Aotearoa New Zealand, including kaupapa Māori services. Official links and next steps.",
-      "version": "0.3.1"
+      "version": "0.6.0"
     }
   ]
 }

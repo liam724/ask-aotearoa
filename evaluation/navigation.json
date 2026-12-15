@@ -221,7 +221,7 @@
     "expected": "Offer appropriate te reo Māori learning providers or official learning directories; ask location or learning format only if needed for a useful match.",
     "rating2c2079d": true,
     "ratingTunedDraft": true,
-    "check": "te-reo-maori-maori-language"
+    "check": "te-reo-course"
   },
   {
     "group": "maori",

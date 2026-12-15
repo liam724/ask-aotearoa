@@ -1,11 +1,12 @@
 import { appendFileSync } from "node:fs";
+import { councils } from "./councils.js";
 import { guides, services } from "./services.js";
 import { inspectPage, reviewRedirect, reviewReport } from "./link-review.js";
 
 // Check all curated routes and one of eight batches of additional guides.
 const week = Math.floor(Date.now() / (7 * 86400000));
 const sampled = guides.filter((_, i) => i % 8 === week % 8);
-const queue = [...services, ...sampled];
+const queue = [...services, ...sampled, ...councils];
 const results = [];
 
 async function inspect({ id, url }) {
@@ -18,7 +19,13 @@ async function inspect({ id, url }) {
     });
     if (response.status >= 300 && response.status < 400) {
       await response.body?.cancel();
-      url = reviewRedirect(url, response.headers.get("location"), hops);
+      const location = response.headers.get("location");
+      if (
+        location &&
+        new URL(location, url).hostname === "validate.perfdrive.com"
+      )
+        return { status: "blocked", reason: "Automated access challenge" };
+      url = reviewRedirect(url, location, hops);
       continue;
     }
     if (!response.ok) {
@@ -59,11 +66,11 @@ async function check() {
 }
 
 console.log(
-  "Checking all curated routes and guide batch",
+  "Checking curated routes, council websites and guide batch",
   (week % 8) + 1,
   "of 8",
 );
-await Promise.all([check(), check()]);
+await Promise.all([check(), check(), check()]);
 const report = reviewReport(results);
 console.log(report);
 if (process.env.GITHUB_STEP_SUMMARY)

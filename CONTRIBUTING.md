@@ -12,9 +12,11 @@ Start with a question someone would actually ask. A public link and an example a
 
 ## How it works
 
+Use [tasks.js](tasks.js) and [additional.js](additional.js) for precise destinations that should only appear under explicit matching rules. Check the page, record a short distinctive phrase from its main content for the link checker and add a regression case. Keep the review date tied to the sources actually checked. For local services, check the council’s own domain in [councils.js](councils.js). Confirm place aliases before adding them. Preserve any specific accessible link when a generic council search could also match.
+
 The same registry supplies the MCP server and text guide. The matcher uses local data and returns a search hint scoped to the source domain. It requires no model or search subscription. The caller handles browsing.
 
-The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Six overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
+The [Govt.nz index](guides.js) contains 300 guide URLs across 15 sections. Eight overlap with the curated services. Search labels come from the URLs. Weekly checks cover each curated route, all council websites and one eighth of the remaining guides. A reachable page can still have outdated instructions. Review warnings and compare the steps against the source before releasing.
 
 ## Check whether it helps
 

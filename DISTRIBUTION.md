@@ -4,7 +4,7 @@ Checked 15 December 2026. Store rules change often. Reread the linked page befor
 
 ## Status
 
-**The hosted MCP is the release people use.** The Worker and public registry were verified at v0.2.4 on 15 December 2026. GitHub published v0.3.0 downloads separately. The candidate on main is v0.3.1. Both publication workflows now check the public Worker before publishing. The [Deploy and verify MCP workflow](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml) runs on each push to main, including merged pull requests. Check the latest run for the live result.
+**The hosted MCP is the release people use.** See the [successful v0.3.1 deployment](https://github.com/liam724/ask-aotearoa/actions/runs/49597281161) and [repeat deployment](https://github.com/liam724/ask-aotearoa/actions/runs/49597728775) on 15 December 2026. Downloads and MCP Registry versions have separate publication dates. Use the latest successful production job and the public revision header to identify what is live. Both publication workflows now check the public Worker before publishing. The [Deploy and verify MCP workflow](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml) runs on each push to main, including merged pull requests. Check the latest run for the live result.
 
 The existing Claude plugin uses the same hosted URL and picks up server updates automatically. The optional skill ships separately with the plugin. No new plugin submission is needed to fix hosted search.
 
@@ -12,7 +12,7 @@ The existing Claude plugin uses the same hosted URL and picks up server updates 
 | Route | Status | Next action |
 | --- | --- | --- |
 | Text guide, MCPB and plugin ZIP on GitHub Releases | Working. To publish a new version, raise the version, merge, then run the **Publish release** workflow in Actions | Optional after hosted verification |
-| Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Working at v0.2.4. Redeployed 15 December 2026 and verified from outside Cloudflare with `npm run verify:hosted` | Confirm the Free plan in the dashboard. The deploy token cannot read billing |
+| Hosted endpoint `https://ask-aotearoa.ask-aotearoa-nz.workers.dev/mcp` | Updates on each merge to main. Check the revision in the production job | Confirm the Free plan in the dashboard. The deploy token cannot read billing |
 | Claude custom connector, any plan | Endpoint ready. Custom setup on Claude Free remains untested | Add it on a Free account and run the review cases |
 | Claude directory | [Plugin](https://claude.ai/customize/plugins/id/0c954713-c5db-42fd-abbd-d0d54d6f08e5%40anthropic-plugin-directory?via=directory) listed in Anthropic’s directory. Verified install and connection in Claude Code on 15 December 2026. | Check installation in ordinary Claude chat on Free, including mobile. Separate connector listing unconfirmed. |
 | ChatGPT plugin directory | Not submitted. Needs a verified OpenAI Platform identity | Owner verifies identity, then submits |
@@ -38,7 +38,9 @@ Run `npm ci --ignore-scripts` and `npm test`. After deploying, run `npm run veri
 | myIR password reset | Inland Revenue login help |
 | renewing dog registration in Wellington | Wellington City Council re-registration page |
 
-For v0.3.1, expect 423 destinations and 32 matching searches. The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
+For v0.6.0, expect 563 destinations and 68 matching searches. The deployment check compares the version, every URL and title, and all example results. The release and registry workflows also require the revision header on every response.
+
+Historical check for v0.3.1 follows.  The [link check](https://github.com/liam724/ask-aotearoa/actions/runs/49570669528) tested 165 pages on 15 December 2026. It found 134 reachable, 28 blocked or rate limited, three requiring review and no confirmed dead links. The [Family Start](https://www.orangatamariki.govt.nz/support-for-families/support-programmes/family-start/) page timed out in CI but opened separately. The provider list is a PDF. The [Wellington dog form](https://services.wellington.govt.nz/register-your-dog/) had no readable title and [WorkSafe](https://www.worksafe.govt.nz/managing-health-and-safety/consumers/safe-living-with-gas/gas-leaks/) exceeded the header limit. Search results matched their intended topics. Check both in a browser before relying on the forms or instructions. A blocked page remains unverified.
 
 ## Deploy the endpoint
 
@@ -65,7 +67,7 @@ Run these from outside Cloudflare.
 
 1. Connect a real MCP client such as `npx @modelcontextprotocol/inspector` over Streamable HTTP with no authentication.
 2. `initialize` returns server `ask-aotearoa`. `tools/list` returns `find_nz_service` and `list_nz_services`, each with a title and `readOnlyHint: true`.
-3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 129 routes and 15 sections.
+3. `find_nz_service` with `police check` returns the vetting question. `list_nz_services` with no input returns 193 routes and 16 sections including `councils`.
 4. A one-letter topic, a topic with digits or `<`, a 200-character topic and an unknown section each return a validation error.
 5. `GET /mcp` returns 405. `GET /` returns 404. A request with a foreign `Origin` header returns 403. A body over 16 KB returns 413.
 6. Responses contain no cookies, tokens or account details. In the dashboard, Workers Logs and Logpush stay off.
@@ -120,7 +122,7 @@ The [official MCP Registry](https://modelcontextprotocol.io/registry/remote-serv
 
 Where there is no free native route, use the text guide. It is an attachment, not a plugin.
 
-## Listing text for v0.3.1 after hosted verification
+## Listing text for v0.6.0 after hosted verification
 
 **Name** Ask Aotearoa
 
@@ -128,7 +130,7 @@ Where there is no free native route, use the text guide. It is an attachment, no
 
 **Short summary, 100 characters or fewer** Find public services in Aotearoa New Zealand, with official links and next steps. Independent.
 
-**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 129 curated services and 294 Govt.nz guide links. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
+**Description** Ask Aotearoa is a small read-only directory. Give it a short public topic such as “bond refund” or “Whānau Ora”. It returns the closest official page, a first step and sometimes a clarifying question. It covers government agencies and councils, and includes Whānau Ora, kaupapa Māori providers, iwi contacts through Te Kāhui Māngai and Te Kooti Whenua Māori (the Māori Land Court). It has 193 curated service routes, 292 additional Govt.nz guides and 78 council sites. It does not cover everything. It is not a government service and is not endorsed by any agency, iwi or provider. It cannot decide eligibility, see your records or submit applications. Check current forms, fees and deadlines on the linked page.
 
 **Authentication** None. **Data** Tool inputs are processed in memory and not logged by the server. **Privacy** [PRIVACY.md](PRIVACY.md). **Support** [GitHub Issues](https://github.com/liam724/ask-aotearoa/issues). **Licence** MIT.
 

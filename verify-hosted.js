@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import config from "./server.json" with { type: "json" };
+import { councils } from "./councils.js";
 import { services, guides } from "./services.js";
 import { find } from "./search.js";
 
@@ -63,11 +64,13 @@ try {
     entries.push(...page.routes);
   }
   const byId = (a, b) => a.id.localeCompare(b.id);
-  const expected = [...services, ...guides].map(({ id, title, url }) => ({
-    id,
-    title,
-    url,
-  }));
+  const expected = [...services, ...guides, ...councils].map(
+    ({ id, title, url }) => ({
+      id,
+      title,
+      url,
+    }),
+  );
   assert.deepEqual(entries.sort(byId), expected.sort(byId));
   const examples = [
     "WINZ food grant in NZSL",
@@ -99,9 +102,45 @@ try {
     "Whānau Ora Invercargill",
     "IRD number for my newborn",
     "no food and power disconnected",
+    "I need help with my power bill and food today",
     "WINZ food help I cannot travel or use the phone",
     "I have no money in the bank and need food",
     "food parcels Porirua",
+    "I cannot get into MyMSD",
+    "I cannot use a phone to contact IRD",
+    "My rego sticker never arrived",
+    "landlord refuses to sign the bond refund",
+    "Māori land court succession without a printer",
+    "change a driving test booking",
+    "Whānau Ora Rotorua",
+    "rehita Ngapuhi",
+    "Waikato Tainui membership",
+    "Pacific Whānau Ora",
+    "missed rubbish collection Lower Hutt",
+    "Ōtepoti dog registration renewal",
+    "replacement bin in Wānaka",
+    "report river pollution in Waikato",
+    "visa application status",
+    "ACC decision review",
+    "MyMSD submitted application declined appeal",
+    "No phone credit contact StudyLink",
+    "I need medicine today but cannot afford my prescription",
+    "Which council handles stormwater in Auckland",
+    "Someone is unconscious now after a crash yesterday",
+    "Citizenship ceremony in te reo Māori",
+    "Nelson wheelchair bus timetable",
+    "I need to update my public housing application",
+    "I cannot speak on the phone about my tax bill",
+    "My visa expires today",
+    "My passport application froze after I paid",
+    "court hearing loop",
+    "school complaint about te reo",
+    "food stall permit",
+    "Can someone collect my medicine",
+    "wallet stolen with bank cards and driver licence",
+    "a permit for Saturday",
+    "learning support at school",
+    "I already paid my court fine",
   ];
   for (const topic of examples) {
     const result = await call("find_nz_service", { topic });

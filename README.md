@@ -26,6 +26,18 @@ Try asking in a new chat.
 
 **Keep personal details out of chat.** A service name and, for local services, a town or region are enough. Leave out names, addresses, ID numbers, documents and whakapapa. [How privacy works](PRIVACY.md)
 
+## When you get stuck
+
+Tell your assistant what you already tried and what would make the next step easier. Keep the example general.
+
+- “My rego label never arrived. Can you find the replacement process?”
+- “I can’t get into MyMSD. I changed my phone number.”
+- “I need to contact IRD without calling. Show me a written option.”
+- “Kei hea he kaiārahi Whānau Ora i Rotorua?”
+- “I need help with food and the power bill. Please include an NZSL contact.”
+
+If the answer takes you to a homepage, ask your assistant to open the organisation’s own site and find the exact form or contact page. Some chat apps cannot browse. In that case, use the suggested search words on the linked site.
+
 ## What makes it useful?
 
 “I need help paying for food and I use NZSL.” Here are both links in case your chat only gives you one. Open **How to apply** on [Work and Income’s food page](https://www.workandincome.govt.nz/eligibility/urgent-costs/food). For help without a voice call, use [Deaf Services by text or email, or NZ Relay](https://www.workandincome.govt.nz/about-work-and-income/contact-us/deaf-hard-of-hearing-or-have-a-speech-impairment).
@@ -49,6 +61,8 @@ The guide includes iwi and hapū contacts through Te Kāhui Māngai, kaupapa Mā
 ## What to check
 
 The Claude plugin and other connected apps use the same hosted directory. Updates appear automatically once deployed. [Check the latest deployment](https://github.com/liam724/ask-aotearoa/actions/workflows/deploy.yml). If an answer misses an accessible contact option, try the direct links above.
+
+The directory includes all 78 councils. It can point you to a local site and suggest what to search for there. It only knows some local forms and place names. For a council task, give a town or district and leave out the street address. Confirm service areas, deadlines and fees with the organisation.
 
 We’ve [tested example questions](EVALUATION.md). We haven’t measured how much time people save.
 
@@ -101,7 +115,7 @@ Search runs on your computer. Your AI app still processes the chat. Download a f
 
 ## Help make it better
 
-Our ambition is to make New Zealand the easiest country in the world to navigate using AI.
+Our ambition is to make New Zealand the easiest country in the world to navigate using AI. [See the roadmap](ROADMAP.md).
 
 [Suggest a service or report a wrong answer](https://github.com/liam724/ask-aotearoa/issues/new/choose). Include the public search words, where you ended up and the link you expected. GitHub issues are public. Please leave out personal information.
 

@@ -14,7 +14,7 @@ test("unique https sources", () => {
     assert.equal(url.protocol, "https:");
     assert.match(
       url.hostname,
-      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz|ngaitahu\.iwi\.nz|ebus\.nz|deaf\.org\.nz|foodbank\.co\.nz|watercare\.co\.nz|cab\.org\.nz|wellingtoncitymission\.org\.nz)$/,
+      /\.govt\.nz$|^(www\.)?(ccsdisabilityaction\.org\.nz|kohanga\.ac\.nz|ombudsman\.parliament\.nz|lgnz\.co\.nz|rangitaamiro\.nz|mahutonga\.co\.nz|tetauraki\.co\.nz|vote\.nz|healthpoint\.co\.nz|acc\.co\.nz|ngaitahu\.iwi\.nz|ebus\.nz|deaf\.org\.nz|foodbank\.co\.nz|watercare\.co\.nz|cab\.org\.nz|heritage\.org\.nz|wananga\.com|animalregister\.co\.nz|waikatotainui\.com|ngapuhi\.iwi\.nz|tatoucollective\.nz|tearawawhanauora\.org\.nz|wellingtoncitymission\.org\.nz)$/,
     );
     assert.ok(s.step);
   }
@@ -115,7 +115,12 @@ for (const [name, transport] of [
       });
       const directory = JSON.parse(list.content[0].text);
       assert.equal(directory.routes.length, services.length);
-      assert.equal(directory.sections.length, 15);
+      assert.equal(directory.sections.length, 16);
+      const councilList = await client.callTool({
+        name: "list_nz_services",
+        arguments: { section: "councils" },
+      });
+      assert.equal(JSON.parse(councilList.content[0].text).routes.length, 78);
       const transportList = await client.callTool({
         name: "list_nz_services",
         arguments: { section: "transport" },
@@ -187,7 +192,7 @@ for (const [topic, destination] of Object.entries({
   "child passport": "passport",
   "get an IRD number for my child": "get-an-ird-number-for-your-child",
   "convert overseas licence": "convert-your-overseas-driver-licence",
-  "learn te reo Māori": "te-reo-maori-maori-language",
+  "learn te reo Māori": "te-reo-course",
   Whāngai: "whangai",
   "get legal aid": "legal-aid",
   "community services card": "community-services-card",
@@ -227,7 +232,7 @@ for (const topic of [
 for (const [topic, id] of Object.entries({
   "Wellington dog registration": "dog-wellington",
   "Wellington dog registration renewal": "renew-dog-wellington",
-  "dog registration in Auckland": "council",
+  "dog registration in Auckland": "council-auckland-council",
   "Upper Hutt dog registration Wellington": "council",
   "Hamilton building consent": "build-hamilton",
   "Wellington city building consent": "building",
@@ -235,7 +240,7 @@ for (const [topic, id] of Object.entries({
   "Whanau Ora Auckland": "rangitamiro",
   "Whānau Ora South Island": "tauraki",
   "Whānau Ora Christchurch": "tauraki",
-  "Whānau Ora Rotorua": "whanau-ora",
+  "Whānau Ora Rotorua": "te-arawa",
   "rubbish collection": "council",
   "my first driver licence": "get-your-driver-licence",
   "new driver licence": "get-your-driver-licence",

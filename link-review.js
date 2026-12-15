@@ -1,3 +1,4 @@
+import { taskChecks } from "./tasks.js";
 // Phrases observed in titles or main headings on 15 December 2026.
 // A change prompts a review. A match cannot confirm current policy.
 export const expectedTopics = new Map(
@@ -63,7 +64,7 @@ function normalise(text) {
 }
 
 export function inspectPage(id, code, html = "") {
-  if ([403, 429].includes(code))
+  if ([403, 406, 429].includes(code))
     return { status: "blocked", reason: "HTTP " + code };
   if (code >= 500 || code === 408)
     return { status: "review", reason: "HTTP " + code };
@@ -93,6 +94,20 @@ export function inspectPage(id, code, html = "") {
       return {
         status: "review",
         reason: "Check for changed topic (" + topic + ")",
+      };
+  }
+  const action = taskChecks.get(id);
+  if (action) {
+    const visible = normalise(
+      html
+        .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+        .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, " ")
+        .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, " "),
+    );
+    if (!visible.includes(normalise(action)))
+      return {
+        status: "review",
+        reason: "Recheck the action on the page (" + action + ")",
       };
   }
   return { status: "reachable" };
